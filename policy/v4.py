@@ -338,7 +338,9 @@ def net_hyps(obs, side=True):
 
 
 import os as _os
-LAG_TOL = float(_os.environ.get("RC_LAG_TOL", "0.03"))     # rad, real joint_pos vs the twin's after the last chunk
+LAG_TOL = float(_os.environ.get("RC_LAG_TOL", "0.05"))     # rad, real joint_pos vs the twin's after the last chunk
+LAG_SOFT = float(_os.environ.get("RC_LAG_SOFT", "0.03"))   # rad, abort only if exceeded on LAG_HITS consecutive checks
+LAG_HITS = int(_os.environ.get("RC_LAG_HITS", "2"))
 LAG_WARN = float(_os.environ.get("RC_LAG_WARN", "0.01"))   # rad, divergence that switches to short chunks
 LAG_LOW_Z = 0.15                                           # m, flange height counted as near contact
 LAG_CHUNK = int(_os.environ.get("RC_LAG_CHUNK", "4"))
@@ -348,6 +350,7 @@ REFINE_R = 0.015
 STAND_ECHO_R = 0.045
 FLANGE_CAP = float(_os.environ.get("RC_FLANGE_CAP", "0"))   # m/s cap on every emitted action when > 0 (protective stop at 0.6); off: it cost seed-3 successes
 GRIP_TOL = float(_os.environ.get("RC_GRIP_TOL", "0.04"))   # real gripper this much more closed than the twin: missed grasp
+GRIP_EMPTY = float(_os.environ.get("RC_GRIP_EMPTY", "0.085"))   # and at least this closed (fully shut on nothing reads ~0.073)
 
 
 class ClassicalPolicyV4R(ClassicalPolicyV4):
@@ -422,7 +425,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         self.fix0 = None; self.t_act = 0.0; self.rounds = []
         from .classical import HOME_Q
         self.q_cmd = np.array(HOME_Q, float)   # the controller's commanded target: HOME + all deltas sent
-        self.exp = []; self.exp_last = None; self._round_exp = None; self.gexp_last = None; self._lag_warn = False
+        self.exp = []; self.exp_last = None; self._round_exp = None; self.gexp_last = None; self._lag_warn = False; self._lag_hits = 0
         self._refine = None; self._xyfix = None; self._refined = False
 
     def wants_image(self):
@@ -612,7 +615,9 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 self._lag_warn = dev > LAG_WARN   # diverging: check every LAG_CHUNK steps until it settles
                 if LAG_LOG:
                     print(f"[lag] step {step} dev {dev:.4f}", flush=True)
-                if dev > LAG_TOL:   # real arm diverged from the twin (unplanned contact, slip): abort and pull back
+                self._lag_hits = self._lag_hits + 1 if dev > LAG_SOFT else 0
+                if dev > LAG_TOL or self._lag_hits >= LAG_HITS:   # real arm diverged from the twin (unplanned contact, slip): abort and pull back
+                    self._lag_hits = 0
                     print(f"[v5] lag guard: step {step} real/twin joint divergence {dev:.3f} rad, pulling back", flush=True)
                     self.rounds.append(("lag_abort", step, round(dev, 3)))
                     self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
@@ -622,14 +627,14 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 gr = float(obs.get("proprio", {}).get("gripper", 1.0))
                 if LAG_LOG:
                     print(f"[grip] step {step} real {gr:.3f} twin {self.gexp_last:.3f}", flush=True)
-                if self.gexp_last - gr > GRIP_TOL:   # fingers closed past the twin's: the part was missed or dropped
+                if self.gexp_last - gr > GRIP_TOL and gr < GRIP_EMPTY:   # fingers closed past the twin's: the part was missed or dropped
                     print(f"[v9] grip guard: step {step} real gripper {gr:.3f} vs twin {self.gexp_last:.3f}, pulling back", flush=True)
                     self.rounds.append(("grip_abort", step, round(gr, 3)))
                     self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
                     if FLANGE_CAP > 0:
                         self.queue, self.exp = self._cap(self.queue, self.exp)
             if not self.queue and not self.finished:
-                self._round_exp = None
+                self._round_exp = None; self._lag_hits = 0
                 try:
                     self.queue = list(self.next_round(obs, step))
                 except Exception:
