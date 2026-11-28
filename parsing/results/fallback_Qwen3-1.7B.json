@@ -1,0 +1,240 @@
+{
+"model": "Qwen3-1.7B",
+"load_s": 10.790167093276978,
+"lat_mean": 7.4631617069244385,
+"rss_gb": 12.339932,
+"preds": {
+"i083|Cover the hole that matches the bolt with the washer.": {
+"goals": [
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"for": {
+"kind": "bolt"
+}
+}
+}
+],
+"ordered": false
+},
+"g049|Cover the left hole with the washer.": {
+"goals": [
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"pos": "left"
+}
+}
+],
+"ordered": false
+},
+"g104|Lay the washer over the M30 hole and push the M30 through it.": {
+"goals": [
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"size": "M30"
+}
+},
+{
+"part": {
+"kind": "bolt",
+"size": "M30"
+},
+"seat": {
+"kind": "hole"
+},
+"on": {
+"kind": "washer"
+}
+}
+],
+"ordered": true
+},
+"h002|Cover the M24 hole with the washer, and afterwards insert the M24 bolt through it.": {
+"goals": [
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"size": "M24"
+}
+},
+{
+"part": {
+"kind": "bolt",
+"size": "M24"
+},
+"seat": {
+"kind": "hole"
+},
+"on": {
+"kind": "washer"
+}
+}
+],
+"ordered": true
+},
+"h015|Cover the hole nearest the robot with the washer.": {
+"goals": [
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"for": {
+"kind": "bolt",
+"pos": "near_robot"
+}
+}
+}
+],
+"ordered": false
+},
+"gen_test064p0|Place the biggest bolt into the tray that is upright. It should go into the tray located on its base. Make sure to put the largest bolt there.": {
+"goals": [
+{
+"part": {
+"kind": "bolt",
+"rank": "largest"
+},
+"seat": {
+"kind": "tray"
+}
+},
+{
+"part": {
+"kind": "bolt",
+"state": "standing"
+},
+"seat": {
+"kind": "tray"
+}
+},
+{
+"part": {
+"kind": "bolt",
+"rank": "largest"
+},
+"seat": {
+"kind": "tray"
+}
+}
+],
+"ordered": true
+},
+"gen_test064p1|Place the biggest bolt into the tray that is upright. It should go into the tray on its head. Make sure you put the largest bolt there.": {
+"goals": [
+{
+"part": {
+"kind": "bolt",
+"rank": "largest"
+},
+"seat": {
+"kind": "tray"
+},
+"pose": "standing"
+},
+{
+"part": {
+"kind": "bolt",
+"state": "leaning"
+},
+"seat": {
+"kind": "tray"
+}
+}
+],
+"ordered": true
+},
+"gen_test114p0|Place the M24 nut into its corresponding hex pocket; after that, position the washer over the hole located at the opposite end from the robot.": {
+"goals": [
+{
+"part": {
+"kind": "nut",
+"size": "M24"
+},
+"seat": {
+"kind": "hex_pocket"
+}
+},
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"for": {
+"kind": "nut",
+"size": "M24",
+"pos": "far_robot"
+}
+}
+}
+],
+"ordered": true
+},
+"gen_test139p0|Place the nut which is farthest from the robot into the corresponding hex pocket. Additionally, position the washer over the hole that aligns with the bigger bolt.": {
+"goals": [
+{
+"part": {
+"kind": "nut",
+"pos": "far_robot"
+},
+"seat": {
+"kind": "hex_pocket"
+}
+},
+{
+"part": {
+"kind": "washer"
+},
+"seat": {
+"kind": "hole",
+"for": {
+"kind": "bolt",
+"rank": "largest"
+}
+}
+}
+],
+"ordered": true
+},
+"gen_test148p0|Place the longer bolt into the tray, with its head touching the surface. Take the other bolt and set it aside. Make sure the longer one is positioned upright in the tray.": {
+"goals": [
+{
+"part": {
+"kind": "bolt",
+"rank": "largest"
+},
+"seat": {
+"kind": "tray"
+},
+"pose": "standing"
+},
+{
+"part": {
+"kind": "bolt",
+"state": "leaning"
+},
+"seat": {
+"kind": "tray"
+}
+}
+],
+"ordered": true
+}
+}
+}

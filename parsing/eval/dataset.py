@@ -28,13 +28,22 @@ def _public():
                               "engine_goals": goals, "task": d["task_id"]})
     return items
 
-def load(splits=("public", "dev", "test")):
+def load(splits=("public", "dev", "test", "gap_dev", "gap_test", "test2")):
     items = []
     for i, line in enumerate(l for l in (ROOT / "data/instructions.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
         cat, tags, text, dsl = [x.strip() for x in line.split("|")]
         h = int(hashlib.sha1(text.encode()).hexdigest(), 16)
         items.append({"id": f"i{i:03d}", "split": "dev" if h % 5 < 2 else "test", "category": cat,
                       "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
+    gap = ROOT / "data/gap.txt"
+    for i, line in enumerate(l for l in gap.read_text().splitlines() if l.strip() and not l.startswith("#")):
+        cat, tags, text, dsl = [x.strip() for x in line.split("|")]
+        h = int(hashlib.sha1(text.encode()).hexdigest(), 16)
+        items.append({"id": f"g{i:03d}", "split": "gap_dev" if h % 5 < 2 else "gap_test", "category": cat,
+                      "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
+    for i, line in enumerate(l for l in (ROOT / "data/hidden_style.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
+        cat, tags, text, dsl = [x.strip() for x in line.split("|")]
+        items.append({"id": f"h{i:03d}", "split": "test2", "category": cat, "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
     items = _public() + items
     return [x for x in items if x["split"] in splits]
 
@@ -47,5 +56,7 @@ if __name__ == "__main__":
     print(len(items), dict(collections.Counter(x["split"] for x in items)))
     for k in sorted(c): print(k, c[k])
     test = [x for x in items if x["split"] == "test"]
+    gt = [x for x in items if x["split"] == "gap_test"]
+    print("gap_test sha256", hashlib.sha256(json.dumps([[x["text"], x["gold"]] for x in gt]).encode()).hexdigest()[:16])
     print("test sha256", hashlib.sha256(json.dumps([[x["text"], x["gold"]] for x in test]).encode()).hexdigest()[:16])
     json.dump(items, open(ROOT / "data/testset.json", "w"), indent=1)

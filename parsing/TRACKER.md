@@ -17,3 +17,13 @@ Headline metric: exact-match accuracy of the full parsed goal spec (goals + orde
 - [x] Resolver: referring expressions -> part/seat ids (engine e2e 40/40 public episodes; synthetic 7/7)
 - [x] Goal-image seat check: confirm / fill / override policy (resolver.fuse)
 - [x] Report + zip; drop-in parser pushed to teamblue `parsing`
+
+## v2 (Nick: basics must be 100%; gap types from web survey; parent: v5 asks)
+- [x] Basic must-pass grid: 12,343 single-goal instructions; rules v1 67.2% -> **v2 100%**
+- [x] Gap set from instruction-following benchmarks: 107 items (gap_dev 48 / gap_test 59 frozen); v1 35.6% -> **v2 89.8%** on gap_test
+- [x] test2: 32 frozen hidden-style (stacks, ordering, positional seats): rules v2 84.4%, + Qwen3-1.7B fallback 87.5%
+- [x] Schema v2 (part kind `part`, `quant: all`, second-ranks, positions relative to a part, seat left/right, seat kind `seat`) + resolver (16/16 synthetic, 40/40 engine episodes)
+- [x] Held-out total (305 items): baseline 19.0%, v1 80.3%, **v2 92.5%**, v2 + Qwen3-1.7B 93.4%
+- [x] `resolve_goals` review + `rcparse.api.resolve_goals` fix (spec_index, content-matched legacy fill)
+- [x] parser_llm path, size, latency
+- [x] Pushed to teamblue `parsing`

@@ -4597,5 +4597,2825 @@
    "ordered": false
   },
   "dsl": "bolt[st=leaning] > tray ; nut[p=near_robot] > hex"
+ },
+ {
+  "id": "g000",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Move the M24 one to the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M24] > tray"
+ },
+ {
+  "id": "g001",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Put the M30 part in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M30] > tray"
+ },
+ {
+  "id": "g002",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Drop the M36 into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M36] > tray"
+ },
+ {
+  "id": "g003",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Place the M24 in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M24] > tray"
+ },
+ {
+  "id": "g004",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Take the M30 piece and put it in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M30] > tray"
+ },
+ {
+  "id": "g005",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Put the M16 part into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M16] > tray"
+ },
+ {
+  "id": "g006",
+  "split": "gap_test",
+  "category": "tray_standing",
+  "tags": [
+   "size_only",
+   "standing"
+  ],
+  "text": "Stand the M30 on its head in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M30] > tray standing"
+ },
+ {
+  "id": "g007",
+  "split": "gap_test",
+  "category": "bolt_hole",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Put the M30 in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M30] > hole"
+ },
+ {
+  "id": "g008",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Insert the M24 into its matching hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M24] > hole"
+ },
+ {
+  "id": "g009",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Place the M36 into its pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[s=M36] > hex"
+ },
+ {
+  "id": "g010",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Seat the M24 in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[s=M24] > hex"
+ },
+ {
+  "id": "g011",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Drop the M30 into the matching hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[s=M30] > hex"
+ },
+ {
+  "id": "g012",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "size_only",
+   "own_seat"
+  ],
+  "text": "Put the M30 in its seat on the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "seat"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M30] > seat"
+ },
+ {
+  "id": "g013",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "size_only",
+   "own_seat"
+  ],
+  "text": "Place the M24 part into its place in the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "seat"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M24] > seat"
+ },
+ {
+  "id": "g014",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Put the M24 in the tray and the M30 in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[s=M24] > tray ; bolt[s=M30] > hole"
+ },
+ {
+  "id": "g015",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "size_only",
+   "ordered"
+  ],
+  "text": "Put the M36 in its pocket, then the M16 in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD nut[s=M36] > hex ; bolt[s=M16] > hole"
+ },
+ {
+  "id": "g016",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Put the bolt and the nut in their matching seats.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g017",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Put the bolt and the nut into the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g018",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Put the M24 bolt and the M30 nut into the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M24] > hole ; nut[s=M30] > hex"
+ },
+ {
+  "id": "g019",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Fit the smaller bolt and the larger nut into their places on the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=smallest] > hole ; nut[r=largest] > hex"
+ },
+ {
+  "id": "g020",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Seat both the bolt and the nut where they belong in the fixture.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g021",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Insert the nut and the bolt into their matching slots.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex ; bolt > hole"
+ },
+ {
+  "id": "g022",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Put the bolt and the washer in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray ; washer > tray"
+ },
+ {
+  "id": "g023",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "shared_seat"
+  ],
+  "text": "Move the nut and the washer into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > tray ; washer > tray"
+ },
+ {
+  "id": "g024",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "shared_seat",
+   "ordered"
+  ],
+  "text": "Put the bolt and then the nut into their seats.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g025",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Place the two smaller nuts in their pockets.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "second_smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=smallest] > hex ; nut[r=second_smallest] > hex"
+ },
+ {
+  "id": "g026",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Put the two larger bolts in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "second_largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=largest] > tray ; bolt[r=second_largest] > tray"
+ },
+ {
+  "id": "g027",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Move the two shortest bolts into their holes.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "second_smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=smallest] > hole ; bolt[r=second_smallest] > hole"
+ },
+ {
+  "id": "g028",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Put the second-largest nut in its pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "second_largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=second_largest] > hex"
+ },
+ {
+  "id": "g029",
+  "split": "gap_test",
+  "category": "bolt_hole",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Insert the second-smallest bolt into its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "second_smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=second_smallest] > hole"
+ },
+ {
+  "id": "g030",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Put the second biggest nut in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "second_largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=second_largest] > tray"
+ },
+ {
+  "id": "g031",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Move the second longest bolt to the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "second_largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=second_largest] > tray"
+ },
+ {
+  "id": "g032",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Lay the washer over the second-largest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "second_largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[r=second_largest]"
+ },
+ {
+  "id": "g033",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "rank3"
+  ],
+  "text": "Put the nut in the second smallest hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "rank": "second_smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex[r=second_smallest]"
+ },
+ {
+  "id": "g034",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "negation"
+  ],
+  "text": "Put the bolt in the tray, not the nut.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray"
+ },
+ {
+  "id": "g035",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "negation"
+  ],
+  "text": "Move the nut to the tray but leave the bolts where they are.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > tray"
+ },
+ {
+  "id": "g036",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "negation"
+  ],
+  "text": "Put the bolt in its hole. Leave the other bolt alone.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > hole"
+ },
+ {
+  "id": "g037",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "negation"
+  ],
+  "text": "Seat the larger nut in its pocket; don't touch the smaller one.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=largest] > hex"
+ },
+ {
+  "id": "g038",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "negation"
+  ],
+  "text": "Put the longer bolt, not the shorter one, in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=largest] > tray"
+ },
+ {
+  "id": "g039",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "negation"
+  ],
+  "text": "Place the M30 nut in its hex pocket and ignore the other nuts.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[s=M30] > hex"
+ },
+ {
+  "id": "g040",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "negation"
+  ],
+  "text": "Put the washer over the M24 hole, not the M30 one.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[s=M24]"
+ },
+ {
+  "id": "g041",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "negation"
+  ],
+  "text": "Put the bolt in the tray and the nut in its pocket; do not move the washer.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray ; nut > hex"
+ },
+ {
+  "id": "g042",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "rel_part"
+  ],
+  "text": "Put the bolt closest to the nut in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[p=near_nut] > tray"
+ },
+ {
+  "id": "g043",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "rel_part"
+  ],
+  "text": "Move the nut farthest from the bolt into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[p=far_bolt] > tray"
+ },
+ {
+  "id": "g044",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "rel_part"
+  ],
+  "text": "Insert the bolt nearest the washer into its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_washer"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[p=near_washer] > hole"
+ },
+ {
+  "id": "g045",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "rel_part"
+  ],
+  "text": "Seat the nut that is closer to the washer in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "near_washer"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[p=near_washer] > hex"
+ },
+ {
+  "id": "g046",
+  "split": "gap_test",
+  "category": "tray_standing",
+  "tags": [
+   "rel_part",
+   "standing"
+  ],
+  "text": "Stand the bolt farther from the nut on its head in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_nut"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[p=far_nut] > tray standing"
+ },
+ {
+  "id": "g047",
+  "split": "gap_dev",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Place the washer over the leftmost hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "left"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=left]"
+ },
+ {
+  "id": "g048",
+  "split": "gap_dev",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Lay the washer on the hole on the right.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "right"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=right]"
+ },
+ {
+  "id": "g049",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Cover the left hole with the washer.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "left"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=left]"
+ },
+ {
+  "id": "g050",
+  "split": "gap_dev",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Put the washer over the rightmost hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "right"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=right]"
+ },
+ {
+  "id": "g051",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Put the nut in the leftmost hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "pos": "left"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex[p=left]"
+ },
+ {
+  "id": "g052",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Put the washer over the hole nearest the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=near_robot]"
+ },
+ {
+  "id": "g053",
+  "split": "gap_dev",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Place the washer over the closest hole to the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=near_robot]"
+ },
+ {
+  "id": "g054",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "seat_pos"
+  ],
+  "text": "Lay the washer over the hole farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[p=far_robot]"
+ },
+ {
+  "id": "g055",
+  "split": "gap_dev",
+  "category": "nut_pocket",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the nut in the hex hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex"
+ },
+ {
+  "id": "g056",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "wording"
+  ],
+  "text": "Drop the nut into its hexagonal hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex"
+ },
+ {
+  "id": "g057",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the nut into the matching slot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex"
+ },
+ {
+  "id": "g058",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "wording"
+  ],
+  "text": "Fit the larger nut into its hex-shaped recess.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=largest] > hex"
+ },
+ {
+  "id": "g059",
+  "split": "gap_test",
+  "category": "bolt_hole",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the bolt into its bore.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > hole"
+ },
+ {
+  "id": "g060",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "wording"
+  ],
+  "text": "Slot the shorter bolt into the round hole that fits it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=smallest] > hole"
+ },
+ {
+  "id": "g061",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the bolt nearest to you in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_robot"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[p=near_robot] > tray"
+ },
+ {
+  "id": "g062",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Move the nut farthest from you to the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[p=far_robot] > tray"
+ },
+ {
+  "id": "g063",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the bolt on the far left in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[p=left] > tray"
+ },
+ {
+  "id": "g064",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Move the right-hand nut to the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[p=right] > tray"
+ },
+ {
+  "id": "g065",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the nut in the middle in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "middle"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[p=middle] > tray"
+ },
+ {
+  "id": "g066",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Clear the bolt into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray"
+ },
+ {
+  "id": "g067",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "wording"
+  ],
+  "text": "Tidy the washer away into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > tray"
+ },
+ {
+  "id": "g068",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ellipsis"
+  ],
+  "text": "Put the bolt in its hole and then do the same with the nut.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g069",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ellipsis"
+  ],
+  "text": "Put the smaller bolt in the tray, then do the same with the larger one.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt[r=smallest] > tray ; bolt[r=largest] > tray"
+ },
+ {
+  "id": "g070",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ellipsis"
+  ],
+  "text": "Put the nut in its pocket. Do the same for the bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex ; bolt > hole"
+ },
+ {
+  "id": "g071",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ellipsis"
+  ],
+  "text": "Move the bolt to the tray, and the nut as well.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray ; nut > tray"
+ },
+ {
+  "id": "g072",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "ellipsis"
+  ],
+  "text": "Put the bolt in the tray. The nut too.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray ; nut > tray"
+ },
+ {
+  "id": "g073",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Put all the nuts in their pockets.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "quant": "all"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[q=all] > hex"
+ },
+ {
+  "id": "g074",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Insert each bolt into its matching hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "quant": "all"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[q=all] > hole"
+ },
+ {
+  "id": "g075",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Put every nut in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "quant": "all"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[q=all] > tray"
+ },
+ {
+  "id": "g076",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Put all the parts in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "part",
+      "quant": "all"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "part[q=all] > tray"
+ },
+ {
+  "id": "g077",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Move all of the bolts to the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "quant": "all"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[q=all] > tray"
+ },
+ {
+  "id": "g078",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "quantifier"
+  ],
+  "text": "Put both nuts in their hex pockets.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=smallest] > hex ; nut[r=largest] > hex"
+ },
+ {
+  "id": "g079",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "polite"
+  ],
+  "text": "I'd like the bolt in the tray, please.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray"
+ },
+ {
+  "id": "g080",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "polite"
+  ],
+  "text": "Can you move the nut over to the tray?",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > tray"
+ },
+ {
+  "id": "g081",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "polite"
+  ],
+  "text": "Would you insert the longer bolt into its hole?",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=largest] > hole"
+ },
+ {
+  "id": "g082",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "polite"
+  ],
+  "text": "I need the smaller nut seated in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=smallest] > hex"
+ },
+ {
+  "id": "g083",
+  "split": "gap_test",
+  "category": "washer_hole",
+  "tags": [
+   "polite"
+  ],
+  "text": "We want the washer over the M30 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[s=M30]"
+ },
+ {
+  "id": "g084",
+  "split": "gap_dev",
+  "category": "tray_standing",
+  "tags": [
+   "polite",
+   "standing"
+  ],
+  "text": "Please stand the bolt on its head in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray standing"
+ },
+ {
+  "id": "g085",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "polite",
+   "ordered"
+  ],
+  "text": "Could you first put the nut in its pocket and then the bolt in the tray?",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD nut > hex ; bolt > tray"
+ },
+ {
+  "id": "g086",
+  "split": "gap_dev",
+  "category": "tray",
+  "tags": [
+   "end_state"
+  ],
+  "text": "The bolt should end up in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray"
+ },
+ {
+  "id": "g087",
+  "split": "gap_test",
+  "category": "nut_pocket",
+  "tags": [
+   "end_state"
+  ],
+  "text": "Make sure the larger nut ends up in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut[r=largest] > hex"
+ },
+ {
+  "id": "g088",
+  "split": "gap_dev",
+  "category": "washer_hole",
+  "tags": [
+   "end_state"
+  ],
+  "text": "The washer should end up over the M24 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[s=M24]"
+ },
+ {
+  "id": "g089",
+  "split": "gap_dev",
+  "category": "tray_standing",
+  "tags": [
+   "end_state",
+   "standing"
+  ],
+  "text": "The shorter bolt should be standing on its head in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=smallest] > tray standing"
+ },
+ {
+  "id": "g090",
+  "split": "gap_dev",
+  "category": "bolt_hole",
+  "tags": [
+   "end_state"
+  ],
+  "text": "The goal is the M30 bolt sitting in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M30] > hole"
+ },
+ {
+  "id": "g091",
+  "split": "gap_dev",
+  "category": "washer_on_bolt",
+  "tags": [
+   "end_state"
+  ],
+  "text": "The washer should end up on the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer on bolt[st=standing]"
+ },
+ {
+  "id": "g092",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "end_state"
+  ],
+  "text": "When you are done, the nut should be in its pocket and the bolt in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > hex ; bolt > tray"
+ },
+ {
+  "id": "g093",
+  "split": "gap_test",
+  "category": "tray",
+  "tags": [
+   "lowercase"
+  ],
+  "text": "put the nut in the tray",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "nut > tray"
+ },
+ {
+  "id": "g094",
+  "split": "gap_test",
+  "category": "bolt_hole",
+  "tags": [
+   "lowercase"
+  ],
+  "text": "insert the m24 bolt into its hole",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[s=M24] > hole"
+ },
+ {
+  "id": "g095",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "lowercase",
+   "ordered"
+  ],
+  "text": "put the washer over the m30 hole then the m30 bolt through it",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD washer > hole[s=M30] ; bolt[s=M30] > hole on washer"
+ },
+ {
+  "id": "g096",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ordered"
+  ],
+  "text": "Before seating the nut, put the bolt in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt > hole ; nut > hex"
+ },
+ {
+  "id": "g097",
+  "split": "gap_test",
+  "category": "multi",
+  "tags": [
+   "ordered"
+  ],
+  "text": "Put the nut in its pocket, but first put the bolt in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt > tray ; nut > hex"
+ },
+ {
+  "id": "g098",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "ordered"
+  ],
+  "text": "Start with the washer over the M24 hole, and finish with the M24 bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD washer > hole[s=M24] ; bolt[s=M24] > hole on washer"
+ },
+ {
+  "id": "g099",
+  "split": "gap_dev",
+  "category": "multi",
+  "tags": [
+   "ordered"
+  ],
+  "text": "Last, put the nut in its pocket; first, the bolt goes in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD bolt > tray ; nut > hex"
+ },
+ {
+  "id": "g100",
+  "split": "gap_dev",
+  "category": "washer_on_bolt",
+  "tags": [
+   "wording"
+  ],
+  "text": "Slide the washer down over the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer on bolt[st=standing]"
+ },
+ {
+  "id": "g101",
+  "split": "gap_test",
+  "category": "washer_on_bolt",
+  "tags": [
+   "wording"
+  ],
+  "text": "Thread the washer onto the upright bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer on bolt[st=standing]"
+ },
+ {
+  "id": "g102",
+  "split": "gap_dev",
+  "category": "washer_on_bolt",
+  "tags": [
+   "wording"
+  ],
+  "text": "Drop the washer over the bolt that stands upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer on bolt[st=standing]"
+ },
+ {
+  "id": "g103",
+  "split": "gap_test",
+  "category": "bolt_washer_hole",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the washer on the hole the big bolt goes in, then the big bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "dsl": "ORD washer > hole[for=bolt[r=largest]] ; bolt[r=largest] > hole on washer"
+ },
+ {
+  "id": "g104",
+  "split": "gap_test",
+  "category": "bolt_washer_hole",
+  "tags": [
+   "size_only"
+  ],
+  "text": "Lay the washer over the M30 hole and push the M30 through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "washer > hole[s=M30] ; bolt[s=M30] > hole on washer"
+ },
+ {
+  "id": "g105",
+  "split": "gap_dev",
+  "category": "tray_standing",
+  "tags": [
+   "wording"
+  ],
+  "text": "Stand the bolt upside down in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt > tray standing"
+ },
+ {
+  "id": "g106",
+  "split": "gap_test",
+  "category": "tray_standing",
+  "tags": [
+   "wording"
+  ],
+  "text": "Put the longer bolt in the tray so that it stands on its head.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "dsl": "bolt[r=largest] > tray standing"
  }
 ]

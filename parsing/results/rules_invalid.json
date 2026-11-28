@@ -1,0 +1,52 @@
+[
+{
+"id": "i083",
+"split": "test",
+"text": "Cover the hole that matches the bolt with the washer."
+},
+{
+"id": "g049",
+"split": "gap_test",
+"text": "Cover the left hole with the washer."
+},
+{
+"id": "g104",
+"split": "gap_test",
+"text": "Lay the washer over the M30 hole and push the M30 through it."
+},
+{
+"id": "h002",
+"split": "test2",
+"text": "Cover the M24 hole with the washer, and afterwards insert the M24 bolt through it."
+},
+{
+"id": "h015",
+"split": "test2",
+"text": "Cover the hole nearest the robot with the washer."
+},
+{
+"id": "gen_test064p0",
+"split": "para_dev",
+"text": "Place the biggest bolt into the tray that is upright. It should go into the tray located on its base. Make sure to put the largest bolt there."
+},
+{
+"id": "gen_test064p1",
+"split": "para_dev",
+"text": "Place the biggest bolt into the tray that is upright. It should go into the tray on its head. Make sure you put the largest bolt there."
+},
+{
+"id": "gen_test114p0",
+"split": "para_dev",
+"text": "Place the M24 nut into its corresponding hex pocket; after that, position the washer over the hole located at the opposite end from the robot."
+},
+{
+"id": "gen_test139p0",
+"split": "para_test",
+"text": "Place the nut which is farthest from the robot into the corresponding hex pocket. Additionally, position the washer over the hole that aligns with the bigger bolt."
+},
+{
+"id": "gen_test148p0",
+"split": "para_dev",
+"text": "Place the longer bolt into the tray, with its head touching the surface. Take the other bolt and set it aside. Make sure the longer one is positioned upright in the tray."
+}
+]
