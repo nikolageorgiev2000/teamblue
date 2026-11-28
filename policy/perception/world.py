@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2, mujoco, numpy as np, torch
 
 from ..rcmodel import cell, embodiment
-from .infer import load_net, run_net, estimate, refine as _refine, make_seats, solve_fixture
+from .infer import load_net, run_net, estimate as _infer_estimate, refine as _refine, make_seats, solve_fixture
 from .kpdefs import KIND, PART_IDS, project
 
 W, H = 640, 360
@@ -126,6 +126,26 @@ def _circ_median(a):
     return math.atan2(np.median(np.sin(a)), np.median(np.cos(a)))
 
 
+# Table rest height (m) of each part's body origin by start state, measured in the sim (spread <= 0.6 mm).
+REST_Z = {("bolt_m16x50", "lying"): 0.01025, ("bolt_m24x70", "lying"): 0.01551, ("bolt_m30x100", "lying"): 0.01960,
+          ("bolt_m16x50", "leaning"): 0.03169, ("bolt_m30x100", "leaning"): 0.06253, ("bolt_m30x100", "standing"): 0.05928,
+          ("nut_m12", "flat"): 0.00534, ("nut_m16", "flat"): 0.00734, ("nut_m20", "flat"): 0.00894, ("nut_m24", "flat"): 0.01069,
+          ("nut_m30", "flat"): 0.01274, ("nut_m30", "on_edge"): 0.02294, ("washer_m12", "flat"): 0.00125,
+          ("washer_m16", "flat"): 0.0015, ("washer_m20", "flat"): 0.0015, ("washer_m33", "flat"): 0.0025}
+
+
+def snap_rest(parts, cam, gate=0.015):
+    """Unseated parts whose height is within `gate` of their known rest height are slid along the wrist-camera ray
+    onto that height. Monocular depth error at survey height is mostly along that ray, so this also fixes x/y."""
+    C = np.asarray(cam["t_wc"], float); out = []
+    for p in parts:
+        z0 = REST_Z.get((p["part_id"], p["state"])); X = np.asarray(p["pos"], float)
+        if z0 is not None and not p.get("seat") and abs(X[2] - z0) < gate and abs(X[2] - C[2]) > 1e-3:
+            p = dict(p, pos=C + (X - C) * (z0 - C[2]) / (X[2] - C[2]))
+        out.append(p)
+    return out
+
+
 def _in_view(cam, X, margin=20):
     uv, z = project(cam, np.asarray(X, float)[None])
     return bool(z[0] > 0.05 and margin <= uv[0, 0] <= W - margin and margin <= uv[0, 1] <= H - margin)
@@ -146,7 +166,7 @@ def fuse_frames(Es, cluster_m=0.02):
         finfo.update(spread_mm=float(np.median(dxy)), spread_deg=float(np.median(dyaw)), n_agree=int(agree.sum()),
                      n_wrist_kp=int(nkp), conf=float(agree.mean() * min(1.0, nkp / 8.0)))
         finfo["occluded"] = bool(finfo["conf"] < 0.5)
-    D = sorted([(k, p) for k, E in enumerate(Es) for p in E["parts"]], key=lambda t: -max(t[1]["probs"]))
+    D = sorted([(k, p) for k, E in enumerate(Es) for p in snap_rest(E["parts"], E["cams"]["wrist"])], key=lambda t: -max(t[1]["probs"]))
     C = []
     for k, p in D:
         x = np.asarray(p["pos"], float)
@@ -185,7 +205,7 @@ class NetPerception:
         return {"wrist": self.fk(joint_pos), **self.side}
 
     def _est(self, imgs, cams, init=None):
-        return estimate(self.net, imgs, cams, self.dev, init=init, use_views=tuple(v for v in VIEWS if v in imgs))
+        return _infer_estimate(self.net, imgs, cams, self.dev, init=init, use_views=tuple(v for v in VIEWS if v in imgs))
 
     def observe(self, obs, fuse=True):
         """One estimate from the current three views. Fixture: robust median over all calls since reset()."""
@@ -198,7 +218,7 @@ class NetPerception:
         if self.hist:
             Hh = np.array(self.hist if fuse else self.hist[-1:])
             self.pose = (float(np.median(Hh[:, 0])), float(np.median(Hh[:, 1])), _circ_median(Hh[:, 2]))
-        for p in E["parts"]:
+        for p in snap_rest(E["parts"], E["cams"]["wrist"]):
             k = KIND[p["part_id"]]
             q = {"part_id": p["part_id"], "pos": np.asarray(p["pos"], float), "yaw": float(p["yaw"]), "state": p["state"],
                  "seat": p.get("seat"), "R": part_rot(k, p["state"], p["yaw"], p.get("axis")), "score": float(max(p["probs"])),
@@ -260,3 +280,27 @@ class NetPerception:
         E = self._est(imgs, {"wrist": self.fk(obs["proprio"]["joint_pos"])}, init=self.pose)
         if E["pose"] is None: E["pose"] = np.array(self.pose)
         r = _refine(E, E["cams"], seat_id); return {"xy": np.array(r["xy"]), "yaw": float(r["yaw"])}
+
+
+_DEFAULT = None
+
+
+def estimate(wrist_img_rgb, joint_pos, left_img=None, right_img=None):
+    """Single-call API (submission_v4). Images: RGB arrays or JPEG bytes/base64; joint_pos: 6 arm joints (rad).
+    Returns {fixture: (x, y, yaw) or None, parts: [{kind, state, xy, dir (bolts: unit xy tip->head), yaw, z, conf}],
+    ms}. Stateless across calls (no fusion); loads $RC_WEIGHTS_DIR/perception/net.pt once."""
+    global _DEFAULT
+    if _DEFAULT is None: _DEFAULT = NetPerception()
+    P = _DEFAULT; t0 = time.perf_counter()
+    imgs = {"wrist": decode(wrist_img_rgb)}
+    if left_img is not None: imgs["left"] = decode(left_img)
+    if right_img is not None: imgs["right"] = decode(right_img)
+    E = P._est(imgs, P.cams(joint_pos))
+    parts = []
+    for p in snap_rest(E["parts"], E["cams"]["wrist"]):
+        y = float(p["yaw"]); q = {"kind": p["part_id"], "state": p["state"], "xy": (float(p["pos"][0]), float(p["pos"][1])),
+                                  "z": float(p["pos"][2]), "yaw": y, "seat": p.get("seat"), "conf": float(max(p["probs"]))}
+        if KIND[p["part_id"]] == "bolt": q["dir"] = (math.cos(y), math.sin(y))
+        parts.append(q)
+    fx = None if E["pose"] is None else tuple(map(float, E["pose"]))
+    return {"fixture": fx, "parts": parts, "ms": (time.perf_counter() - t0) * 1e3}
