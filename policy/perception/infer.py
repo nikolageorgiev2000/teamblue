@@ -287,7 +287,10 @@ def refine(E, cams, target):
     det = E["dets"]["wrist"]; top = spec()["block"]["top_z"] * MM
     uv0, _ = project(cams["wrist"], np.r_[s["xy"], top])
     k = nearest(det["kp"][ch], uv0, 60)
-    xy = backproject(cams["wrist"], k[:2], top)[:2] if k else np.asarray(s["xy"])
+    # Bores: the seat from the wrist-only fixture fit beats the bore-centre keypoint, which a held bolt tip or washer
+    # hides or mimics (held-part split: 87-95% vs 41-89% within 1 mm; empty view: 0.08 vs 0.22 mm median).
+    if target.startswith("bore") or not k: xy = np.asarray(s["xy"])
+    else: xy = backproject(cams["wrist"], k[:2], top)[:2]
     yaw = float(pose[2])
     if target.startswith("hex"):  # pocket yaw from the rim corners around this pocket (mod 60 deg)
         cs = [c for c in det["kp"][16] if math.hypot(c[0] - (k[0] if k else uv0[0]), c[1] - (k[1] if k else uv0[1])) < 140]

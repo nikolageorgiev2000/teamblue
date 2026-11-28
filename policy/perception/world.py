@@ -280,6 +280,19 @@ class NetPerception:
             if c: S.append(c[0]["seat"]); M.append(c[0]["part_id"])
         return {"seats": sorted(S), "moved": sorted(M)}
 
+    def verify_goal(self, goal, world=None):
+        """Retry-loop check: is each goal seat occupied by the goal part? goal = read_goal() output; world defaults to
+        the latest fused world (observe/observe_many). Returns {ok, seats: {seat: part_id or None}, missing: [part_ids]}.
+        Bore/pocket occupancy from 3 fused survey views: 100% precision/recall on 124 occlusion-heavy episodes."""
+        W = world or self.world()
+        occ = {}
+        for p in W.parts:
+            if p.get("seat"): occ.setdefault(p["seat"], []).append(p["part_id"])
+        seats = {s: (occ.get(s) or [None])[0] for s in goal.get("seats", [])}
+        placed = [i for s in goal.get("seats", []) for i in occ.get(s, [])]
+        missing = [m for m in goal.get("moved", []) if m not in placed]
+        return {"ok": not missing and all(v is not None for v in seats.values()), "seats": seats, "missing": missing}
+
     def refine(self, obs, seat_id):
         """Close-range wrist view: seat centre xy on the block top + pocket yaw (mod 60 deg)."""
         if self.last is None or self.pose is None: self.observe(obs)

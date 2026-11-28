@@ -23,3 +23,14 @@ Part ids: `bolt_m16x50 bolt_m24x70 bolt_m30x100`, nuts `nut_m12..nut_m36`, washe
 
 Weights: `perception/net.pt` (99 MB) in the HF weights repo. Never commit it here.
 Accuracy and runtime: see `ACCURACY.md`.
+
+## v5 additions
+
+- `SURVEY_Q` (`world.py`): five safety-checked joint poses (rad), ranked. Visit the first 3, then
+  `observe_many([...])`. If `World.occluded()` is non-empty, also visit 4 and 5.
+- `fuse_frames` drops parts seen in fewer than `MIN_SUPPORT` (1/3) of the views that cover them. This keeps false
+  positives near 0.1 per episode up to 16 views.
+- `verify_goal(goal, world=None)`: `goal` is the output of `read_goal`. Returns
+  `{ok, seats: {seat: part_id|None}, missing}`, for the retry loop.
+- `refine(obs, seat_id)` for bores now takes the seat from the wrist-only fixture fit, which stays within about 1 mm
+  with a held bolt or washer in view. Accuracy is in `ACCURACY.md`.

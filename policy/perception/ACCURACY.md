@@ -75,3 +75,27 @@ safety-checked candidate views; old net; greedy view selection on even seeds, sc
 
 Fixture 100% within 5 mm / 1° at every count. Without `MIN_SUPPORT`, false positives reach 2.2 / 3.1 per episode at
 10 / 16 views. Beyond 5 views there is no gain: remaining errors are per-frame ID errors of the net, not coverage.
+
+## v5 seat occupancy and goal check
+
+Fused bore/pocket occupancy (`seat` field) on the 124 multi-view episodes: with 1 view, 98% recall and 100% precision;
+with 3 or 5 views, 100% recall, 100% precision and every episode exact. Tray parts are matched by ID 75% of the time
+with 3 views, so the tray check is weaker.
+`NetPerception.verify_goal(read_goal(obs), world)` compares the goal seats and moved parts with the fused world. On 15
+episodes it accepted all 15 correct goals and rejected all 15 goals that named an empty seat.
+
+## v5 refine (`refine(obs, seat_id)`), bores, with the part already in the gripper
+
+360 updated-pack frames: palm over a bore, off by up to 15 mm, holding the bolt tip-down or the M33 washer flat
+5-30 mm above the top face; camera 0.2-0.3 m above. Each frame is one wrist view after `observe` on the same frame.
+
+| case | n | median | p90 | max | <=1 mm | <=1.5 mm |
+|---|---|---|---|---|---|---|
+| bolt held (M16 / M24) | 180 | 0.74 mm | 1.05 mm | 1.27 mm | 87% | 100% |
+| M33 washer held | 180 | 0.68 mm | 0.88 mm | 1.26 mm | 95% | 100% |
+| empty view, no held part (survey_fix) | 32 | 0.08 mm | 0.14 mm | 0.18 mm | 100% | 100% |
+
+The older bore-centre keypoint path got only 41% (bolt held) and 89% (washer held) within 1 mm, because the held part
+hides or mimics the bore centre; bores now use the seat from the wrist-only fixture fit. Errors are zero-mean
+(bias under 0.1 mm), so averaging the `refine` output over 2-3 frames should reduce them further. That averaging is
+not measured.
