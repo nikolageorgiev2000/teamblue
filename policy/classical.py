@@ -278,7 +278,7 @@ class ClassicalPolicyV2(Policy):
             kind = goal["part"]["kind"]; seat = goal.get("seat")
             if seat not in ("tray", "hex_pocket") or (kind == "bolt" and seat != "tray"):
                 continue
-            part = pick_part([p for p in parts if p not in used], kind, goal["part"].get("size"))
+            part = pick_part([p for p in parts if not any(p is u for u in used)], kind, goal["part"].get("size"))
             if part is None:
                 continue
             used.append(part)
@@ -335,7 +335,7 @@ class ClassicalPolicy(Policy):
             kind = goal["part"]["kind"]; seat = goal.get("seat")
             if seat not in ("tray", "hex_pocket") or (kind == "bolt" and seat != "tray"):
                 continue  # v1 has no bolt-in-hole / washer-stack skills
-            part = pick_part([p for p in parts if p not in used], kind, goal["part"].get("size"))
+            part = pick_part([p for p in parts if not any(p is u for u in used)], kind, goal["part"].get("size"))
             if part is None:
                 continue
             used.append(part)
