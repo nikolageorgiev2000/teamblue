@@ -8,7 +8,7 @@ LLM_DIR = os.path.join(os.environ.get("RC_WEIGHTS_DIR", "/weights"), "parser_llm
 _llm = None
 
 def _get_llm():
-    """Lazy-load the fallback LLM if /weights/parser_llm exists (Qwen2.5-1.5B-Instruct, Apache-2.0)."""
+    """Lazy-load the fallback LLM if /weights/parser_llm exists (recommended: Qwen3-1.7B, Apache-2.0)."""
     global _llm
     if _llm is None:
         _llm = False

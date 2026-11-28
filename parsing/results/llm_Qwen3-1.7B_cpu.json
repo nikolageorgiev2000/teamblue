@@ -1,0 +1,452 @@
+{
+ "model": "Qwen3-1.7B",
+ "device": "cpu",
+ "load_s": 15.007683038711548,
+ "lat_mean": 4.161368551254273,
+ "lat_p95": 6.71596884727478,
+ "rss_gb": 7.85676288,
+ "gpu_peak_gb": null,
+ "summary": {
+  "public": {
+   "ALL": {
+    "n": 25,
+    "exact": 0.84,
+    "goals": 0.96,
+    "goal_f1": 0.9411764705882353
+   },
+   "multi": {
+    "n": 9,
+    "exact": 0.5555555555555556,
+    "goals": 0.8888888888888888,
+    "goal_f1": 0.8888888888888888
+   },
+   "tray": {
+    "n": 16,
+    "exact": 1.0,
+    "goals": 1.0,
+    "goal_f1": 1.0
+   }
+  },
+  "dev": {},
+  "test": {},
+  "gen_test": {},
+  "para_dev": {},
+  "para_test": {}
+ },
+ "preds": [
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  }
+ ],
+ "preds_extra": {}
+}

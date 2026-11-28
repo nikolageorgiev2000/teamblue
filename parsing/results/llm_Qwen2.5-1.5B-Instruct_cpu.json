@@ -1,0 +1,481 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "device": "cpu",
+ "load_s": 11.11354374885559,
+ "lat_mean": 4.248505611419677,
+ "lat_p95": 7.587407350540161,
+ "rss_gb": 6.830788608,
+ "gpu_peak_gb": null,
+ "summary": {
+  "public": {
+   "ALL": {
+    "n": 25,
+    "exact": 0.4,
+    "goals": 0.4,
+    "goal_f1": 0.38235294117647056
+   },
+   "multi": {
+    "n": 9,
+    "exact": 0.1111111111111111,
+    "goals": 0.1111111111111111,
+    "goal_f1": 0.2222222222222222
+   },
+   "tray": {
+    "n": 16,
+    "exact": 0.5625,
+    "goals": 0.5625,
+    "goal_f1": 0.5625
+   }
+  },
+  "dev": {},
+  "test": {},
+  "gen_test": {},
+  "para_dev": {},
+  "para_test": {}
+ },
+ "preds": [
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M16"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M16"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "for": {
+       "kind": "nut",
+       "rank": "smallest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "size": "M16"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M16"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "lying"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "lying"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  }
+ ],
+ "preds_extra": {}
+}
