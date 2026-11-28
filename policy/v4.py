@@ -350,6 +350,7 @@ REFINE_R = 0.015
 STAND_ECHO_R = 0.045
 FLANGE_CAP = float(_os.environ.get("RC_FLANGE_CAP", "0"))   # m/s cap on every emitted action when > 0 (protective stop at 0.6); off: it cost seed-3 successes
 GRIP_TOL = float(_os.environ.get("RC_GRIP_TOL", "0.04"))   # real gripper this much more closed than the twin: missed grasp
+GUARD_FREE = int(_os.environ.get("RC_GUARD_FREE", "2"))   # guard aborts per goal that do not use up a try
 GRIP_EMPTY = float(_os.environ.get("RC_GRIP_EMPTY", "0.085"))   # and at least this closed (fully shut on nothing reads ~0.073)
 
 
@@ -425,11 +426,18 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         self.fix0 = None; self.t_act = 0.0; self.rounds = []
         from .classical import HOME_Q
         self.q_cmd = np.array(HOME_Q, float)   # the controller's commanded target: HOME + all deltas sent
-        self.exp = []; self.exp_last = None; self._round_exp = None; self.gexp_last = None; self._lag_warn = False; self._lag_hits = 0
+        self.exp = []; self.exp_last = None; self._round_exp = None; self.gexp_last = None; self._lag_warn = False; self._lag_hits = 0; self._cur_tr = None
         self._refine = None; self._xyfix = None; self._refined = False
 
     def wants_image(self):
         return getattr(self, "_next_step", 0) >= len(self.survey) and not self.queue and not self.finished
+
+    def _free_try(self):
+        """A guard abort ends the try early (cheap), so the first GUARD_FREE aborts per goal do not count as tries."""
+        tr = getattr(self, "_cur_tr", None)
+        if tr is not None and tr.get("free", 0) < GUARD_FREE:
+            tr["free"] = tr.get("free", 0) + 1
+        self._cur_tr = None
 
     def _cap(self, queue, exp):
         """Split any action whose commanded flange travel exceeds FLANGE_CAP over one 50 ms step."""
@@ -543,7 +551,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 self.rounds.append(("unseen", tr["kind"], h is not None))
             if h is None:
                 tr["done"] = True; self.rounds.append(("done", tr["kind"])); continue
-            if tr["tries"] - tr.get("replans", 0) >= self.MAX_TRIES or remaining < 150 or self.t_act > self.ACT_BUDGET_S:
+            if tr["tries"] - tr.get("replans", 0) - tr.get("free", 0) >= self.MAX_TRIES or remaining < 150 or self.t_act > self.ACT_BUDGET_S:
                 tr["done"] = True; self.rounds.append(("give_up", tr["kind"])); continue
             g = {k: v for k, v in tr["goal"].items() if k in ("seat", "pose")}; g["part"] = h["id"]
             seated_on = None; o = None
@@ -593,7 +601,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 if info.get("replan") and tr.get("replans", 0) < 2:   # regrasp split: look again where it was laid
                     tr["replans"] = tr.get("replans", 0) + 1; tr["xy"] = np.asarray(info["replan"]["xy"])
                     tr["h0"] = dict(tr["h0"], xy=list(info["replan"]["xy"]), state="lying")
-                self._round_exp = info.get("exp")
+                self._round_exp = info.get("exp"); self._cur_tr = tr
                 return rec
             if first:   # twin cannot plan the first goal: whole-episode v4/v2 fallback, open loop
                 self.finished = True
@@ -620,7 +628,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                     self._lag_hits = 0
                     print(f"[v5] lag guard: step {step} real/twin joint divergence {dev:.3f} rad, pulling back", flush=True)
                     self.rounds.append(("lag_abort", step, round(dev, 3)))
-                    self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
+                    self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue); self._free_try()
                     if FLANGE_CAP > 0:
                         self.queue, self.exp = self._cap(self.queue, self.exp)
             if self.queue and self.gexp_last is not None and not (self.rounds and self.rounds[-1][:2] == ("lag_abort", step)):
@@ -630,7 +638,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 if self.gexp_last - gr > GRIP_TOL and gr < GRIP_EMPTY:   # fingers closed past the twin's: the part was missed or dropped
                     print(f"[v9] grip guard: step {step} real gripper {gr:.3f} vs twin {self.gexp_last:.3f}, pulling back", flush=True)
                     self.rounds.append(("grip_abort", step, round(gr, 3)))
-                    self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
+                    self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue); self._free_try()
                     if FLANGE_CAP > 0:
                         self.queue, self.exp = self._cap(self.queue, self.exp)
             if not self.queue and not self.finished:
