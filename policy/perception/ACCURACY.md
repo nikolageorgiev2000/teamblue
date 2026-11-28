@@ -1,5 +1,8 @@
 # policy.perception accuracy (sim, eval set v2 + wrist-survey frames)
 
+
+**v5 net (`net_cc2.pt`, 4-channel input + identity head) is the default `perception/net.pt` from v5.** Sections below that
+predate it were measured with the v4 net; the v5 net comparison is at the end.
 Scored with `vision/score.py` against exact sim poses. Inputs: JPEGs + joint_pos only (wrist camera from FK,
 side cameras nominal). Fixture ok = ≤5 mm and ≤1°; part ok = right id, ≤10 mm xy, ≤10° yaw.
 3 mm/3° = right id, ≤3 mm 3D and ≤3° (symmetry-aware); that's the rcskills tolerance.
@@ -99,3 +102,34 @@ The older bore-centre keypoint path got only 41% (bolt held) and 89% (washer hel
 hides or mimics the bore centre; bores now use the seat from the wrist-only fixture fit. Errors are zero-mean
 (bias under 0.1 mm), so averaging the `refine` output over 2-3 frames should reduce them further. That averaging is
 not measured.
+
+## v5 net vs v4 net (same v5 code: seat priors, orphan-head bolts, support filter)
+
+124 occlusion-heavy multi-view episodes, scored on the odd-seed half (62 episodes), `SURVEY_Q` views in order.
+The 4th input channel is per-pixel log ray distance to the table (`kpdefs.geom_channel`) from K + camera pose
+(wrist from FK, side cameras nominal); `infer.load_net` detects 3-channel / 4-channel / identity-head checkpoints.
+
+| views | net | parts ok | occluded pile | seated | id | state | fp/ep | 3 mm/3° |
+|---|---|---|---|---|---|---|---|---|
+| 1 | v4 | 66% | 63% | 76% | 78% | 86% | 0.05 | 47% |
+| 1 | robust2 | 66% | 59% | 76% | 80% | 88% | 0.03 | 49% |
+| 1 | **v5 (cc2)** | **76%** | **71%** | **83%** | **94%** | 88% | 0.02 | **55%** |
+| 3 | v4 | 74% | 73% | 81% | 85% | 88% | 0.03 | 59% |
+| 3 | robust2 | 76% | 72% | 83% | 87% | 90% | 0.02 | 62% |
+| 3 | **v5 (cc2)** | **82%** | **81%** | **87%** | **97%** | 93% | 0.07 | **65%** |
+| 5 | v4 | 76% | 75% | 81% | 86% | 89% | 0.12 | 62% |
+| 5 | **v5 (cc2)** | **82%** | **81%** | 86% | 94% | 91% | 0.10 | **66%** |
+
+Fixture ≤5 mm/1°: 100% for every net and view count. Bore/pocket seat occupancy: 100% recall, 100% precision,
+100% exact per episode for every net at 1–5 views. Three views stays the recommendation; 5 adds nothing on average.
+
+Refine on the 360 held-part frames (bolt or M33 washer in the gripper over the bore), v5 net + final code:
+
+| case | n | median | p90 | ≤1 mm | ≤1.5 mm |
+|---|---|---|---|---|---|
+| bolt M16 held | 89 | 0.30 mm | 0.51 mm | 100% | 100% |
+| bolt M24 held | 91 | 0.28 mm | 0.50 mm | 100% | 100% |
+| washer M33 held | 180 | 0.42 mm | 0.67 mm | 100% | 100% |
+
+Runtime: same net cost as v4; the geometry channel adds ~22 ms per 3-view frame on CPU.
+Frozen v2 (Option C session's scorer, all splits, parts fully correct): v4 90%, robust2 91%, cc_e3 + seat rules 92%.

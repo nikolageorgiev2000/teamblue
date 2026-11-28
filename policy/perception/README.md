@@ -34,3 +34,6 @@ Accuracy and runtime: see `ACCURACY.md`.
   `{ok, seats: {seat: part_id|None}, missing}`, for the retry loop.
 - `refine(obs, seat_id)` for bores now takes the seat from the wrist-only fixture fit, which stays within about 1 mm
   with a held bolt or washer in view. Accuracy is in `ACCURACY.md`.
+- v5 net: upload `net_cc2.pt` as `perception/net.pt` in the weights repo. It takes a 4th input channel (log ray
+  distance to the table, `kpdefs.geom_channel`, from camera K + pose) and has an instance-identity head;
+  `infer.load_net` detects the checkpoint type, so the v4 `net.pt` still loads.
