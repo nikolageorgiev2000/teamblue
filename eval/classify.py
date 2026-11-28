@@ -12,7 +12,7 @@ for f in sorted(glob.glob(f"{D}/*_10[01].txt")):
     if not m: continue
     d = json.loads(m[-1]); pk = json.load(open(f"{PK}/{d['task']}.json"))
     gt = {p["id"]: (p["part"], p["spawn"].get("pose", "lying")) for p in pk["parts"]}
-    net = re.findall(r"parts (\[.*\])", txt); perc = ast.literal_eval(net[0]) if net else []
+    net = re.findall(r"parts (\[.*?\])(?: seated|\s*$)", txt); perc = ast.literal_eval(net[0]) if net else []
     pk_kinds = [k for k, _, _ in perc]; gk = [gt[g["part"]][0] for g in pk["goals"]]
     parse = re.findall(r"rcparse \w+ goals=(\[.*?\]) info", txt)
     twin_ok = any("'success': True" in r for r in d["rounds"])
