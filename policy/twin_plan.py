@@ -80,6 +80,8 @@ def build_twin(hyps, goals, fixture, q, grip=1.0, settle_s=0.6):
     n = len(q)
     d.qpos[:n] = q; d.qvel[:n] = 0; d.ctrl[:n] = q
     env.q_cmd = np.array(q, float); env.target = np.array(q, float)
+    g = float(np.clip(grip, 0.0, 1.0)); env._init_grip = g   # fingers start where the real gripper reads (proprio)
+    d.ctrl[env.grip_act] = env.grip_closed_ctrl + g * (env.grip_open_ctrl - env.grip_closed_ctrl)
     mujoco.mj_forward(m, d)
     for _ in range(int(settle_s / m.opt.timestep)):
         d.qpos[:n] = q; d.qvel[:n] = 0
@@ -130,6 +132,7 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
             exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2])))
     env.step = step
     W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
+    r.grip = getattr(env, "_init_grip", 1.0)
     W._opts["speed_limit"] = TWIN_VMAX   # real-arm speed runs up to ~35% above the twin's (contact, lag catch-up)
     W._opts["replan_after_lay"] = REPLAN_LAY; replan = None; cps = []
 

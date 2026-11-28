@@ -516,7 +516,8 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 pool = (table if not first else hyps) + ([seated_on] if seated_on else [])
                 sel = select(pool, [g])
                 tg = [dict(part="pw", seat=seat), g] if seated_on else [g]
-                env = build_twin(sel, tg, fixture, q)
+                gq = float(obs.get("proprio", {}).get("gripper", 1.0))   # a failed pick can leave the real fingers closed
+                env = build_twin(sel, tg, fixture, q, grip=gq)
                 budget = max(5.0, min(25.0, self.ACT_BUDGET_S - self.t_act - 5.0))
                 rec, info = imagine_goal(env, self.survey_q, remaining - 20, budget_s=budget, push_first=push)
             except Exception:
