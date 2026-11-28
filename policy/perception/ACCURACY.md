@@ -1,7 +1,7 @@
 # policy.perception accuracy (sim, eval set v2 + wrist-survey frames)
 
 
-**v5 net (`net_cc2.pt`, 4-channel input + identity head) is the default `perception/net.pt` from v5.** Sections below that
+**v5 net (`net_kitft2.pt`: cc2 architecture, 4-channel input + identity head, fine-tuned on 1,920 kit scenes) is the default `perception/net.pt` from v5.** Sections below that
 predate it were measured with the v4 net; the v5 net comparison is at the end.
 Scored with `vision/score.py` against exact sim poses. Inputs: JPEGs + joint_pos only (wrist camera from FK,
 side cameras nominal). Fixture ok = ≤5 mm and ≤1°; part ok = right id, ≤10 mm xy, ≤10° yaw.
@@ -113,23 +113,33 @@ The 4th input channel is per-pixel log ray distance to the table (`kpdefs.geom_c
 |---|---|---|---|---|---|---|---|---|
 | 1 | v4 | 66% | 63% | 76% | 78% | 86% | 0.05 | 47% |
 | 1 | robust2 | 66% | 59% | 76% | 80% | 88% | 0.03 | 49% |
-| 1 | **v5 (cc2)** | **76%** | **71%** | **83%** | **94%** | 88% | 0.02 | **55%** |
+| 1 | cc2 | 76% | 71% | 83% | 94% | 88% | 0.02 | 55% |
+| 1 | **kitft2 (v5)** | 75% | 68% | 83% | 94% | 92% | 0.05 | 56% |
 | 3 | v4 | 74% | 73% | 81% | 85% | 88% | 0.03 | 59% |
 | 3 | robust2 | 76% | 72% | 83% | 87% | 90% | 0.02 | 62% |
-| 3 | **v5 (cc2)** | **82%** | **81%** | **87%** | **97%** | 93% | 0.07 | **65%** |
+| 3 | cc2 | 82% | 81% | 87% | 97% | 93% | 0.07 | 65% |
+| 3 | kitft | 82% | 80% | 84% | 97% | 92% | 0.07 | 65% |
+| 3 | **kitft2 (v5)** | 81% | 77% | 89% | 98% | 93% | 0.07 | 67% |
 | 5 | v4 | 76% | 75% | 81% | 86% | 89% | 0.12 | 62% |
-| 5 | **v5 (cc2)** | **82%** | **81%** | 86% | 94% | 91% | 0.10 | **66%** |
+| 5 | cc2 | 82% | 81% | 86% | 94% | 91% | 0.10 | 66% |
+| 5 | kitft | 84% | 84% | 84% | 96% | 92% | 0.15 | 66% |
+| 5 | **kitft2 (v5)** | 84% | 81% | 87% | 97% | 91% | 0.08 | 67% |
 
 Fixture ≤5 mm/1°: 100% for every net and view count. Bore/pocket seat occupancy: 100% recall, 100% precision,
 100% exact per episode for every net at 1–5 views. Three views stays the recommendation; 5 adds nothing on average.
 
-Refine on the 360 held-part frames (bolt or M33 washer in the gripper over the bore), v5 net + final code:
+cc2, kitft and kitft2 are within noise here (62 episodes); this set has no kit parts. kitft2 is shipped for the kit
+split (Option C session, held-out): size id 78 → 98.5% (cc2 → kitft2), nut_m36 0 → 94%, bolt_m24x70 52 → 100%,
+on-edge nuts and standing/leaning M24 0–12% → 67–100%, phantoms/img 0.31 → 0.21; frozen v2 92% for both.
+
+Refine on the 360 held-part frames (bolt or M33 washer in the gripper over the bore), kitft2 + final code
+(cc2 and kitft: same within 0.02 mm, 99–100% ≤1 mm):
 
 | case | n | median | p90 | ≤1 mm | ≤1.5 mm |
 |---|---|---|---|---|---|
-| bolt M16 held | 89 | 0.30 mm | 0.51 mm | 100% | 100% |
-| bolt M24 held | 91 | 0.28 mm | 0.50 mm | 100% | 100% |
-| washer M33 held | 180 | 0.42 mm | 0.67 mm | 100% | 100% |
+| bolt M16 held | 89 | 0.29 mm | 0.47 mm | 100% | 100% |
+| bolt M24 held | 91 | 0.29 mm | 0.50 mm | 100% | 100% |
+| washer M33 held | 180 | 0.42 mm | 0.65 mm | 100% | 100% |
 
 Runtime: same net cost as v4; the geometry channel adds ~22 ms per 3-view frame on CPU.
-Frozen v2 (Option C session's scorer, all splits, parts fully correct): v4 90%, robust2 91%, cc_e3 + seat rules 92%.
+Frozen v2 (Option C session's scorer, all splits, parts fully correct): v4 90%, robust2 91%, cc2 92%, kitft 93%, kitft2 92%.
