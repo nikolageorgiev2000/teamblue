@@ -1,0 +1,71 @@
+{
+ "task_id": "hs_washer_bolt_hole",
+ "instructions": [
+  "Place the washer over the largest hole, then insert the bolt through the washer into that hole.",
+  "Put the washer on the hole that fits the bolt and push the bolt through it into the hole.",
+  "First lay the washer over the M30 hole, then seat the bolt in the hole through the washer."
+ ],
+ "parts": [
+  {
+   "id": "bolt",
+   "part": "bolt_m30x100",
+   "spawn": {
+    "xy": [
+     0.7,
+     -0.34
+    ],
+    "jitter": [
+     0.045,
+     0.028
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 7,
+     "leaning": 3
+    }
+   }
+  },
+  {
+   "id": "washer",
+   "part": "washer_m33",
+   "spawn": {
+    "xy": [
+     0.87,
+     -0.07
+    ],
+    "jitter": [
+     0.03,
+     0.04
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "washer",
+   "seat": "bore_m30"
+  },
+  {
+   "part": "bolt",
+   "seat": "bore_m30",
+   "on": "washer"
+  }
+ ],
+ "ordered": true,
+ "clutter": [
+  {
+   "part": "nut_m12"
+  },
+  {
+   "part": "nut_m16"
+  }
+ ],
+ "decoys": [],
+ "kind": "tabletop",
+ "visibility": "hidden",
+ "description": "hidden-style dev task (team-made)",
+ "wire_id": "3"
+}

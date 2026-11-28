@@ -201,7 +201,7 @@ def pick(r: Runner, name, grasps, lift=0.10, approach=0.07):
         if best is None or cost < best[0] - 1e-3: best = (cost, gr, qp, qf)
     if best is None: raise NoGrasp(f"pick {name}: no feasible grasp; " + " | ".join(r.log[-2:])[:300])
     _, gr, qp, qf = best
-    r.grip = gr.pre
+    r.grip = gr.pre; r.pre_grip = gr.pre
     pi, Ri = r.W.part_pose(name)
     reach(r, qp)
     thin = r.W.part(name).shape == "washer"   # pads landing on a thin ring jolt the flange (speed stop)
@@ -212,6 +212,19 @@ def pick(r: Runner, name, grasps, lift=0.10, approach=0.07):
         pl, Rl = r.palm(); r.line(pl - Rl[:, 2] * 0.06, Rl, allow=(name,))
         raise GraspSlip(f"pick {name}: part disturbed during the approach")
     if DEBUG: print(f"  pre-close {name} step {r.steps} axis {np.round(R0[:,0],2)} pos {np.round(p0,3)}")
+    squared = False
+    if r.W._opts.get("nut_square", False) and r.W.part(name).shape == "nut":
+        # squeeze once with the jaws turned 60 deg (same hex flats), then the real grasp: two jaw axes centre the
+        # nut on the palm in both directions, so its in-hand position no longer depends on the perceived position
+        for sgn in (1, -1):
+            try:
+                R60 = gr.R @ rot_axis(np.array([0, 0, 1.0]), sgn * math.pi / 3)
+                r.line(gr.palm, R60, allow=(name,), vmax=0.03)
+            except RuntimeError:
+                continue
+            r.hold(CLOSE_STEPS, grip=0.0); r.hold(OPEN_STEPS, grip=gr.pre)
+            r.line(gr.palm, gr.R, allow=(name,), vmax=0.03); r.settle(); squared = True; break
+        p0, R0 = r.W.part_pose(name)
     r.hold(CLOSE_STEPS, grip=0.0)
     p, R = r.W.part_pose(name)
     ax = 0 if r.W.part(name).shape == "bolt" else 2
@@ -222,6 +235,7 @@ def pick(r: Runner, name, grasps, lift=0.10, approach=0.07):
     Tp = inv(T(gr.palm, gr.R)) @ T(p, R)
     gl = gr.R.T @ (gr.g - gr.palm)
     Tp[1, 3] -= gl[1]                     # parallel jaws centre the part between the pads
+    if squared: Tp[0, 3] = Tp[1, 3] = 0.0   # centred between the pads in both jaw-plane axes
     r.held = name; r.grasp = gr; r.inhand = Tp
     if DEBUG: print(f"  pick {name} step {r.steps} g {np.round(gr.g,3)} appr {np.round(gr.R[:,2],2)} fingers {np.round(gr.R[:,1],2)} inhand axis {np.round(Tp[:3,0],2)}")
     pl, Rl = r.palm()
@@ -238,10 +252,23 @@ def release(r: Runner, name, back=0.08):
     r.settle()
     if DEBUG:
         p, R = r.env.part_pose(name); print(f"  release {name} step {r.steps} pos {np.round(p,3)} axis {np.round(R[:,0],2)} z {np.round(R[:,2],2)}")
-    r.hold(OPEN_STEPS, grip=1.0)
+    o = r.W._opts; pre = getattr(r, "pre_grip", None)
+    part_open = o.get("rel_open", False) and pre is not None
+    r.hold(OPEN_STEPS, grip=pre if part_open else 1.0)
     r.held = None
+    for _ in range(o.get("rel_recentre", 0)):   # jaws re-close to contact and re-open: centres the part on the palm
+        r.hold(o.get("rel_close_steps", 5), grip=0.0); r.hold(OPEN_STEPS, grip=pre if part_open else 1.0)
+    if part_open or o.get("rel_settle", 0): r.hold(o.get("rel_settle", 3))
     p, R = r.palm()
-    for q in (p - R[:, 2] * back * 0.5 + UP * back * 0.5, p + UP * back * 0.7, p + UP * back * 0.3):
+    cands = (p - R[:, 2] * back * 0.5 + UP * back * 0.5, p + UP * back * 0.7, p + UP * back * 0.3)
+    if o.get("rel_z", False):
+        try:
+            r.line(p + UP * o.get("rel_z_h", 0.03), R, allow=(name,), vmax=o.get("rel_z_v", VMAX))
+        except RuntimeError:
+            pass
+        if part_open: r.hold(4, grip=1.0)
+        p, R = r.palm(); cands = (p + UP * back * 0.5, p - R[:, 2] * back * 0.5 + UP * back * 0.5, p + UP * back * 0.2)
+    for q in cands:
         try:
             r.line(q, R, allow=(name,)); return
         except RuntimeError:
@@ -300,7 +327,12 @@ def place_pose(r: Runner, name, targets, above=0.06, allow=(), release_back=0.08
             Tpalm = Tw @ inv(r.inhand); pp, Rp = Tpalm[:3, 3], Tpalm[:3, :3]
             r.line(pp + UP * above, Rp, allow=(name, *allow))
     for k in range(r.W._opts.get("place_tries", 2)):
-        r.line(pp, Rp, allow=(name, *allow))
+        if r.W._opts.get("place_slow", False):   # lower and slower final approach before the release
+            pp = pp - UP * r.W._opts.get("place_dz", 0.0)
+            r.line(pp + UP * 0.008, Rp, allow=(name, *allow))
+            r.line(pp, Rp, allow=(name, *allow), vmax=r.W._opts.get("place_v", 0.01))
+        else:
+            r.line(pp, Rp, allow=(name, *allow))
         if not r.W._opts.get("arrive_check", True): break
         r.settle(nmax=6)
         Tw = T(pp, Rp) @ r.inhand; p = r.W.part_pose(name)[0]
@@ -1092,6 +1124,18 @@ def washer_on_bolt(r: Runner, name, bolt):
             if min(np.linalg.norm(cand - t) for t in tried) > 0.001 or k_sp > 40: break
         off = cand
     if not ok: raise RuntimeError("washer_on_bolt: search failed")
+    if o.get("washer_to_rest", False):   # carry it down the shank to just above its rest, centre it on the axis there
+        head_top = (tip[2] - ax[2] * (btp.under_head_x - btp.tip_x)) if ax[2] > 0.9 else None
+        if head_top is not None:
+            pc, Rc = r.palm(); wcz = W.part_pose(name)[0][2]
+            dz = wcz - (head_top + half + o.get("washer_rest_h", 0.002))
+            if dz > 0.002: r.line(pc - UP * dz, Rc, allow=(name, bolt), vmax=0.03)
+            for _ in range(o.get("washer_rest_servo", 2)):
+                _settle_part(r, name); wp = W.part_pose(name)[0]; pc, Rc = r.palm()
+                e = np.array([*axis_xy(wp[2]), wp[2]]) - wp; e[2] = 0.0
+                if np.linalg.norm(e) < 0.0004: break
+                try: r.line(pc + e, Rc, allow=(name, bolt), vmax=0.01)
+                except RuntimeError: break
     release(r, name, o.get("washer_back", 0.08))
 
 def run_goal(r: Runner, goal):

@@ -48,7 +48,15 @@ def run_one(task, seed, pos=0.0, rot=0.0, fix=None, opts=None, fix_seed=None):
     except Exception as e:
         err = f"{type(e).__name__}: {e}"[:200]
     res = r.res
-    return {"task": task, "seed": seed, "hash": scene_hash(task, seed, pos, rot, fix), "pos": pos, "rot": rot, "fix": fix, "clear": clear,
+    qs, worst = [], []
+    for g in env.task.goals:   # finish quality: per measure linear from 25% of tol (1) to tol (0); min per goal
+        ms = env.goal_measures(g)
+        if not ms:
+            qs.append(0.0); continue
+        qs.append(min(float(np.clip((m.tol - m.err) / (0.75 * m.tol), 0, 1)) for m in ms))
+        worst.append(max((m.err / m.tol, f"{m.label} {1000 * m.err:.1f}") for m in ms)[1])
+    return {"q": round(float(np.mean(qs)), 3) if qs else 0.0, "qs": [round(x, 3) for x in qs], "worst": worst,
+            "task": task, "seed": seed, "hash": scene_hash(task, seed, pos, rot, fix), "pos": pos, "rot": rot, "fix": fix, "clear": clear,
             "success": bool(res and res.success), "score": float(res.score) if res else 0.0,
             "steps": r.steps, "err": err, "wall": round(time.time() - t, 1), "stop": (env.protective_stop or {}).get("limit"), "vmax": round(vmax[0], 3),
             "fixture": list(map(float, (env.fixture_pose.x, env.fixture_pose.y, math.degrees(env.fixture_pose.yaw))))}
@@ -80,10 +88,10 @@ def main():
     Path("results").mkdir(exist_ok=True)
     with open(f"results/{tag}.jsonl", "a") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
-    print(f"{'task':28s} succ  score  steps(ok)  n  stops  vmax")
+    print(f"{'task':28s} succ  score  steps(ok)  n  stops  vmax   Q")
     for t, sr, sc, st, n in summarize(rows):
         rs = [r for r in rows if r["task"] == t]
-        print(f"{t:28s} {sr:4.0%} {sc:6.1f} {st:8.0f} {n:3d} {sum(bool(r['stop']) for r in rs):4d} {max(r['vmax'] for r in rs):6.3f}")
+        print(f"{t:28s} {sr:4.0%} {sc:6.1f} {st:8.0f} {n:3d} {sum(bool(r['stop']) for r in rs):4d} {max(r['vmax'] for r in rs):6.3f} {np.mean([r['q'] for r in rs]):5.3f}")
     errs = {}
     for r in rows:
         if r["err"]: errs.setdefault(r["task"], []).append((r["seed"], r["err"][:110]))

@@ -1,0 +1,87 @@
+{
+ "task_id": "hs_washer_on_bolt_plus_hole",
+ "instructions": [
+  "Drop the washer over the standing bolt, and insert the smaller bolt into its hole.",
+  "Slide the washer onto the upright bolt and put the smaller bolt in the hole that matches its size.",
+  "Insert the smaller bolt into its matching hole, then put the washer on the standing bolt."
+ ],
+ "parts": [
+  {
+   "id": "stand_bolt",
+   "part": "bolt_m30x100",
+   "spawn": {
+    "xy": [
+     0.66,
+     -0.38
+    ],
+    "jitter": [
+     0.02,
+     0.015
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": "standing"
+   }
+  },
+  {
+   "id": "small_bolt",
+   "part": "bolt_m16x50",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.13
+    ],
+    "jitter": [
+     0.03,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 7,
+     "leaning": 3
+    }
+   }
+  },
+  {
+   "id": "washer",
+   "part": "washer_m33",
+   "spawn": {
+    "xy": [
+     0.87,
+     -0.07
+    ],
+    "jitter": [
+     0.03,
+     0.04
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "washer",
+   "on": "stand_bolt"
+  },
+  {
+   "part": "small_bolt",
+   "seat": "bore_m16"
+  }
+ ],
+ "ordered": false,
+ "clutter": [
+  {
+   "part": "nut_m12"
+  },
+  {
+   "part": "nut_m16"
+  }
+ ],
+ "decoys": [],
+ "kind": "tabletop",
+ "visibility": "hidden",
+ "description": "hidden-style dev task (team-made)",
+ "wire_id": "4"
+}
