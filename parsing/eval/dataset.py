@@ -28,7 +28,7 @@ def _public():
                               "engine_goals": goals, "task": d["task_id"]})
     return items
 
-def load(splits=("public", "dev", "test", "gap_dev", "gap_test", "test2")):
+def load(splits=("public", "dev", "test", "gap_dev", "gap_test", "test2", "dev2", "test3")):
     items = []
     for i, line in enumerate(l for l in (ROOT / "data/instructions.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
         cat, tags, text, dsl = [x.strip() for x in line.split("|")]
@@ -41,6 +41,12 @@ def load(splits=("public", "dev", "test", "gap_dev", "gap_test", "test2")):
         h = int(hashlib.sha1(text.encode()).hexdigest(), 16)
         items.append({"id": f"g{i:03d}", "split": "gap_dev" if h % 5 < 2 else "gap_test", "category": cat,
                       "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
+    for i, line in enumerate(l for l in (ROOT / "data/dev2.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
+        cat, tags, text, dsl = [x.strip() for x in line.split("|")]
+        items.append({"id": f"d{i:03d}", "split": "dev2", "category": cat, "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
+    for i, line in enumerate(l for l in (ROOT / "data/test3.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
+        cat, tags, text, dsl = [x.strip() for x in line.split("|")]
+        items.append({"id": f"t{i:03d}", "split": "test3", "category": cat, "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})
     for i, line in enumerate(l for l in (ROOT / "data/hidden_style.txt").read_text().splitlines() if l.strip() and not l.startswith("#")):
         cat, tags, text, dsl = [x.strip() for x in line.split("|")]
         items.append({"id": f"h{i:03d}", "split": "test2", "category": cat, "tags": [t for t in tags.split(",") if t], "text": text, "gold": gold(dsl), "dsl": dsl})

@@ -1,103 +1,18 @@
 {
 "model": "Qwen3-1.7B",
-"load_s": 10.790167093276978,
-"lat_mean": 7.4631617069244385,
-"rss_gb": 12.339932,
+"load_s": 10.87464714050293,
+"lat_mean": 7.929437637329102,
+"rss_gb": 12.339936,
 "preds": {
-"i083|Cover the hole that matches the bolt with the washer.": {
+"t001|Move whichever bolt is closer to the tray into it.": {
 "goals": [
-{
-"part": {
-"kind": "washer"
-},
-"seat": {
-"kind": "hole",
-"for": {
-"kind": "bolt"
-}
-}
-}
-],
-"ordered": false
-},
-"g049|Cover the left hole with the washer.": {
-"goals": [
-{
-"part": {
-"kind": "washer"
-},
-"seat": {
-"kind": "hole",
-"pos": "left"
-}
-}
-],
-"ordered": false
-},
-"g104|Lay the washer over the M30 hole and push the M30 through it.": {
-"goals": [
-{
-"part": {
-"kind": "washer"
-},
-"seat": {
-"kind": "hole",
-"size": "M30"
-}
-},
 {
 "part": {
 "kind": "bolt",
-"size": "M30"
+"pos": "near_tray"
 },
 "seat": {
-"kind": "hole"
-},
-"on": {
-"kind": "washer"
-}
-}
-],
-"ordered": true
-},
-"h002|Cover the M24 hole with the washer, and afterwards insert the M24 bolt through it.": {
-"goals": [
-{
-"part": {
-"kind": "washer"
-},
-"seat": {
-"kind": "hole",
-"size": "M24"
-}
-},
-{
-"part": {
-"kind": "bolt",
-"size": "M24"
-},
-"seat": {
-"kind": "hole"
-},
-"on": {
-"kind": "washer"
-}
-}
-],
-"ordered": true
-},
-"h015|Cover the hole nearest the robot with the washer.": {
-"goals": [
-{
-"part": {
-"kind": "washer"
-},
-"seat": {
-"kind": "hole",
-"for": {
-"kind": "bolt",
-"pos": "near_robot"
-}
+"kind": "tray"
 }
 }
 ],

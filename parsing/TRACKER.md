@@ -27,3 +27,8 @@ Headline metric: exact-match accuracy of the full parsed goal spec (goals + orde
 - [x] `resolve_goals` review + `rcparse.api.resolve_goals` fix (spec_index, content-matched legacy fill)
 - [x] parser_llm path, size, latency
 - [x] Pushed to teamblue `parsing`
+
+## v3 (parent: fix the 11 v2 misses on dev only)
+- [x] dev2 (27 new dev items for the 11 failure classes): rules v3 27/27
+- [x] Earlier frozen sets 100% (no longer clean held-out); fresh frozen test3 (28): **89.3%** rules, 92.9% + LLM fallback; basic grid 100%; engine episodes 40/40; resolver 16/16
+- [x] Pushed to teamblue `parsing`

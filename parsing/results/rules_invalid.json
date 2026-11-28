@@ -1,28 +1,8 @@
 [
 {
-"id": "i083",
-"split": "test",
-"text": "Cover the hole that matches the bolt with the washer."
-},
-{
-"id": "g049",
-"split": "gap_test",
-"text": "Cover the left hole with the washer."
-},
-{
-"id": "g104",
-"split": "gap_test",
-"text": "Lay the washer over the M30 hole and push the M30 through it."
-},
-{
-"id": "h002",
-"split": "test2",
-"text": "Cover the M24 hole with the washer, and afterwards insert the M24 bolt through it."
-},
-{
-"id": "h015",
-"split": "test2",
-"text": "Cover the hole nearest the robot with the washer."
+"id": "t001",
+"split": "test3",
+"text": "Move whichever bolt is closer to the tray into it."
 },
 {
 "id": "gen_test064p0",

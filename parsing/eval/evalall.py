@@ -6,7 +6,7 @@ show = sys.argv[sys.argv.index("--show") + 1].split(",") if "--show" in sys.argv
 items = dataset.load() + json.load(open("../data/gen_dev.json")) + json.load(open("../data/gen_test.json")) + json.load(open("../data/para.json")) + json.load(open("../data/basic.json"))
 preds = [mod.parse(x["text"]) for x in items]; rows = score.evaluate(items, preds)
 out = []
-for sp in ["public", "dev", "test", "gap_dev", "gap_test", "test2", "gen_dev", "gen_test", "para_dev", "para_test", "basic"]:
+for sp in ["public", "dev", "test", "gap_dev", "dev2", "gap_test", "test2", "test3", "gen_dev", "gen_test", "para_dev", "para_test", "basic"]:
     r = [z for z in rows if z["split"] == sp]; out.append(f"{sp} {sum(z['exact'] for z in r)}/{len(r)}")
 print(" | ".join(out))
 n = 0

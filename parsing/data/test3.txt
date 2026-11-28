@@ -1,0 +1,29 @@
+# test3: fresh frozen set written after v3 rule work, before running any parser on it. category | tags | instruction | gold
+tray | size_rel | Take the bigger nut over to the tray. | nut[r=largest] > tray
+tray | position | Move whichever bolt is closer to the tray into it. | bolt[p=near_tray] > tray
+tray_standing | standing | Set the 100 mm bolt in the tray on its head. | bolt[s=M30] > tray standing
+tray_standing | standing,size_rel | Put the smallest bolt into the tray upright, resting on its head. | bolt[r=smallest] > tray standing
+bolt_hole | size_rel | Push the shorter bolt into the hole it fits. | bolt[r=smallest] > hole
+bolt_hole | explicit_size | Fit the M16 bolt into the 20 mm hole. | bolt[s=M16] > hole
+bolt_hole | position | Insert the bolt farther from the robot into its fixture. | bolt[p=far_robot] > hole
+nut_pocket | size_rel | Seat the middle nut in the pocket that fits it. | nut[r=middle] > hex
+nut_pocket | explicit_size | Put the M36 nut into the 60 mm hex pocket. | nut[s=M36] > hex
+nut_pocket | position | Place the nut nearest the fixture in its hex pocket. | nut[p=near_fixture] > hex
+washer_hole | seat_for | Lay the washer over the hole that the longer bolt goes into. | washer > hole[for=bolt[r=largest]]
+washer_hole | seat_size | Set the washer over the M16 hole. | washer > hole[s=M16]
+washer_hole | seat_pos | Place the washer over the hole closest to the robot. | washer > hole[p=near_robot]
+bolt_washer_hole | stack,ordered | Put the washer over the M24 hole and then drive the M24 bolt through the washer into the hole. | ORD washer > hole[s=M24] ; bolt[s=M24] > hole on washer
+bolt_washer_hole | stack,ordered | First place the washer on the hole for the larger bolt; then insert that bolt through it. | ORD washer > hole[for=bolt[r=largest]] ; bolt[r=largest] > hole on washer
+washer_on_bolt | stack | Fit the washer over the bolt that is standing on its head. | washer on bolt[st=standing]
+washer_on_bolt | stack | Put the washer on the upright M24 bolt. | washer on bolt[s=M24,st=standing]
+multi | ordered | Put the larger bolt in the tray, then seat the smaller nut in its pocket. | ORD bolt[r=largest] > tray ; nut[r=smallest] > hex
+multi | unordered | Put the nut in the tray and the shorter bolt in its hole. | nut > tray ; bolt[r=smallest] > hole
+multi | ordered,standing | Stand the M24 bolt on its head in the tray, and after that put the washer over the M30 hole. | ORD bolt[s=M24] > tray standing ; washer > hole[s=M30]
+multi | ordered | Seat the M24 nut first, then the M30 nut, each in its own pocket. | ORD nut[s=M24] > hex ; nut[s=M30] > hex
+multi | other | Put the bolt nearer the robot in its hole and the other bolt in the tray. | bolt[p=near_robot] > hole ; bolt[p=far_robot] > tray
+multi | ordered,stack | Move the nut to the tray; afterwards, place the washer over the M30 hole and put the M30 bolt through it. | ORD nut > tray ; washer > hole[s=M30] ; bolt[s=M30] > hole on washer
+multi | size_only | Put the M36 in its pocket and the M16 in its hole. | nut[s=M36] > hex ; bolt[s=M16] > hole
+multi | shared_seat | Put the larger bolt and the smaller nut into their places in the fixture. | bolt[r=largest] > hole ; nut[r=smallest] > hex
+multi | ordered | Once the nut is in its hex pocket, put the bolt in the tray. | ORD nut > hex ; bolt > tray
+multi | ordered | Put the bolt in its hole after you have put the nut in the tray. | ORD nut > tray ; bolt > hole
+tray | negation | Move only the larger washer to the tray. | washer[r=largest] > tray

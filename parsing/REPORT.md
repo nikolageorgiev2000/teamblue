@@ -1,3 +1,37 @@
+# Instruction parsing: v3 update
+
+**rules v3 fix all 11 v2 misses. On a fresh frozen set written after the fixes (test3, 28 items) they get 89.3%, or 92.9% with the Qwen3-1.7B fallback. They stay at 100% on the 12,343-item basic grid.**
+
+- **Fixes**, made on new dev items only (`data/dev2.txt`, 27 items for the failure classes):
+  - "cover the X hole with/using the washer" and "use the washer to cover …" become washer-over-hole;
+  - "so (that) it stands on its head" sets the standing pose;
+  - a bare "the M30" in a stack or pose goal becomes a bolt (or a washer when it goes on a bolt);
+  - "the other/remaining bolt" takes the complement of the last description (rank, near/far, left/right);
+  - "but first / but before that" reorders the goals;
+  - a gerund seat verb with no destination ("before seating the nut") means the part's own seat;
+  - "washer onto the bolt and the nut into the tray" no longer shares the tray.
+- **Caveat:** the earlier frozen sets (test, gap_test, test2) are now 100%, but their failure texts were known when the dev items were written, so they no longer count as held-out. Held-out below means test3 + para_test.
+- **test3 misses:** "Move whichever bolt is closer to the tray into it" (empty parse; the LLM fallback fixes it), "the hole it fits" (adds a spurious goal), and "the middle nut" (read as a position, gold says rank; the phrase is ambiguous).
+
+| approach | public (25) | dev (59) | test (77) | gap_dev (48) | dev2 (27) | gap_test (59) | test2 (32) | test3 (28) | gen_test (300) | para_dev (127) | para_test (137) | basic (12343) | **held-out (165)** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline parse.py | 100.0 | 32.2 | 31.2 | 20.8 | 0.0 | 18.6 | 9.4 | 21.4 | 15.7 | 6.3 | 14.6 | 35.1 | **15.8** |
+| rules v1 | 100.0 | 100.0 | 97.4 | 41.7 | 18.5 | 35.6 | 81.2 | 75.0 | 100.0 | 91.3 | 89.8 | 67.2 | **87.3** |
+| rules v2 (97a70bc) | 100.0 | 100.0 | 97.4 | 100.0 | 14.8 | 89.8 | 84.4 | 82.1 | 100.0 | 91.3 | 92.7 | 100.0 | **90.9** |
+| rules v3 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 89.3 | 100.0 | 91.3 | 92.7 | 100.0 | **92.1** |
+| rules v3 + Qwen3-1.7B fallback | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 92.9 | 100.0 | 91.3 | 92.7 | 100.0 | **92.7** |
+
+Per goal type, held-out (test + gap_test + test2 + para_test), exact % (n):
+
+| approach | tray | tray_standing | bolt_hole | nut_pocket | washer_hole | bolt_washer_hole | washer_on_bolt | multi |
+|---|---|---|---|---|---|---|---|---|
+| baseline parse.py | 80.0 (5) | 16.7 (12) | 47.4 (19) | 46.7 (15) | 0.0 (23) | 0.0 (20) | 0.0 (24) | 8.5 (47) |
+| rules v1 | 80.0 (5) | 91.7 (12) | 89.5 (19) | 93.3 (15) | 91.3 (23) | 100.0 (20) | 91.7 (24) | 74.5 (47) |
+| rules v2 (97a70bc) | 80.0 (5) | 91.7 (12) | 94.7 (19) | 93.3 (15) | 100.0 (23) | 100.0 (20) | 91.7 (24) | 80.9 (47) |
+| rules v3 | 80.0 (5) | 91.7 (12) | 94.7 (19) | 93.3 (15) | 100.0 (23) | 100.0 (20) | 91.7 (24) | 85.1 (47) |
+| rules v3 + Qwen3-1.7B fallback | 100.0 (5) | 91.7 (12) | 94.7 (19) | 93.3 (15) | 100.0 (23) | 100.0 (20) | 91.7 (24) | 85.1 (47) |
+
+
 # Instruction parsing: v2 update
 
 **Headline: rules v2 get 92.5% exact on 305 held-out instructions (rules v1: 80.3%, bundled `parse.py`: 19.0%) and 100% on a 12,343-item grid of basic single-goal instructions (v1: 67.2%).**

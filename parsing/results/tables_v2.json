@@ -18,6 +18,10 @@
      10,
      48
     ],
+    "dev2": [
+     0,
+     27
+    ],
     "gap_test": [
      11,
      59
@@ -25,6 +29,10 @@
     "test2": [
      3,
      32
+    ],
+    "test3": [
+     6,
+     28
     ],
     "gen_test": [
      47,
@@ -44,41 +52,41 @@
     ]
    },
    "held": [
-    58,
-    305
+    26,
+    165
    ],
    "cat": {
     "tray": [
-     0.5357142857142857,
-     28
+     0.8,
+     5
     ],
     "tray_standing": [
-     0.23809523809523808,
-     21
+     0.16666666666666666,
+     12
     ],
     "bolt_hole": [
-     0.3611111111111111,
-     36
+     0.47368421052631576,
+     19
     ],
     "nut_pocket": [
-     0.37037037037037035,
-     27
+     0.4666666666666667,
+     15
     ],
     "washer_hole": [
      0.0,
-     40
+     23
     ],
     "bolt_washer_hole": [
      0.0,
-     31
+     20
     ],
     "washer_on_bolt": [
-     0.027777777777777776,
-     36
+     0.0,
+     24
     ],
     "multi": [
-     0.16279069767441862,
-     86
+     0.0851063829787234,
+     47
     ]
    },
    "fails": [
@@ -161,7 +169,7 @@
     "Put the nut farthest from the fixture into the tray, then put the remaining nut in its pocket."
    ]
   },
-  "rules v1 (pushed earlier)": {
+  "rules v1": {
    "split": {
     "public": [
      25,
@@ -179,6 +187,10 @@
      20,
      48
     ],
+    "dev2": [
+     5,
+     27
+    ],
     "gap_test": [
      21,
      59
@@ -186,6 +198,10 @@
     "test2": [
      26,
      32
+    ],
+    "test3": [
+     21,
+     28
     ],
     "gen_test": [
      300,
@@ -205,41 +221,41 @@
     ]
    },
    "held": [
-    245,
-    305
+    144,
+    165
    ],
    "cat": {
     "tray": [
-     0.75,
-     28
+     0.8,
+     5
     ],
     "tray_standing": [
-     0.7619047619047619,
-     21
+     0.9166666666666666,
+     12
     ],
     "bolt_hole": [
-     0.9722222222222222,
-     36
+     0.8947368421052632,
+     19
     ],
     "nut_pocket": [
-     0.7777777777777778,
-     27
+     0.9333333333333333,
+     15
     ],
     "washer_hole": [
-     0.825,
-     40
+     0.9130434782608695,
+     23
     ],
     "bolt_washer_hole": [
-     0.9354838709677419,
-     31
+     1.0,
+     20
     ],
     "washer_on_bolt": [
      0.9166666666666666,
-     36
+     24
     ],
     "multi": [
-     0.6627906976744186,
-     86
+     0.7446808510638298,
+     47
     ]
    },
    "fails": [
@@ -289,7 +305,7 @@
     "Put the nut farthest from the fixture into the tray, then put the remaining nut in its pocket."
    ]
   },
-  "rules v2": {
+  "rules v2 (97a70bc)": {
    "split": {
     "public": [
      25,
@@ -307,6 +323,10 @@
      48,
      48
     ],
+    "dev2": [
+     4,
+     27
+    ],
     "gap_test": [
      53,
      59
@@ -314,6 +334,10 @@
     "test2": [
      27,
      32
+    ],
+    "test3": [
+     23,
+     28
     ],
     "gen_test": [
      300,
@@ -333,41 +357,41 @@
     ]
    },
    "held": [
-    282,
-    305
+    150,
+    165
    ],
    "cat": {
     "tray": [
-     1.0,
-     28
+     0.8,
+     5
     ],
     "tray_standing": [
-     0.8095238095238095,
-     21
+     0.9166666666666666,
+     12
     ],
     "bolt_hole": [
-     1.0,
-     36
+     0.9473684210526315,
+     19
     ],
     "nut_pocket": [
-     1.0,
-     27
+     0.9333333333333333,
+     15
     ],
     "washer_hole": [
-     0.925,
-     40
+     1.0,
+     23
     ],
     "bolt_washer_hole": [
-     0.9354838709677419,
-     31
+     1.0,
+     20
     ],
     "washer_on_bolt": [
      0.9166666666666666,
-     36
+     24
     ],
     "multi": [
-     0.872093023255814,
-     86
+     0.8085106382978723,
+     47
     ]
    },
    "fails": [
@@ -384,7 +408,7 @@
     "Put the nut farthest from the fixture into the tray, then put the remaining nut in its pocket."
    ]
   },
-  "rules v2 + Qwen3-1.7B fallback": {
+  "rules v3": {
    "split": {
     "public": [
      25,
@@ -395,20 +419,28 @@
      59
     ],
     "test": [
-     76,
+     77,
      77
     ],
     "gap_dev": [
      48,
      48
     ],
+    "dev2": [
+     27,
+     27
+    ],
     "gap_test": [
-     54,
+     59,
      59
     ],
     "test2": [
-     28,
+     32,
      32
+    ],
+    "test3": [
+     25,
+     28
     ],
     "gen_test": [
      300,
@@ -428,61 +460,142 @@
     ]
    },
    "held": [
-    285,
-    305
+    152,
+    165
+   ],
+   "cat": {
+    "tray": [
+     0.8,
+     5
+    ],
+    "tray_standing": [
+     0.9166666666666666,
+     12
+    ],
+    "bolt_hole": [
+     0.9473684210526315,
+     19
+    ],
+    "nut_pocket": [
+     0.9333333333333333,
+     15
+    ],
+    "washer_hole": [
+     1.0,
+     23
+    ],
+    "bolt_washer_hole": [
+     1.0,
+     20
+    ],
+    "washer_on_bolt": [
+     0.9166666666666666,
+     24
+    ],
+    "multi": [
+     0.851063829787234,
+     47
+    ]
+   },
+   "fails": []
+  },
+  "rules v3 + Qwen3-1.7B fallback": {
+   "split": {
+    "public": [
+     25,
+     25
+    ],
+    "dev": [
+     59,
+     59
+    ],
+    "test": [
+     77,
+     77
+    ],
+    "gap_dev": [
+     48,
+     48
+    ],
+    "dev2": [
+     27,
+     27
+    ],
+    "gap_test": [
+     59,
+     59
+    ],
+    "test2": [
+     32,
+     32
+    ],
+    "test3": [
+     26,
+     28
+    ],
+    "gen_test": [
+     300,
+     300
+    ],
+    "para_dev": [
+     116,
+     127
+    ],
+    "para_test": [
+     127,
+     137
+    ],
+    "basic": [
+     12343,
+     12343
+    ]
+   },
+   "held": [
+    153,
+    165
    ],
    "cat": {
     "tray": [
      1.0,
-     28
+     5
     ],
     "tray_standing": [
-     0.8095238095238095,
-     21
+     0.9166666666666666,
+     12
     ],
     "bolt_hole": [
-     1.0,
-     36
+     0.9473684210526315,
+     19
     ],
     "nut_pocket": [
-     1.0,
-     27
+     0.9333333333333333,
+     15
     ],
     "washer_hole": [
-     0.975,
-     40
+     1.0,
+     23
     ],
     "bolt_washer_hole": [
-     0.967741935483871,
-     31
+     1.0,
+     20
     ],
     "washer_on_bolt": [
      0.9166666666666666,
-     36
+     24
     ],
     "multi": [
-     0.872093023255814,
-     86
+     0.851063829787234,
+     47
     ]
    },
-   "fails": [
-    "Stand the M30 on its head in the tray.",
-    "Before seating the nut, put the bolt in its hole.",
-    "Put the nut in its pocket, but first put the bolt in the tray.",
-    "Lay the washer over the M30 hole and push the M30 through it.",
-    "Put the longer bolt in the tray so that it stands on its head.",
-    "Put the washer onto the standing bolt and the nut into the tray.",
-    "Cover the hole nearest the robot with the washer.",
-    "Put the bolt nearer the tray into the tray first, and then put the other bolt into its hole.",
-    "Put the nut farthest from the fixture into the tray, then put the remaining nut in its pocket."
-   ]
+   "fails": []
   }
  },
  "meta": {
   "Qwen3-1.7B": {
-   "load_s": 10.790167093276978,
-   "lat_mean": 7.4631617069244385,
-   "rss_gb": 12.339932
+   "load_s": 10.87464714050293,
+   "lat_mean": 7.929437637329102,
+   "rss_gb": 12.339936
   }
  }
 }
