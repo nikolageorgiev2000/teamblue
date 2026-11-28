@@ -1,0 +1,33 @@
+{
+ "task_id": "traystand_m30_standing",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "m30 standing to stand in tray",
+ "description": "m30 standing to stand in tray",
+ "parts": [
+  {
+   "id": "bolt",
+   "part": "bolt_m30x100",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "standing"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "bolt",
+   "seat": "tray",
+   "pose": "standing"
+  }
+ ]
+}

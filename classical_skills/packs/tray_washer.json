@@ -1,0 +1,32 @@
+{
+ "task_id": "tray_washer",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "washer to tray",
+ "description": "washer to tray",
+ "parts": [
+  {
+   "id": "washer",
+   "part": "washer_m33",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "lying"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "washer",
+   "seat": "tray"
+  }
+ ]
+}

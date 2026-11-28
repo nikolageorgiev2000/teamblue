@@ -10,3 +10,7 @@ weights/
 *.pt
 *.safetensors
 *.ckpt
+
+# classical_skills
+classical_skills/pack/
+classical_skills/out/

@@ -1,0 +1,32 @@
+{
+ "task_id": "tray_nut30_flat",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "nut m30 flat to tray",
+ "description": "nut m30 flat to tray",
+ "parts": [
+  {
+   "id": "nut",
+   "part": "nut_m30",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "lying"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "nut",
+   "seat": "tray"
+  }
+ ]
+}

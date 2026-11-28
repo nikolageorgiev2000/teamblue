@@ -1,0 +1,32 @@
+{
+ "task_id": "hex_m36_flat",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "nut m36 flat to hex pocket",
+ "description": "nut m36 flat to hex pocket",
+ "parts": [
+  {
+   "id": "nut",
+   "part": "nut_m36",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "lying"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "nut",
+   "seat": "hex_m36"
+  }
+ ]
+}

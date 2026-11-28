@@ -1,0 +1,32 @@
+{
+ "task_id": "hex_m30_edge",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "nut m30 edge to hex pocket",
+ "description": "nut m30 edge to hex pocket",
+ "parts": [
+  {
+   "id": "nut",
+   "part": "nut_m30",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "on_edge"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "nut",
+   "seat": "hex_m30"
+  }
+ ]
+}
