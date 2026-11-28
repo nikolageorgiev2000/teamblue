@@ -37,3 +37,25 @@ Goal reading on the updated pack (goal images at HOME, a4979fc): 100% of 100 pub
 ## Runtime
 - L40S GPU (Option C measurement): about 350–365 ms for a full 3-view estimate; the net is 15–40 ms, the rest is CPU solving.
 - CPU only (8-core VM, torch CPU): about 1.3–3 s per 3-view estimate, about 2 s wrist only.
+
+## Multi-view wrist survey (`observe_many`), 1 vs 2 vs 3 poses
+100 sim episodes on the updated pack (pub 40, wide 30, seated 30; each rendered from 9 candidate poses, all
+inside the safety box and J1/J3 ranges). Every frame uses wrist + side views; frames are fused by
+`fuse_frames`. A part counts if it is ≥30 px in any of the 9 frames. "Seated" (parts already in bores, pockets
+and the tray) is the occlusion-heavy split.
+
+| poses (`SURVEY_POSES`) | fixture ok | parts ok | det / id / state | seated parts ok | 3 mm/3° | GT parts missed |
+|---|---|---|---|---|---|---|
+| 1: v2/v3 survey (fingers −y) | 100% | 79% | 92 / 94 / 96% | 48% | 45% | 21 / 303 |
+| 1: same TCP, fingers +y (best single) | 100% | 88% | 97 / 96 / 99% | 74% | 69% | 3 / 303 |
+| 2: both of the above | 100% | 91% | 98 / 96 / 99% | 77% | 68% | 1 / 303 |
+| 3: + TCP (0.80, −0.20, 0.50), fingers −y | 100% | 92% | 98 / 98 / 99% | 80% | 66% | 0 / 303 |
+
+- Turning the tool 180° at the same survey position puts the offset wrist camera on the other side of the
+  flange. It sees the seated parts and the far side of the table much better.
+- Fusion is a per-object median, so adding views mostly fixes detection and identity. Precision stays at
+  the best single view's level (about 1–1.4 mm median 3D).
+- `needs_view` (in view but missed in most frames, or fused conf < 0.7) flags 79% of wrong parts and 14% of
+  right ones with 2 poses (89% / 16% with 3). `World.occluded()` lists those ids, so the policy can ask for
+  another pose.
+- CPU runtime is about 1.3–2 s per frame (L40S about 0.35 s), so 2 poses cost about 0.7 s on the judged GPU.

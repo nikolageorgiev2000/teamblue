@@ -92,8 +92,9 @@ class PerceivedWorld:
         self._pose, self.parts, self.aliases = pose, parts, dict(aliases or {}); self.fixture_info = {}
 
     def occluded(self):
-        """Ids of objects that were in view but missed in most frames ('fixture' if its fit is weak)."""
-        o = [p["part_id"] for p in self.parts if p.get("occluded")]
+        """Ids worth another viewpoint: in view but missed in most frames, or fused confidence < NEEDS_VIEW_CONF
+        ('fixture' if its fit is weak)."""
+        o = [p["part_id"] for p in self.parts if p.get("needs_view", p.get("occluded"))]
         return (["fixture"] if self.fixture_info.get("occluded") else []) + o
 
     def _find(self, name):
@@ -151,6 +152,9 @@ def _in_view(cam, X, margin=20):
     return bool(z[0] > 0.05 and margin <= uv[0, 0] <= W - margin and margin <= uv[0, 1] <= H - margin)
 
 
+NEEDS_VIEW_CONF = 0.7  # on 100 episodes x 2 survey poses: flags 79% of wrong parts, 14% of right ones
+
+
 def fuse_frames(Es, cluster_m=0.02):
     """Fuse per-frame estimates (dicts from infer.estimate: pose, info, parts, cams) of a static scene.
     Returns (fixture pose or None, fixture info, parts). Each part: id from summed class probabilities, median position,
@@ -187,6 +191,7 @@ def fuse_frames(Es, cluster_m=0.02):
                     "R": part_rot(KIND[pid], state, best["yaw"], best.get("axis")), "score": pr, "probs": (prob / prob.sum()).tolist(),
                     "conf": pr * vis, "n_det": len(fr), "n_view": nv,
                     "occluded": bool(nv > 0 and (vis < 0.5 or (len(fr) == 1 and nv >= 2)))})
+        out[-1]["needs_view"] = bool(out[-1]["occluded"] or out[-1]["conf"] < NEEDS_VIEW_CONF)
     return pose, finfo, sorted(out, key=lambda p: -p["conf"])
 
 
@@ -283,6 +288,13 @@ class NetPerception:
 
 
 _DEFAULT = None
+
+# Wrist survey poses (palm TCP world xyz m, finger direction in xy; tool pointing down), all inside the a4979fc
+# safety box (joint-origin margin >= 0.15 m) and J1/J3 ranges. Ranked on 100 sim episodes (ACCURACY.md):
+# one pose -> SURVEY_POSES[0]; two -> [0, 1]; three -> all.
+SURVEY_POSES = [((0.66, -0.20, 0.55), (0, 1)),    # v2/v3 survey position, tool turned 180 deg (fingers +y)
+                ((0.66, -0.20, 0.55), (0, -1)),   # v2/v3 survey pose
+                ((0.80, -0.20, 0.50), (0, -1))]
 
 
 def estimate(wrist_img_rgb, joint_pos, left_img=None, right_img=None):
