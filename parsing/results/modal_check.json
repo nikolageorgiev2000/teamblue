@@ -1,0 +1,569 @@
+{
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.2",
+ "gpu": "NVIDIA A10",
+ "device": "cuda:0",
+ "dtype": "torch.bfloat16",
+ "load_s": 5.786820411682129,
+ "n": 20,
+ "lat_mean": 0.9344309329986572,
+ "lat_p95": 1.4536950588226318,
+ "lat_max": 1.7790439128875732,
+ "gpu_peak_gb": 3.754392064,
+ "valid": 15,
+ "routed": [
+  [
+   "Move whichever bolt is closer to the tray into it.",
+   "llm",
+   0.529
+  ],
+  [
+   "Place the biggest bolt into the tray that is upright. It should go into the tray located on its base. Make sure to put the largest bolt there.",
+   "rules",
+   1.762
+  ],
+  [
+   "Place the biggest bolt into the tray that is upright. It should go into the tray on its head. Make sure you put the largest bolt there.",
+   "llm",
+   1.229
+  ],
+  [
+   "Place the M24 nut into its corresponding hex pocket; after that, position the washer over the hole located at the opposite end from the robot.",
+   "llm",
+   1.297
+  ],
+  [
+   "Place the nut which is farthest from the robot into the corresponding hex pocket. Additionally, position the washer over the hole that aligns with the bigger bolt.",
+   "llm",
+   1.13
+  ],
+  [
+   "Place the longer bolt into the tray, with its head touching the surface. Take the other bolt and set it aside. Make sure the longer one is positioned upright in the tray.",
+   "llm",
+   1.01
+  ]
+ ],
+ "outs": [
+  [
+   "Move whichever bolt is closer to the tray into it.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "pos": "near_tray"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": false
+   },
+   true
+  ],
+  [
+   "Place the biggest bolt into the tray that is upright. It should go into the tray located on its base. Make sure to put the largest bolt there.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "tray",
+       "pos": "near_robot"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "state": "standing"
+      },
+      "seat": {
+       "kind": "tray",
+       "pos": "near_robot"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "tray",
+       "pos": "near_robot"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   false
+  ],
+  [
+   "Place the biggest bolt into the tray that is upright. It should go into the tray on its head. Make sure you put the largest bolt there.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "tray",
+       "pos": "middle"
+      },
+      "pose": "standing"
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest",
+       "state": "leaning"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Place the M24 nut into its corresponding hex pocket; after that, position the washer over the hole located at the opposite end from the robot.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut",
+       "size": "M24"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     },
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "for": {
+        "kind": "nut",
+        "size": "M24",
+        "pos": "far_robot"
+       }
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Place the nut which is farthest from the robot into the corresponding hex pocket. Additionally, position the washer over the hole that aligns with the bigger bolt.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut",
+       "pos": "far_robot"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     },
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "for": {
+        "kind": "bolt",
+        "rank": "largest"
+       }
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Place the longer bolt into the tray, with its head touching the surface. Take the other bolt and set it aside. Make sure the longer one is positioned upright in the tray.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "tray"
+      },
+      "pose": "standing"
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "state": "leaning"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Take the bigger nut over to the tray.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": false
+   },
+   true
+  ],
+  [
+   "Put the washer over the M24 hole and then drive the M24 bolt through the washer into the hole.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "size": "M24"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "size": "M24"
+      },
+      "seat": {
+       "kind": "hole"
+      },
+      "on": {
+       "kind": "washer"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Stand the M24 bolt on its head in the tray, and after that put the washer over the M30 hole.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "size": "M24",
+       "rank": "smallest"
+      },
+      "seat": {
+       "kind": "tray"
+      },
+      "pose": "standing"
+     },
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "size": "M30"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Put the larger bolt and the smaller nut into their places in the fixture.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "largest"
+      },
+      "seat": {
+       "kind": "seat"
+      }
+     },
+     {
+      "part": {
+       "kind": "nut",
+       "rank": "smallest"
+      },
+      "seat": {
+       "kind": "seat"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   false
+  ],
+  [
+   "Move the nut to the tray; afterwards, place the washer over the M30 hole and put the M30 bolt through it.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     },
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "size": "M30"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "size": "M30"
+      },
+      "seat": {
+       "kind": "hole"
+      },
+      "on": {
+       "kind": "washer"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Fit the washer over the bolt that is standing on its head.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "on": {
+       "kind": "bolt",
+       "state": "standing"
+      }
+     }
+    ],
+    "ordered": false
+   },
+   true
+  ],
+  [
+   "Seat the M24 nut first, then the M30 nut, each in its own pocket.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut",
+       "size": "M24"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     },
+     {
+      "part": {
+       "kind": "nut",
+       "size": "M30"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Put the bolt nearer the robot in its hole and the other bolt in the tray.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "smallest"
+      },
+      "seat": {
+       "kind": "hole"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "state": "leaning"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Lay the washer over the hole that the longer bolt goes into.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "washer"
+      },
+      "seat": {
+       "kind": "hole",
+       "for": {
+        "kind": "bolt",
+        "rank": "largest"
+       }
+      }
+     }
+    ],
+    "ordered": false
+   },
+   true
+  ],
+  [
+   "Put the M36 in its pocket and the M16 in its hole.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "size": "M36"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt",
+       "size": "M16"
+      },
+      "seat": {
+       "kind": "hole"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   false
+  ],
+  [
+   "Once the nut is in its hex pocket, put the bolt in the tray.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut"
+      },
+      "seat": {
+       "kind": "hex_pocket"
+      }
+     },
+     {
+      "part": {
+       "kind": "bolt"
+      },
+      "seat": {
+       "kind": "tray"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   true
+  ],
+  [
+   "Insert the bolt farther from the robot into its fixture.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "pos": "far_robot"
+      },
+      "seat": {
+       "kind": "seat"
+      }
+     }
+    ],
+    "ordered": true
+   },
+   false
+  ],
+  [
+   "Push the shorter bolt into the hole it fits.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "bolt",
+       "rank": "smallest"
+      },
+      "seat": {
+       "kind": "hole"
+      }
+     }
+    ],
+    "ordered": false
+   },
+   true
+  ],
+  [
+   "Seat the middle nut in the pocket that fits it.",
+   {
+    "goals": [
+     {
+      "part": {
+       "kind": "nut",
+       "rank": "middle"
+      },
+      "seat": {
+       "kind": "hole",
+       "for": {
+        "kind": "nut",
+        "rank": "middle"
+       }
+      }
+     }
+    ],
+    "ordered": false
+   },
+   false
+  ]
+ ]
+}
