@@ -152,6 +152,7 @@ def _in_view(cam, X, margin=20):
     return bool(z[0] > 0.05 and margin <= uv[0, 0] <= W - margin and margin <= uv[0, 1] <= H - margin)
 
 
+MIN_SUPPORT = 0.34    # drop parts seen in < 1/3 of the views covering them (needed beyond 3 fused views)
 NEEDS_VIEW_CONF = 0.7  # on 100 episodes x 2 survey poses: flags 79% of wrong parts, 14% of right ones
 
 
@@ -192,6 +193,7 @@ def fuse_frames(Es, cluster_m=0.02):
                     "conf": pr * vis, "n_det": len(fr), "n_view": nv,
                     "occluded": bool(nv > 0 and (vis < 0.5 or (len(fr) == 1 and nv >= 2)))})
         out[-1]["needs_view"] = bool(out[-1]["occluded"] or out[-1]["conf"] < NEEDS_VIEW_CONF)
+    out = [p for p in out if p["n_view"] < 3 or p["n_det"] >= max(2, MIN_SUPPORT * p["n_view"])]
     return pose, finfo, sorted(out, key=lambda p: -p["conf"])
 
 
@@ -292,6 +294,14 @@ _DEFAULT = None
 # Wrist survey poses (palm TCP world xyz m, finger direction in xy; tool pointing down), all inside the a4979fc
 # safety box (joint-origin margin >= 0.15 m) and J1/J3 ranges. Ranked on 100 sim episodes (ACCURACY.md):
 # one pose -> SURVEY_POSES[0]; two -> [0, 1]; three -> all.
+# v5 survey sequence (mv study: 124 occlusion-heavy episodes x 16 candidate views, greedy selection, held-out scoring).
+# Joint positions (rad) from IK at HOME; all inside the safety box (>= 0.19 m) and the J1/J3 ranges. Use the first 3,
+# all 5 if World.occluded() is non-empty after 3. Parts ok 60/69/71% for 1/3/5 views (occluded pile 53/67/72%).
+SURVEY_Q = [(-3.1805, -1.5802, -1.8862, -1.2459, 1.5708, 0.3538),   # TCP (0.66,-0.20,0.55) down, fingers +y (v4 pose)
+            (-2.9050, -1.5625, -1.9979, -1.1520, 1.5708, 0.6293),   # TCP (0.66,-0.02,0.50) down, fingers +y
+            (-2.1790, -0.9772, -2.4304, -1.4863, 0.9889, 2.2111),   # TCP (0.42, 0.06,0.50) tilted, looking at (0.62,-0.18,0.05)
+            (-2.4855, -1.5930, -1.9604, -1.5452, 1.1157, 2.7101),   # TCP (0.62, 0.12,0.50) tilted, same look-at point
+            (-3.1806, -1.6999, -2.0515, -0.9610, 1.5708, 0.3537)]   # TCP (0.66,-0.20,0.40) down, fingers +y
 SURVEY_POSES = [((0.66, -0.20, 0.55), (0, 1)),    # v2/v3 survey position, tool turned 180 deg (fingers +y)
                 ((0.66, -0.20, 0.55), (0, -1)),   # v2/v3 survey pose
                 ((0.80, -0.20, 0.50), (0, -1))]

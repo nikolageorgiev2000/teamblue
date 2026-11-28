@@ -59,3 +59,19 @@ and the tray) is the occlusion-heavy split.
   right ones with 2 poses (89% / 16% with 3). `World.occluded()` lists those ids, so the policy can ask for
   another pose.
 - CPU runtime is about 1.3–2 s per frame (L40S about 0.35 s), so 2 poses cost about 0.7 s on the judged GPU.
+
+## v5 multi-view survey (1/3/5/10/16 fused views)
+
+124 occlusion-heavy sim episodes (seated parts; parts piled next to the fixture; same at wide fixture variation) x 16
+safety-checked candidate views; old net; greedy view selection on even seeds, scored on the 60 odd-seed episodes;
+`MIN_SUPPORT` filter on. Step cost: 0.30 m/s TCP transit + 0.3 s settle per view; net 0.35 s/view (GPU).
+
+| views (`SURVEY_Q[:n]`) | parts ok | occluded pile | seated | ID | false pos / ep | extra steps | net s |
+|---|---|---|---|---|---|---|---|
+| 1 | 60% | 53% | 73% | 74% | 0.05 | 0 | 0.35 |
+| 3 | 69% | 67% | 79% | 81% | 0.03 | 42 | 1.05 |
+| 5 | 71% | 72% | 79% | 82% | 0.12 | 84 | 1.75 |
+| 10 | 70% | 68% | 79% | 83% | 0.13 | 240 | 3.5 |
+
+Fixture 100% within 5 mm / 1° at every count. Without `MIN_SUPPORT`, false positives reach 2.2 / 3.1 per episode at
+10 / 16 views. Beyond 5 views there is no gain: remaining errors are per-frame ID errors of the net, not coverage.
