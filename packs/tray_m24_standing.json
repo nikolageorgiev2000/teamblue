@@ -1,0 +1,32 @@
+{
+ "task_id": "tray_m24_standing",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "m24 standing to tray",
+ "description": "m24 standing to tray",
+ "parts": [
+  {
+   "id": "bolt",
+   "part": "bolt_m24x70",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "standing"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "bolt",
+   "seat": "tray"
+  }
+ ]
+}

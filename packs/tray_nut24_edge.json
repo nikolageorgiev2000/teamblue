@@ -1,0 +1,32 @@
+{
+ "task_id": "tray_nut24_edge",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "nut m24 edge to tray",
+ "description": "nut m24 edge to tray",
+ "parts": [
+  {
+   "id": "nut",
+   "part": "nut_m24",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "on_edge"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "nut",
+   "seat": "tray"
+  }
+ ]
+}

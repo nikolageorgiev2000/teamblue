@@ -1,0 +1,33 @@
+{
+ "task_id": "traystand_m24_lying",
+ "kind": "tabletop",
+ "visibility": "public",
+ "instruction": "m24 lying to stand in tray",
+ "description": "m24 lying to stand in tray",
+ "parts": [
+  {
+   "id": "bolt",
+   "part": "bolt_m24x70",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.22
+    ],
+    "jitter": [
+     0.05,
+     0.05
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 180,
+    "pose": "lying"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "bolt",
+   "seat": "tray",
+   "pose": "standing"
+  }
+ ]
+}
