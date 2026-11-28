@@ -79,15 +79,20 @@ def rand_rot(rng, deg):
 
 class World:
     """What a perception stack would report: true poses plus a fixed per-object error."""
-    def __init__(self, env, pos_err=0.0, rot_err_deg=0.0, seed=0):
+    def __init__(self, env, pos_err=0.0, rot_err_deg=0.0, seed=0, fix_err=None):
         self.env = env; self.pe, self.re = pos_err, rot_err_deg
+        self.fe = fix_err   # (pos m, yaw deg) of the fixture estimate; None: same as the parts
         self.rng = np.random.default_rng(10_000 + seed); self._bias = {}; self._opts = {}
     def _b(self, key):
+        only = self._opts.get("noise_only")   # perception error on these parts only (name substrings)
+        if only and key != "fixture" and not any(k in key for k in only):
+            return np.zeros(3), np.eye(3)
         if key not in self._bias:
             d = self.rng.normal(size=3); d /= np.linalg.norm(d)
             if key == "fixture":  # planar pose: xy offset + yaw error
                 d[2] = 0; d /= np.linalg.norm(d)
-                self._bias[key] = (d * self.pe, math.radians(self.re) * self.rng.choice([-1, 1]))
+                fp, fr = self.fe if self.fe is not None else (self.pe, self.re)
+                self._bias[key] = (d * fp, math.radians(fr) * self.rng.choice([-1, 1]))
             else:
                 self._bias[key] = (d * self.pe, rand_rot(self.rng, self.re) if self.re else np.eye(3))
         return self._bias[key]

@@ -1,0 +1,85 @@
+{
+ "task_id": "hs2_crowded_m16_standing_tray",
+ "instructions": [
+  "Stand the smallest bolt upright on its head in the tray.",
+  "Put the M16 bolt in the tray standing on its head.",
+  "Place the small bolt head-down, upright, in the tray."
+ ],
+ "parts": [
+  {
+   "id": "small_bolt",
+   "part": "bolt_m16x50",
+   "spawn": {
+    "xy": [
+     0.72,
+     -0.17
+    ],
+    "jitter": [
+     0.04,
+     0.03
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 5,
+     "leaning": 3,
+     "standing": 2
+    }
+   }
+  },
+  {
+   "id": "mid_bolt",
+   "part": "bolt_m24x70",
+   "spawn": {
+    "xy": [
+     0.7,
+     -0.37
+    ],
+    "jitter": [
+     0.03,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "leaning": 5,
+     "standing": 5
+    }
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "small_bolt",
+   "seat": "tray",
+   "pose": "standing"
+  }
+ ],
+ "decoys": [
+  {
+   "part": "mid_bolt",
+   "not_in": [
+    "tray"
+   ]
+  }
+ ],
+ "ordered": false,
+ "clutter": [
+  {
+   "part": "washer_m12"
+  },
+  {
+   "part": "washer_m16"
+  },
+  {
+   "part": "nut_m16"
+  },
+  {
+   "part": "nut_m20"
+  }
+ ],
+ "wire_id": "4",
+ "kind": "tabletop",
+ "visibility": "hidden",
+ "description": "hard hidden-style dev task (team-made)"
+}

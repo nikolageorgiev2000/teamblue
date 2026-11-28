@@ -38,7 +38,7 @@ def run_one(task, seed, pos=0.0, rot=0.0, fix=None, opts=None, fix_seed=None):
     def _speed(data, _f=box._speed0):
         v = _f(data); vmax[0] = max(vmax[0], v); return v
     box.speed = _speed
-    W = World(env, pos, rot, seed); W._opts.update(opts or {})
+    W = World(env, pos, rot, seed, (opts or {}).get("fix_err")); W._opts.update(opts or {})
     r = Runner(env, W)
     t = time.time(); err = ""
     try:
