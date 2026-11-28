@@ -85,6 +85,7 @@ def build_twin(hyps, goals, fixture, q, grip=1.0, settle_s=0.6):
         d.qpos[:n] = q; d.qvel[:n] = 0
         mujoco.mj_step(m, d)
     mujoco.mj_forward(m, d)
+    env._start_xy = {tp.name: env.part_pose(tp.name)[0][:2].copy() for tp in env.task.parts}   # reset spawned at SPOTS; "on" goals test base drift from here
     return env
 
 
@@ -116,6 +117,26 @@ REPLAN_LAY = os.environ.get("RC_REPLAN_LAY", "1") == "1"   # split rounds after 
 TWIN_VMAX = float(os.environ.get("RC_TWIN_VMAX", "0.50"))
 
 
+def plan_look(env, xy, h=0.30, max_steps=300):
+    """Move the palm straight down over `xy` at height `h` (a wrist look from above); returns recorded [(dq, grip)]."""
+    rec = []; step0 = env.step
+
+    def step(a):
+        rec.append((np.asarray(a.values, float).copy(), float(a.gripper)))
+        return step0(a)
+    env.step = step
+    W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps)
+    W._opts["speed_limit"] = TWIN_VMAX
+    p = np.array([xy[0], xy[1], h])
+    for y in ((0, 1), (1, 0), (-1, 0), (0, -1)):
+        try:
+            r.goto(p, skills.down_frame(np.array([*y, 0.0])))
+            return rec
+        except Exception:
+            del rec[:]
+    return []
+
+
 def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpoint=False, held=None):
     """Closed-loop round: run the twin's single goal with rcskills, then lift and return to `return_q`
     (the wrist survey pose) so the real robot can re-look. Returns recorded [(dq, grip)] and the outcome."""
@@ -128,7 +149,8 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
         try:
             return step0(a)
         finally:   # twin arm state after this action: what the real proprio should read (lag guard)
-            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2])))
+            g = (env.data.qpos[env.grip_qadr] - env.grip_closed_q) / (env.grip_open_q - env.grip_closed_q)
+            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2]), float(np.clip(g, 0.0, 1.0))))
     env.step = step
     W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
     W._opts["speed_limit"] = TWIN_VMAX   # real-arm speed runs up to ~35% above the twin's (contact, lag catch-up)
@@ -168,6 +190,13 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
     except Exception as e:
         err = repr(e)
     goal_ok = bool(r.res and r.res.success); stop = env.protective_stop
+    if os.environ.get("RC_TWIN_DBG") and not goal_ok:
+        print("[twin-dbg] log", r.log[-12:], "res", None if r.res is None else (r.res.success, r.res.score, r.res.done), "err", err, flush=True)
+        for _n in env._parts:
+            _p, _R = env.part_pose(_n); print("[twin-dbg]", _n, np.round(_p, 4), "axz", round(float(_R[2, 0]), 2), flush=True)
+        try:
+            for _g in env.task.goals: print("[twin-dbg] goal", _g, [(m.label, round(1000 * m.err, 1), round(1000 * m.tol, 1)) for m in env.goal_measures(_g)], flush=True)
+        except Exception as _e: print("[twin-dbg] measures", _e)
     if stopped is not None:
         env.step = step0
         return rec, dict(success=False, steps=r.steps, err=None, wall=round(time.time() - t, 1), stop=stop, exp=exp,

@@ -338,17 +338,23 @@ def net_hyps(obs, side=True):
 
 
 import os as _os
-LAG_TOL = float(_os.environ.get("RC_LAG_TOL", "0.05"))     # rad, real joint_pos vs the twin's after the last chunk
+LAG_TOL = float(_os.environ.get("RC_LAG_TOL", "0.03"))     # rad, real joint_pos vs the twin's after the last chunk
+LAG_WARN = float(_os.environ.get("RC_LAG_WARN", "0.01"))   # rad, divergence that switches to short chunks
 LAG_LOW_Z = 0.15                                           # m, flange height counted as near contact
 LAG_CHUNK = int(_os.environ.get("RC_LAG_CHUNK", "4"))
 LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
+REFINE_LOOK = _os.environ.get("RC_REFINE_LOOK", "1") != "0"   # wrist look from above a standing bolt before a washer drop
+REFINE_R = 0.015
+STAND_ECHO_R = 0.045
+FLANGE_CAP = float(_os.environ.get("RC_FLANGE_CAP", "0"))   # m/s cap on every emitted action when > 0 (protective stop at 0.6); off: it cost seed-3 successes
+GRIP_TOL = float(_os.environ.get("RC_GRIP_TOL", "0.04"))   # real gripper this much more closed than the twin: missed grasp
 
 
 class ClassicalPolicyV4R(ClassicalPolicyV4):
     """submission_v4 with replay-and-retry: run one goal in the twin, execute it on the robot, return to the
     wrist survey pose, re-perceive; a goal whose part is still on the table is re-planned from the new view."""
     MAX_TRIES = 3
-    ACT_BUDGET_S = 48.0
+    ACT_BUDGET_S = float(_os.environ.get("RC_ACT_BUDGET", "48.0"))
 
     def load(self):
         super().load(); self._cur = None; self.use_net = False
@@ -416,10 +422,22 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         self.fix0 = None; self.t_act = 0.0; self.rounds = []
         from .classical import HOME_Q
         self.q_cmd = np.array(HOME_Q, float)   # the controller's commanded target: HOME + all deltas sent
-        self.exp = []; self.exp_last = None; self._round_exp = None
+        self.exp = []; self.exp_last = None; self._round_exp = None; self.gexp_last = None; self._lag_warn = False
+        self._refine = None; self._xyfix = None; self._refined = False
 
     def wants_image(self):
         return getattr(self, "_next_step", 0) >= len(self.survey) and not self.queue and not self.finished
+
+    def _cap(self, queue, exp):
+        """Split any action whose commanded flange travel exceeds FLANGE_CAP over one 50 ms step."""
+        out, oe = [], []; q = self.q_cmd.copy(); p = self.planner.flange(q)
+        for (dq, g), e in zip(queue, exp):
+            dq = np.clip(np.asarray(dq, float), -0.05, 0.05); p1 = self.planner.flange(q + dq)
+            n = max(1, int(np.ceil(np.linalg.norm(p1 - p) / 0.05 / FLANGE_CAP)))
+            for i in range(n):
+                out.append((dq / n, g)); oe.append(e if i == n - 1 else None)
+            q = q + dq; p = p1
+        return out, oe
 
     def _pull_back(self, qr):
         """Re-target the controller to where the arm is, open, lift 10 cm, return to the survey pose."""
@@ -461,6 +479,28 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         from .twin_plan import build_twin, imagine_goal
         remaining = 1200 - step
         fixture, hyps = self.perceive(obs)
+        if self._refine is not None:   # this look was taken from straight above a standing bolt: keep its xy
+            kind, src = self._refine; self._refine = None
+            c = [h for h in hyps if h["kind"] == kind and h.get("state") == "standing"
+                 and float(np.linalg.norm(np.asarray(h["xy"]) - src)) < REFINE_R]
+            if c:
+                dst = np.asarray(min(c, key=lambda h: float(np.linalg.norm(np.asarray(h["xy"]) - src)))["xy"], float)
+                self._xyfix = (kind, src, dst)
+            print(f"[v9] overhead look {kind}: {np.round(src, 4)} -> {None if not c else np.round(dst, 4)}", flush=True)
+            from .classical import Script
+            S = Script(self.planner); S.q = self.q_cmd.copy(); S.grip = 1.0
+            S.move(np.asarray(self.survey_q, float)); S.hold(6)
+            return list(S.actions)
+        stand = [h for h in hyps if h.get("state") == "standing" and "bolt" in h["kind"]]
+        hyps = [h for h in hyps if h in stand or not any(   # the net echoes a standing bolt as a second, toppled one
+            s["kind"] == h["kind"] and float(np.linalg.norm(np.asarray(s["xy"]) - np.asarray(h["xy"]))) < STAND_ECHO_R
+            for s in stand)]
+        if self._xyfix is not None:
+            kind, src, dst = self._xyfix
+            for h in hyps:
+                if h["kind"] == kind and h.get("state") == "standing" and \
+                        float(np.linalg.norm(np.asarray(h["xy"]) - src)) < REFINE_R:
+                    h["xy"] = dst + (np.asarray(h["xy"], float) - src)
         first = self.tracks is None
         if first:
             self.fix0 = fixture
@@ -503,7 +543,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             if tr["tries"] - tr.get("replans", 0) >= self.MAX_TRIES or remaining < 150 or self.t_act > self.ACT_BUDGET_S:
                 tr["done"] = True; self.rounds.append(("give_up", tr["kind"])); continue
             g = {k: v for k, v in tr["goal"].items() if k in ("seat", "pose")}; g["part"] = h["id"]
-            seated_on = None
+            seated_on = None; o = None
             if tr["on_kind"]:
                 o = byid.get(tr["goal"]["on"]) if first else self._find(table, tr["on_kind"], None, (h["id"],))
                 if o is None and seat and (any(k == tr["on_kind"] and st == seat for k, st, _ in self.seated)
@@ -515,6 +555,18 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                     g["on"] = o["id"]
                 elif "seat" not in g:
                     continue
+            if REFINE_LOOK and o is not None and not seated_on and o.get("state") == "standing" \
+                    and "washer" in tr["kind"] and not self._refined and remaining > 400:
+                self._refined = True
+                try:
+                    from .twin_plan import plan_look
+                    env = build_twin(select((table if not first else hyps), [g]), [g], fixture, q)
+                    rec = plan_look(env, np.asarray(o["xy"], float))
+                except Exception:
+                    traceback.print_exc(); rec = []
+                if rec:
+                    self._refine = (o["kind"], np.asarray(o["xy"], float)); self._round_exp = None
+                    return rec
             unmoved = tr["tries"] >= 1 and float(np.linalg.norm(np.asarray(h["xy"]) - np.asarray(tr["xy"]))) < 0.01
             push = (h["id"],) if unmoved and h.get("state") in ("leaning", "standing") and "bolt" in tr["kind"] else ()
             tr["tries"] += 1; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
@@ -557,12 +609,25 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             qr = np.asarray(obs.get("proprio", {}).get("joint_pos", self.q_cmd), float)
             if self.queue and self.exp_last is not None:
                 dev = float(np.abs(qr - self.exp_last).max())
+                self._lag_warn = dev > LAG_WARN   # diverging: check every LAG_CHUNK steps until it settles
                 if LAG_LOG:
                     print(f"[lag] step {step} dev {dev:.4f}", flush=True)
                 if dev > LAG_TOL:   # real arm diverged from the twin (unplanned contact, slip): abort and pull back
                     print(f"[v5] lag guard: step {step} real/twin joint divergence {dev:.3f} rad, pulling back", flush=True)
                     self.rounds.append(("lag_abort", step, round(dev, 3)))
                     self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
+                    if FLANGE_CAP > 0:
+                        self.queue, self.exp = self._cap(self.queue, self.exp)
+            if self.queue and self.gexp_last is not None and not (self.rounds and self.rounds[-1][:2] == ("lag_abort", step)):
+                gr = float(obs.get("proprio", {}).get("gripper", 1.0))
+                if LAG_LOG:
+                    print(f"[grip] step {step} real {gr:.3f} twin {self.gexp_last:.3f}", flush=True)
+                if self.gexp_last - gr > GRIP_TOL:   # fingers closed past the twin's: the part was missed or dropped
+                    print(f"[v9] grip guard: step {step} real gripper {gr:.3f} vs twin {self.gexp_last:.3f}, pulling back", flush=True)
+                    self.rounds.append(("grip_abort", step, round(gr, 3)))
+                    self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
+                    if FLANGE_CAP > 0:
+                        self.queue, self.exp = self._cap(self.queue, self.exp)
             if not self.queue and not self.finished:
                 self._round_exp = None
                 try:
@@ -571,13 +636,18 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                     traceback.print_exc(); self.finished = True; self.queue = []
                 e = list(self._round_exp or [])[:len(self.queue)]
                 self.exp = e + [None] * (len(self.queue) - len(e))
+                if FLANGE_CAP > 0:
+                    self.queue, self.exp = self._cap(self.queue, self.exp)
             k = 16
             ahead = [x for x in self.exp[:16] if x is not None]
-            if any(z < LAG_LOW_Z for _, z in ahead) or len({g for _, g in self.queue[:16]}) > 1:
+            if any(x[1] < LAG_LOW_Z for x in ahead) or len({g for _, g in self.queue[:16]}) > 1:
                 k = LAG_CHUNK   # near contact: shorter chunks, so the guard checks more often
+            if self._lag_warn:
+                k = LAG_CHUNK
             acts = self.queue[:k]; self.queue = self.queue[k:]
             sent = self.exp[:len(acts)]; self.exp = self.exp[len(acts):]
             self.exp_last = sent[-1][0] if sent and sent[-1] is not None else None
+            self.gexp_last = sent[-1][2] if sent and sent[-1] is not None and len(sent[-1]) > 2 else None
         self._next_step = step + max(1, len(acts))
         for dq, _ in acts:
             self.q_cmd += np.clip(np.asarray(dq, float), -0.05, 0.05)

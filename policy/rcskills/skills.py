@@ -1100,9 +1100,17 @@ def washer_on_bolt(r: Runner, name, bolt):
     wp0 = W.part_pose(name)[0]
     # pick with a lift that already clears the bolt tip
     lift = max(0.10, tip[2] + hover + half + 0.03 - wp0[2])
+    zh0 = tip[2] + hover + half
+    def reach_hover(g):   # the palm keeps the grasp orientation over the tip: drop grasps that cannot get there
+        try:
+            r.solve(np.array([tip[0], tip[1], zh0]) + g.palm - np.array([wp0[0], wp0[1], half]), g.R, allow=(name, bolt))
+            return True
+        except Exception:
+            return False
     for k in range(3):
         try:
-            gr, _ = pick(r, name, washer_grasps(W, name), lift=lift)
+            gs = washer_grasps(W, name); gs = [g for g in gs if reach_hover(g)] or gs
+            gr, _ = pick(r, name, gs, lift=lift)
             wpk = W.part_pose(name)[0]; off = gr.R.T @ (np.array([wpk[0], wpk[1], half]) - gr.palm)
             if abs(off[1]) > o.get("washer_pinch", 0.008):   # one pad dropped into the hole (ring-wall pinch):
                 pl, Rl = r.palm(); r.line(pl - UP * (pl[2] - gr.palm[2] - 0.004), Rl, allow=(name,))   # the shank would hit it
