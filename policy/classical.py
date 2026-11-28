@@ -20,7 +20,7 @@ import mujoco
 import numpy as np
 
 from rc_sdk.policy import Policy
-from .parse import parse
+from .parse import parse_legacy as parse
 from .rcmodel import cell, embodiment
 from . import wristvision as wv
 

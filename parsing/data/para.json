@@ -1,0 +1,7365 @@
+[
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test000p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the washer onto the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test000p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the washer onto the standing bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer onto the bigger bolt first, then insert the upright bolt into the hole that matches its size.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test001p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt, and then seat the standing bolt into the hole of its size."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer onto the bigger bolt first, followed by inserting the standing bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test001p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt, and then seat the standing bolt into the hole of its size."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M24 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test002p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the M24 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M24 bolt and lower it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test002p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the M24 bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the largest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test004p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the biggest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the largest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test004p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the biggest hole."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the bigger nut into the pocket that is suitable for it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test005p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the larger of the two nuts into the pocket that fits it."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the bigger nut into the pocket that holds it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test005p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the larger of the two nuts into the pocket that fits it."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the M36 hex nut into the pocket that's the right size for it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test006p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M36 hex nut in the pocket that fits it."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the M36 hex nut into the pocket that is suitable for it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test006p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M36 hex nut in the pocket that fits it."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test007p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test007p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the M30 bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the hole that fits the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test008p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the hole that matches the M30 bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the hole that fits the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test008p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the hole that matches the M30 bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller bolt into its designated hole and position the washer in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test009p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the smaller bolt in its own hole and set the washer in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller bolt into its designated hole and put the washer in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test009p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the smaller bolt in its own hole and set the washer in the tray."
+ },
+ {
+  "category": "tray",
+  "text": "Put the M24 bolt into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test010p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please drop the M24 bolt in the tray."
+ },
+ {
+  "category": "tray",
+  "text": "Put the M24 bolt into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test010p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please drop the M24 bolt in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Put the little bolt into the tray and slide the washer over the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test011p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M30 bolt and put the little bolt in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on top of the M30 bolt and insert the small bolt into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test011p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M30 bolt and put the little bolt in the tray."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the M24 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test013p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer across the M24 hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the M24 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test013p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer across the M24 hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt into the tray, with its head upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test014p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt in the tray standing on its head."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt into the tray, positioned upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test014p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt in the tray standing on its head."
+ },
+ {
+  "category": "multi",
+  "text": "Put the bolt that's farthest from the robot in the tray, standing on its head. Next, place the washer across the hole that's farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test015p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First put the bolt that is farthest from the robot in the tray standing on its head, then lay the washer across the hole farthest from the robot."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt that is farthest from the robot into the tray, standing on its head. Next, position the washer so that it covers the hole which is farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test015p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First put the bolt that is farthest from the robot in the tray standing on its head, then lay the washer across the hole farthest from the robot."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on the hole closest to the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test017p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the hole nearest the robot."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer in the closest hole to the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test017p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the hole nearest the robot."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller nut into its hex pocket first, then set the washer down on the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test018p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the smaller nut in its hex pocket, and then drop the washer onto the standing bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller nut into its hex pocket first, then set the washer on top of the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test018p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the smaller nut in its hex pocket, and then drop the washer onto the standing bolt."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the small nut into its hexagonal pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test019p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the little nut in its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the small nut into its hexagonal recess.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test019p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the little nut in its hex pocket."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer onto the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test020p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on top of the smallest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test020p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on the closest hole to the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test021p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole nearest the robot."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on the hole that's closest to the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "near_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test021p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole nearest the robot."
+ },
+ {
+  "category": "multi",
+  "text": "Place the nut in its designated pocket and position the bolt closest to the tray upright on top of it within the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test023p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut into its own pocket, and stand the bolt nearest the tray on its head in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the nut in its designated pocket and position the bolt closest to the tray upright on its head within the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test023p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut into its own pocket, and stand the bolt nearest the tray on its head in the tray."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M30 hole and thread the M30 bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test024p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole and insert the M30 bolt through it."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer onto the M30 hole and thread the M30 bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test024p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole and insert the M30 bolt through it."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt that is furthest from the tray head-down in the tray, standing. Drop the M30 hex nut into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test025p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M30 hex nut into its own pocket and place the bolt that is furthest from the tray head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt that is furthest from the tray head-down in the tray, standing. Drop the M30 hex nut into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test025p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M30 hex nut into its own pocket and place the bolt that is furthest from the tray head-down in the tray, standing."
+ },
+ {
+  "category": "tray",
+  "text": "Move the 50 mm bolt from the tray to its designated location.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test026p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Transfer the 50 mm bolt in the tray."
+ },
+ {
+  "category": "tray",
+  "text": "Place the 50 mm bolt from the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test026p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Transfer the 50 mm bolt in the tray."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test027p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test027p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the standing bolt."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the small bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test029p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the little bolt in the matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the small bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test029p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the little bolt in the matching hole."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test030p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test030p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Put the nut into the matching hex pocket and drop the 100mm-long bolt into the hole that fits it, in any order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test031p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the 100mm-long bolt into the hole that fits it and put the nut into the matching hex pocket, in any order."
+ },
+ {
+  "category": "multi",
+  "text": "Put the nut into the matching hex pocket and drop the 100mm-long bolt into the hole that fits it, in any order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test031p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the 100mm-long bolt into the hole that fits it and put the nut into the matching hex pocket, in any order."
+ },
+ {
+  "category": "tray",
+  "text": "Place the nut on the left into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test032p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut on the left into the tray."
+ },
+ {
+  "category": "tray",
+  "text": "Place the nut on the left into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test032p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut on the left into the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test033p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test033p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the 100 mm bolt into the tray, head-down and upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test034p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the 100 mm bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the 100 mm bolt into the tray, head-down and upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test034p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the 100 mm bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Put the washer on top of the hole that fits the 100 mm bolt; after you've done that, put the M24 hex nut into its designated pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test035p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole that matches the 100 mm bolt; once that is done, drop the M24 hex nut into its own pocket."
+ },
+ {
+  "category": "multi",
+  "text": "Put the washer on the hole that fits the 100 mm bolt; after you\u2019ve done that, lower the M24 hex nut into its designated pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test035p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole that matches the 100 mm bolt; once that is done, drop the M24 hex nut into its own pocket."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer in the middle hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "middle"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test036p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the centre hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the middle hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "middle"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test036p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer across the centre hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the smallest hole and lower the larger bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test037p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer over the smallest hole and drop the larger bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the smallest hole and insert the larger bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test037p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer over the smallest hole and drop the larger bolt through it into the hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt nearest to the tray into the corresponding hole. Then, position the washer over the hole that the longest bolt goes into.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test038p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt that is closest to the tray into the matching hole. After that, put the washer over the hole the longest bolt fits."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt nearest to the tray into the corresponding hole. Then, position the washer over the hole that the longest bolt goes into.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test038p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt that is closest to the tray into the matching hole. After that, put the washer over the hole the longest bolt fits."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test039p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the larger bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test039p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the larger bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer on the biggest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test040p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer across the widest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer over the largest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test040p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer across the widest hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt on the left into the tray with its head upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test041p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: stand the bolt on the left on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt on the left in the tray with its head up.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test041p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: stand the bolt on the left on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M24 bolt into the tray, with the head resting on top.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test042p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the M24 bolt in the tray standing on its head."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M24 bolt in the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test042p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the M24 bolt in the tray standing on its head."
+ },
+ {
+  "category": "multi",
+  "text": "Place the nut located farthest from the tray into its hex pocket. After that, position the largest bolt into its matching hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test043p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut that is farthest from the tray into its hex pocket; once that is done, put the largest bolt in its matching hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the nut farthest from the tray into its hex pocket. After that, position the largest bolt into its matching hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test043p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut that is farthest from the tray into its hex pocket; once that is done, put the largest bolt in its matching hole."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on the shank of the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test044p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on the shank of the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test044p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the M30 bolt."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt on the right into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test045p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the bolt that is on the right in the matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt on the right into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test045p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the bolt that is on the right in the matching hole."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut closest to the tray into its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test046p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the nut that is nearest the tray in its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut closest to the tray into its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test046p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the nut that is nearest the tray in its hex pocket."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer onto the hole that the larger bolt goes through, then insert the same bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test047p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole the larger bolt fits and then drop the same bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the hole that the larger bolt goes through, and then insert the same bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test047p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole the larger bolt fits and then drop the same bolt through it into the hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the M24 bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test048p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please place the M24 bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M24 bolt in the tray, head-down and standing.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test048p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please place the M24 bolt head-down in the tray, standing."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the M16x50 bolt into the M16 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test049p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M16x50 bolt in the M16 hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the M16x50 bolt into the M16 hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test049p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M16x50 bolt in the M16 hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the hole farthest from the robot and put the bolt in the tray standing on its head, in any order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test050p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt in the tray standing on its head and place the washer over the hole farthest from the robot, in any order."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the hole that's farthest from the robot, and put the bolt in the tray on its head, in any order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test050p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt in the tray standing on its head and place the washer over the hole farthest from the robot, in any order."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt into the corresponding hole; after that, position the washer on top of the hole that fits the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test051p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt that is standing in the matching hole; once that is done, set the washer over the hole that matches the larger bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt into the corresponding hole; after that, position the washer on top of the hole that fits the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test051p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt that is standing in the matching hole; once that is done, set the washer over the hole that matches the larger bolt."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut that's standing into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test052p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the standing nut into its own pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut that's standing into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test052p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the standing nut into its own pocket."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smallest bolt from the parts tray. After that, put the bolt closest to the tray into its corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test053p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Transfer the smallest bolt in the parts tray; once that is done, drop the bolt nearest the tray in its matching hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smallest bolt from the parts tray; after that, put the bolt closest to the tray into its corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "near_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test053p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Transfer the smallest bolt in the parts tray; once that is done, drop the bolt nearest the tray in its matching hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on the hole that's farthest from the robot first, then take the nut from the tray and move it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test054p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First place the washer on top of the hole farthest from the robot, then move the nut in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on the hole that's farthest from the robot first, then take the nut from the tray and move it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test054p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First place the washer on top of the hole farthest from the robot, then move the nut in the tray."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer on top of the hole where the 100mm-long bolt goes, and then thread that bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test055p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole the 100mm-long bolt fits and then insert that bolt through it."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer on top of the hole where the 100mm-long bolt goes, and then thread that bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "size": "M30"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test055p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole the 100mm-long bolt fits and then insert that bolt through it."
+ },
+ {
+  "category": "multi",
+  "text": "Place the 50 mm bolt head-down into the tray, standing. Once that is complete, set the M30 hex nut into its matching hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test056p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the M30 hex nut into its matching hex pocket; once that is done, place the 50 mm bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the 50 mm bolt head-down into the tray, standing. After that, put the M30 hex nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test056p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the M30 hex nut into its matching hex pocket; once that is done, place the 50 mm bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt on the right in the tray, standing upright with the head facing down.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test057p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt on the right upright in the tray, head down."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt from the right side upright in the tray, with the head facing down.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test057p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt on the right upright in the tray, head down."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer over that tiny hole first, then insert the bigger bolt through the washer and into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test059p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, place the washer over the tiniest hole, then push the larger bolt through the washer into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer over that tiny hole first, then push the bigger bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test059p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, place the washer over the tiniest hole, then push the larger bolt through the washer into the hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M30x100 bolt upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test060p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the M30x100 bolt on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M30x100 bolt upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test060p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the M30x100 bolt on its head in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Put the M30 hex nut into the tray. Then, take the larger bolt and put it into the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test062p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M30 hex nut into the tray. After that, place the bigger of the two bolts head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Put the M30 hex nut into the tray. Then, take the larger bolt and set it head-down in the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test062p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the M30 hex nut into the tray. After that, place the bigger of the two bolts head-down in the tray, standing."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the largest nut into its hexagonal pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test063p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the biggest nut into its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the largest nut into its hexagonal pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test063p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the biggest nut into its hex pocket."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the biggest bolt into the tray that is upright. It should go into the tray located on its base. Make sure to put the largest bolt there.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test064p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please put the largest bolt in the tray standing on its head."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the biggest bolt into the tray that is upright. It should go into the tray on its head. Make sure you put the largest bolt there.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test064p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please put the largest bolt in the tray standing on its head."
+ },
+ {
+  "category": "multi",
+  "text": "Place the M30x100 bolt into the M30 hole and put the nut on the right in the tray, in either order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test065p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the M30x100 bolt in the M30 hole and drop the nut on the right in the tray, in any order."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the M36 nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test066p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the M36 nut into its matching hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the M36 nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M36"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test066p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the M36 nut into its matching hex pocket."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the largest bolt into the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test067p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the biggest bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the largest bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test067p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the biggest bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt in the tray with its head up and position the washer over the smallest hole, in either order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test068p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the bolt in the tray standing on its head and set the washer over the tiniest hole, in any order."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the smallest bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test069p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the smallest bolt in its own hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the smallest bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test069p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the smallest bolt in its own hole."
+ },
+ {
+  "category": "tray",
+  "text": "Place the right bolt into the parts tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test070p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the bolt on the right in the parts tray."
+ },
+ {
+  "category": "tray",
+  "text": "Place the bolt on the right into the parts tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test070p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the bolt on the right in the parts tray."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test071p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the washer onto the larger bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test071p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the washer onto the larger bolt."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M16 bolt in the tray, head-down and standing.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test072p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, place the M16 bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the standing bolt into its hole; after that, position the longest bolt upright in the tray with the head facing down.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test073p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the standing bolt in its hole; once that is done, stand the longest bolt upright in the tray, head down."
+ },
+ {
+  "category": "multi",
+  "text": "Place the standing bolt into its hole; after that, position the longest bolt upright in the tray with the head facing down.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test073p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the standing bolt in its hole; once that is done, stand the longest bolt upright in the tray, head down."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M30 bolt and lower it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test075p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test075p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the M30 bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the M30 hole. Then, put the M16 bolt into the parts tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test076p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, put the washer across the M30 hole. After that, drop the M16 bolt in the parts tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the M30 hole. Then, put the M16 bolt into the parts tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test076p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, put the washer across the M30 hole. After that, drop the M16 bolt in the parts tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the smaller bolt in the tray, head-down and standing.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test077p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: place the smaller bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the smaller bolt in the tray, head-down, standing.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test077p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: place the smaller bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt that is farthest from the tray into the tray with its head pointing downward.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test078p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt furthest from the tray upright in the tray, head down."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt that is farthest from the tray into the tray with its head facing downward.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test078p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt furthest from the tray upright in the tray, head down."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the leaning nut into its matching hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "leaning"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test079p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, place the leaning nut in its matching hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the leaning nut into its matching hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "leaning"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test079p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, place the leaning nut in its matching hex pocket."
+ },
+ {
+  "category": "multi",
+  "text": "Put the M24x70 bolt head-down into the tray, upright, and then position the larger nut in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test080p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M24x70 bolt head-down in the tray, standing, then set the bigger of the two nuts in its hex pocket."
+ },
+ {
+  "category": "multi",
+  "text": "Put the M24x70 bolt head-down into the tray, upright, and then position the larger nut in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test080p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M24x70 bolt head-down in the tray, standing, then set the bigger of the two nuts in its hex pocket."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer on the top of the hole that is farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test081p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer on top of the hole farthest from the robot."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer on the hole that is farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test081p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer on top of the hole farthest from the robot."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the M30 hex nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test082p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, drop the M30 hex nut into its matching hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the M30 hex nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test082p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, drop the M30 hex nut into its matching hex pocket."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer over the hole that the bigger bolt goes into.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test083p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer on top of the hole the larger bolt fits."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer above the hole that the bigger bolt goes into.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test083p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer on top of the hole the larger bolt fits."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on the hole that is farthest from the robot. Then push the larger bolt through the washer and into that hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test084p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole farthest from the robot and then push the larger bolt through the washer into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "First, put the washer on the hole that is farthest from the robot. Next, insert the larger bolt through the washer and into that hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test084p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the hole farthest from the robot and then push the larger bolt through the washer into the hole."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut which is farther away from the robot into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test085p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the nut that is further from the robot into its own pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Put the nut which is farther away from the robot into its own pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test085p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the nut that is further from the robot into its own pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the nut in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test086p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the standing nut into its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the nut in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "state": "standing"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test086p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the standing nut into its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the bigger nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test087p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the larger of the two nuts in its matching hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the bigger nut into its corresponding hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test087p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the larger of the two nuts in its matching hex pocket."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt that is farthest from the tray into the matching hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test088p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the bolt that is farthest from the tray in the matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt which is farthest from the tray into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "far_tray"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test088p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the bolt that is farthest from the tray in the matching hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer atop the smallest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test089p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer on top of the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer atop the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test089p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer on top of the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer onto the hole that the bigger bolt goes through.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test090p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole the larger bolt fits."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer onto the hole that the bigger bolt goes through.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test090p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the hole the larger bolt fits."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on the shank of the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test091p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on the shank of the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test091p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the standing bolt."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the biggest bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test092p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the largest bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the biggest bolt into the tray, head-down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test092p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the largest bolt head-down in the tray, standing."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test093p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer across the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on the smallest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test093p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer across the tiniest hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the largest bolt upright in the tray, and then position the washer over the narrowest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test094p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First stand the biggest bolt on its head in the tray, then lay the washer across the smallest hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the largest bolt upright in the tray, and then position the washer over the tiny hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test094p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "First stand the biggest bolt on its head in the tray, then lay the washer across the smallest hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on top of the M24 hole. Take the bolt that's leaning against the fixture in the tray and move it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "leaning"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test095p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lay the washer on top of the M24 hole. Also transfer the bolt leaning against the fixture in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer atop the M24 hole. Additionally, move the bolt that's leaning against the fixture from the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "state": "leaning"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test095p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lay the washer on top of the M24 hole. Also transfer the bolt leaning against the fixture in the tray."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer onto the M24 hole and next insert the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test096p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, put the washer over the M24 hole and then drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer onto the M24 hole and then insert the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test096p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, put the washer over the M24 hole and then drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the 50 mm bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test097p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the 50 mm bolt in the matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the 50 mm bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test097p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the 50 mm bolt in the matching hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M30 hole, and then insert the M30 bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test099p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole, then push the M30 bolt through the washer into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M30 hole, and then insert the M30 bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test099p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole, then push the M30 bolt through the washer into the hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt on the right into the hole that matches its size.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test100p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the bolt on the right in the hole of its size."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt on the right into the hole that matches its size.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test100p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the bolt on the right in the hole of its size."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the largest bolt into its corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test101p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the biggest bolt in its matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the largest bolt into its corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test101p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the biggest bolt in its matching hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the M16 bolt into the tray, head down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test102p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M16 bolt head-down in the tray, standing."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Put the M16 bolt into the tray with its head facing down, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M16"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test102p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the M16 bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on the shank of the bigger bolt; after that, position the bolt upright in the tray with its head facing up.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test104p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the larger bolt; once that is done, stand the bolt on its head in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on the shank of the bigger bolt; after that, position the bolt upright in the tray with its head facing up.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test104p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the washer onto the shank of the larger bolt; once that is done, stand the bolt on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M24 bolt upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test106p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please stand the M24 bolt on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the M24 bolt upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test106p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please stand the M24 bolt on its head in the tray."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the M24 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test107p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M24 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the M24 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M24"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test107p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M24 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test108p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please drop the washer onto the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer on top of the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test108p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please drop the washer onto the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer down around the standing bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test109p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lower the washer around the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the standing bolt and lower it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test109p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lower the washer around the standing bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer above the largest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test110p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer on top of the biggest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer in the top of the largest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test110p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer on top of the biggest hole."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test111p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the M30 bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test111p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M30 bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the smaller hole for the shorter bolt and position the M30 bolt vertically in the tray with the head facing downward.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test113p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer across the hole for the shorter of the two bolts and stand the M30 bolt upright in the tray, head down."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the smaller hole for the shorter bolt and position the M30 bolt vertically in the tray with the head facing down.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "smallest"
+      }
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test113p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer across the hole for the shorter of the two bolts and stand the M30 bolt upright in the tray, head down."
+ },
+ {
+  "category": "multi",
+  "text": "Place the M24 nut into its corresponding hex pocket; after that, position the washer over the hole located at the opposite end from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test114p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the M24 nut in its matching hex pocket; once that is done, put the washer over the hole farthest from the robot."
+ },
+ {
+  "category": "multi",
+  "text": "Place the M24 nut into its corresponding hex pocket; after that, slide the washer over the hole that is farthest from the robot.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "pos": "far_robot"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test114p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the M24 nut in its matching hex pocket; once that is done, put the washer over the hole farthest from the robot."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M30 hole and insert the M30 bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test115p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole and push the M30 bolt through the washer into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer onto the M30 hole and insert the M30 bolt through the washer into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test115p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M30 hole and push the M30 bolt through the washer into the hole."
+ },
+ {
+  "category": "multi",
+  "text": "Put the nut into the parts tray and slide the washer over the M30 bolt, in either order.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test116p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the M30 bolt and drop the nut into the parts tray, in any order."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the bolt into its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test117p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, seat the bolt in its hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt into its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test117p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, seat the bolt in its hole."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt from the right side upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test118p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt on the right on its head in the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the bolt from the right in the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "right"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test118p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt on the right on its head in the tray."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on top of the tiny hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test119p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the smallest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on top of the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test119p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the smallest hole."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the upright bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test120p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, slide the washer over the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the vertical bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test120p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, slide the washer over the standing bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the bolt on the left in the tray, upright with the head facing down. Take the washer and move it over the bolt that is standing upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test121p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Stand the bolt on the left upright in the tray, head down. Also slide the washer over the standing bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer in the smallest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test122p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please set the washer across the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer in the smallest opening.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test122p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please set the washer across the tiniest hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M24 hole, and then insert the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test124p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M24 hole, then drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M24 hole, and then insert the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test124p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M24 hole, then drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the M30x100 bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test125p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the M30x100 bolt in the matching hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the M30x100 bolt into the corresponding hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test125p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the M30x100 bolt in the matching hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the smallest hole. Then, put the bigger bolt into the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test126p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer across the tiniest hole. After that, place the larger bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer over the smallest opening. Then, put the bigger bolt into the tray, upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test126p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lay the washer across the tiniest hole. After that, place the larger bolt head-down in the tray, standing."
+ },
+ {
+  "category": "multi",
+  "text": "Place the M24x70 bolt head-down in the tray, standing. Then, put the larger bolt of the two into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test127p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: place the M24x70 bolt head-down in the tray, standing. After that, put the bigger of the two bolts in the tray."
+ },
+ {
+  "category": "multi",
+  "text": "Place the M24x70 bolt head-down in the tray, standing. Then, put the larger of the two bolts into the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test127p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: place the M24x70 bolt head-down in the tray, standing. After that, put the bigger of the two bolts in the tray."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the vertical bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test128p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the standing bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Move the washer along the vertical bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test128p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the standing bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller nut from the two in the matching hex pocket and move the bolt on the left in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test129p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please move the bolt on the left in the tray and place the smaller of the two nuts in the matching hex pocket."
+ },
+ {
+  "category": "multi",
+  "text": "Place the smaller nut from the two in the matching hex pocket and move the left bolt from the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "pos": "left"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test129p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please move the bolt on the left in the tray and place the smaller of the two nuts in the matching hex pocket."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer on top of the M30 hole and insert the M30 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test130p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the M30 hole and drop the M30 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer onto the M30 hole and lower the M30 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test130p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the M30 hole and drop the M30 bolt through it into the hole."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto that bolt. It's the bigger one.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test131p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the larger bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer onto that bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test131p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer on the larger bolt."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on top of the upright bolt; after you've moved it there, put the bolt into the opening that matches its size.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test132p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: slide the washer over the standing bolt; once that is done, seat the bolt in the hole that fits it."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer onto the vertical bolt first; after you've moved it there, put the bolt into the hole that matches its size.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test132p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: slide the washer over the standing bolt; once that is done, seat the bolt in the hole that fits it."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer onto the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test133p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer over the tiniest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Place the washer on top of the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test133p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Set the washer over the tiniest hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt in its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test134p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the bolt into its hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Put the bolt into its hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test134p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Seat the bolt into its hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the widest hole, and then insert the bigger bolt through it into that hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test135p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lay the washer over the widest hole, then drop the larger bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the widest hole, and then insert the larger bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test135p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Your task: lay the washer over the widest hole, then drop the larger bolt through it into the hole."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the smallest nut into the pocket that can hold it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test136p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the smallest nut in the pocket that fits it."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the smallest nut into the pocket that can hold it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "rank": "smallest"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test136p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Fit the smallest nut in the pocket that fits it."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer on top of the M30 hole and next drive the M30 bolt through it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test137p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the M30 hole and then insert the M30 bolt through it."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Put the washer on top of the M30 hole and next, push the M30 bolt through the washer.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M30"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test137p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer over the M30 hole and then insert the M30 bolt through it."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer around the standing bolt first. Then, put the M30 bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test138p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the standing bolt. After that, drop the M30 bolt in its own hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer around the standing bolt first. Then, put the M30 bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "state": "standing"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M30"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test138p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Lower the washer around the standing bolt. After that, drop the M30 bolt in its own hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the nut which is farthest from the robot into the corresponding hex pocket. Additionally, position the washer over the hole that aligns with the bigger bolt.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut",
+      "pos": "far_robot"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    },
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "for": {
+       "kind": "bolt",
+       "rank": "largest"
+      }
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test139p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Drop the nut that is farthest from the robot in the matching hex pocket. Also set the washer across the hole that matches the larger bolt."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer on the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test141p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer across the smallest hole."
+ },
+ {
+  "category": "washer_hole",
+  "text": "Put the washer on the smallest hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "rank": "smallest"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test141p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Place the washer across the smallest hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test142p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the bolt in its own hole."
+ },
+ {
+  "category": "bolt_hole",
+  "text": "Place the bolt into its designated hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt"
+     },
+     "seat": {
+      "kind": "hole"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test142p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Insert the bolt in its own hole."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer on top of the bigger bolt. Then, insert the nut into the slot that matches it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test143p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt. After that, put the nut in the pocket that fits it."
+ },
+ {
+  "category": "multi",
+  "text": "Place the washer onto the bigger bolt. Then, position the nut into the slot that matches it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "rank": "largest"
+     }
+    },
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": true
+  },
+  "id": "gen_test143p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Slide the washer over the larger bolt. After that, put the nut in the pocket that fits it."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M24 hole and lower the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test145p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M24 hole and drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "bolt_washer_hole",
+  "text": "Place the washer on top of the M24 hole and insert the M24 bolt through it into the hole.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "hole",
+      "size": "M24"
+     }
+    },
+    {
+     "part": {
+      "kind": "bolt",
+      "size": "M24"
+     },
+     "seat": {
+      "kind": "hole"
+     },
+     "on": {
+      "kind": "washer"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test145p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the washer over the M24 hole and drop the M24 bolt through it into the hole."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the nut in its hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test146p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut into its hex pocket."
+ },
+ {
+  "category": "nut_pocket",
+  "text": "Place the nut into that hex pocket.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "nut"
+     },
+     "seat": {
+      "kind": "hex_pocket"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test146p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the nut into its hex pocket."
+ },
+ {
+  "category": "tray",
+  "text": "Place the washer in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test147p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, set the washer into the tray."
+ },
+ {
+  "category": "tray",
+  "text": "Place the washer in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "seat": {
+      "kind": "tray"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test147p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Robot, set the washer into the tray."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the longer bolt into the tray, with its head touching the surface. Take the other bolt and set it aside. Make sure the longer one is positioned upright in the tray.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test148p0",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the longer of the two bolts in the tray standing on its head."
+ },
+ {
+  "category": "tray_standing",
+  "text": "Place the longer bolt into the tray, positioned upright.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "bolt",
+      "rank": "largest"
+     },
+     "seat": {
+      "kind": "tray"
+     },
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test148p1",
+  "split": "para_dev",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Put the longer of the two bolts in the tray standing on its head."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M30 bolt and lower it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test149p0",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please lower the washer around the M30 bolt."
+ },
+ {
+  "category": "washer_on_bolt",
+  "text": "Place the washer around the M30 bolt and lower it.",
+  "gold": {
+   "goals": [
+    {
+     "part": {
+      "kind": "washer"
+     },
+     "on": {
+      "kind": "bolt",
+      "size": "M30"
+     }
+    }
+   ],
+   "ordered": false
+  },
+  "id": "gen_test149p1",
+  "split": "para_test",
+  "tags": [
+   "paraphrase"
+  ],
+  "src": "Please lower the washer around the M30 bolt."
+ }
+]
