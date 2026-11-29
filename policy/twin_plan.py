@@ -149,7 +149,7 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
         try:
             return step0(a)
         finally:   # twin arm state after this action: what the real proprio should read (lag guard)
-            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2])))
+            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2]), _on_fixture(env)))
     env.step = step
     W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
     W._opts["speed_limit"] = TWIN_VMAX   # real-arm speed runs up to ~35% above the twin's (contact, lag catch-up)
@@ -235,6 +235,17 @@ def finish_from_hover(hyps, goals, fixture, q_hover, part, Tp_meas, return_q, ma
     return imagine_goal(env, return_q, max_steps, budget_s=budget_s, held=dict(part=part, Tp=Tp_meas, tilted=tilted))
 
 
+def _on_fixture(env):
+    """Robot geoms touching a fixture geom in the twin: the replay checks the real arm more tightly there."""
+    m = env.model; fx = getattr(env, "_fix_geom_mask", None)
+    if fx is None:
+        fx = env._fix_geom_mask = np.array([(m.geom(g).name or "").startswith("fixture") for g in range(m.ngeom)])
+    d, rg = env.data, env._robot_geom
+    for c in d.contact[:d.ncon]:
+        g1, g2 = int(c.geom1), int(c.geom2)
+        if (fx[g1] and rg[g2]) or (fx[g2] and rg[g1]): return True
+    return False
+
 def imagine_push(env, return_q, name, budget_s=8.0):
     """Record only a push-over of `name` (skills.push_over: sweep it along the table away from the fixture), then
     the return to `return_q`. For a part the twin cannot pick where it is (a leaning bolt jammed against a turned
@@ -248,7 +259,7 @@ def imagine_push(env, return_q, name, budget_s=8.0):
         try:
             return step0(a)
         finally:
-            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2])))
+            exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2]), _on_fixture(env)))
     env.step = step
     W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=10_000)
     # the real arm runs up to ~20% faster than the twin near contact (a push at the twin's 0.5 m/s hit 0.609 m/s,

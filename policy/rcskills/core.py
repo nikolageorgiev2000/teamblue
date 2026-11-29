@@ -24,6 +24,11 @@ LOW_Z = 0.12
 SPEED_LIMIT = 0.50     # m/s: predicted flange (tool0) speed ceiling; the protective stop is at 0.6
 GOVERN = True          # predict every step on a copy of the live physics and scale it to stay under SPEED_LIMIT
 TRACK_TOL = 0.05       # rad of servo tracking error tolerated before the target is pulled back
+TRACK_TOL_CONTACT = float(os.environ.get("RC_TRACK_TOL_CONTACT", "0.015"))   # same, while the arm presses on the fixture:
+# a wound-up servo (target ahead of a blocked arm) snaps the flange past 0.6 m/s when the contact lets go
+NEAR_D = float(os.environ.get("RC_NEAR_D", "0.04"))   # m: gripper / held part within this of a fixture geom ...
+NEAR_VMAX = float(os.environ.get("RC_NEAR_VMAX", "0.30"))   # ... caps predicted flange speed: the real fixture sits
+# ~1-2 cm off the perceived one, and an unplanned graze at 0.5 m/s jolts the real flange past the stop
 BOX_MARGIN = 0.01      # m kept inside the safety box by every UR joint origin
 JOINT_MARGIN = 0.03    # rad kept inside the J1 / J3 ranges
 HUB_Q = (-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307)   # HOME_Q: safe detour pose
@@ -206,6 +211,37 @@ class Runner:
         self.held = None
         self._sd = mujoco.MjData(env.model); self._v6 = np.zeros(6)
         self.flange_id = env.model.body("tool0").id; self.vpred = 0.0; self.governed = 0; self._fprev = 0.0
+        self._init_near()
+    def _init_near(self):
+        """Private model copy whose fixture geoms carry an NEAR_D contact margin: its collision pass lists the
+        gripper / held-part geoms within NEAR_D of the fixture (detection only, never stepped)."""
+        import copy
+        m = self.env.model; self.near_steps = 0
+        self._fix = np.array([(m.geom(g).name or "").startswith("fixture") for g in range(m.ngeom)])
+        self._rob = np.array(self.P.robot)
+        self._pm = None
+        if NEAR_D <= 0 or not self._fix.any(): return
+        self._pm = copy.deepcopy(m)
+        self._pm.geom_margin[self._fix] = NEAR_D; self._pm.geom_gap[self._fix] = NEAR_D
+        self._pd = mujoco.MjData(self._pm)
+    def _geom_set(self, d, held, margin):
+        """Robot / held-part geoms vs fixture geoms closer than `margin` in data `d` (its own collision pass)."""
+        gp = self.env._geom_part
+        for c in d.contact[:d.ncon]:
+            g1, g2 = int(c.geom1), int(c.geom2)
+            f1, f2 = self._fix[g1], self._fix[g2]
+            if f1 == f2 or c.dist >= margin: continue
+            o = g2 if f1 else g1
+            if self._rob[o] or (held is not None and gp.get(o) == held): return True
+        return False
+    def near_fixture(self, d):
+        if self._pm is None: return False
+        pd = self._pd; pd.qpos[:] = d.qpos; pd.mocap_pos[:] = d.mocap_pos; pd.mocap_quat[:] = d.mocap_quat
+        mujoco.mj_kinematics(self._pm, pd); mujoco.mj_collision(self._pm, pd)
+        return self._geom_set(pd, self.held, NEAR_D)
+    def on_fixture(self):
+        """The robot presses on a fixture geom now (live twin contacts)."""
+        return self._geom_set(self.env.data, None, 0.0)
     @property
     def q(self): return self.env.target.copy()
     def _speed(self, d):
@@ -242,8 +278,10 @@ class Runner:
         if not dq.any(): self._fprev = 0.0
         if GOVERN and self.W._opts.get("govern", True):
             lim = self.W._opts.get("speed_limit", SPEED_LIMIT); s = 1.0
-            for _ in range(6):
+            for i in range(6):
                 p = self.predict(s * dq)
+                if i == 0 and lim > NEAR_VMAX and (self.near_fixture(self._sd) or self.near_fixture(self.env.data)):
+                    lim = NEAR_VMAX; self.near_steps += 1
                 if p <= lim: break
                 s = 0.0 if s < 0.05 else s * min(0.9, 0.97 * lim / p)
             else:
@@ -269,7 +307,8 @@ class Runner:
         while True:
             e = self.env.data.qpos[:6] - self.q
             lag = self.env.data.qpos[:6] - (self.env.q_cmd if self.W._opts.get("track_cmd", True) else self.q)
-            if np.abs(lag).max() > TRACK_TOL and guard < 20:
+            tol = TRACK_TOL_CONTACT if np.abs(lag).max() > TRACK_TOL_CONTACT and self.on_fixture() else TRACK_TOL
+            if np.abs(lag).max() > tol and guard < 20:
                 guard += 1   # arm blocked or lagging: pull the target back so the servo cannot whip (speed stop)
                 self.step(np.clip(0.6 * e, -vmax, vmax)); continue
             dq = qg - self.q

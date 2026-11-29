@@ -366,6 +366,8 @@ import os as _os
 LAG_TOL = float(_os.environ.get("RC_LAG_TOL", "0.05"))     # rad, real joint_pos vs the twin's after the last chunk
 LAG_LOW_Z = 0.15                                           # m, flange height counted as near contact
 LAG_CHUNK = int(_os.environ.get("RC_LAG_CHUNK", "4"))
+LAG_TOL_CONTACT = float(_os.environ.get("RC_LAG_TOL_CONTACT", "0.025"))   # while the twin presses on the fixture: a
+# real arm that diverges there is blocked against it and stores servo energy that snaps past the speed stop
 LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 
 
@@ -545,7 +547,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         self.fix0 = None; self.t_act = 0.0; self.rounds = []
         from .classical import HOME_Q
         self.q_cmd = np.array(HOME_Q, float)   # the controller's commanded target: HOME + all deltas sent
-        self.exp = []; self.exp_last = None; self._round_exp = None
+        self.exp = []; self.exp_last = None; self.exp_contact = False; self._round_exp = None
         self.wob_look = None
 
     def wants_image(self):
@@ -798,9 +800,10 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             qr = np.asarray(obs.get("proprio", {}).get("joint_pos", self.q_cmd), float)
             if self.queue and self.exp_last is not None:
                 dev = float(np.abs(qr - self.exp_last).max())
+                tol = LAG_TOL_CONTACT if self.exp_contact else LAG_TOL
                 if LAG_LOG:
                     print(f"[lag] step {step} dev {dev:.4f}", flush=True)
-                if dev > LAG_TOL:   # real arm diverged from the twin (unplanned contact, slip): abort and pull back
+                if dev > tol:   # real arm diverged from the twin (unplanned contact, slip): abort and pull back
                     print(f"[v5] lag guard: step {step} real/twin joint divergence {dev:.3f} rad, pulling back", flush=True)
                     self.rounds.append(("lag_abort", step, round(dev, 3)))
                     self.queue = self._pull_back(qr); self.exp = [None] * len(self.queue)
@@ -815,11 +818,12 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 self.exp = e + [None] * (len(self.queue) - len(e))
             k = 16
             ahead = [x for x in self.exp[:16] if x is not None]
-            if any(z < LAG_LOW_Z for _, z in ahead) or len({g for _, g in self.queue[:16]}) > 1:
+            if any(x[1] < LAG_LOW_Z or (len(x) > 2 and x[2]) for x in ahead) or len({g for _, g in self.queue[:16]}) > 1:
                 k = LAG_CHUNK   # near contact: shorter chunks, so the guard checks more often
             acts = self.queue[:k]; self.queue = self.queue[k:]
             sent = self.exp[:len(acts)]; self.exp = self.exp[len(acts):]
             self.exp_last = sent[-1][0] if sent and sent[-1] is not None else None
+            self.exp_contact = any(x is not None and len(x) > 2 and x[2] for x in sent)
         self._next_step = step + max(1, len(acts))
         for dq, _ in acts:
             self.q_cmd += np.clip(np.asarray(dq, float), -0.05, 0.05)
