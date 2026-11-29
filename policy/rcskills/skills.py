@@ -9,9 +9,9 @@ from .core import Runner, World, pad_for_gap, rot_axis, PAD_HALF, VMAX, HUB_Q
 
 UP = np.array([0., 0., 1.])
 DEBUG = False
-CLOSE_STEPS = int(__import__("os").environ.get("RC_CLOSE_STEPS", "9"))
+CLOSE_STEPS = int(__import__("os").environ.get("RC_CLOSE_STEPS", "12"))
 OPEN_STEPS = int(__import__("os").environ.get("RC_OPEN_STEPS", "8"))
-OPEN_STEPS_SMALL = int(__import__("os").environ.get("RC_OPEN_STEPS_SMALL", "5"))   # nut/washer release; bolts keep OPEN_STEPS
+OPEN_STEPS_SMALL = int(__import__("os").environ.get("RC_OPEN_STEPS_SMALL", "8"))   # nut/washer release; bolts keep OPEN_STEPS
 TIP_CLEAR = 0.0015          # pad tip above the table when closed
 
 def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
