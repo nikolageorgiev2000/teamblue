@@ -378,7 +378,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
     INHAND_CHECK = os.environ.get("RC_INHAND", "1") == "1"
     # Wrist-camera visual servoing of bolt insertions (after the in-hand check): hover above the hole, measure
     # the washer (if any) and the bolt tip on the real wrist frame, correct, descend to the mouth, correct, insert.
-    SERVO = os.environ.get("RC_SERVO", "1") == "1"
+    SERVO = os.environ.get("RC_SERVO", "0") == "1"
     SERVO_MAX_ROUNDS = 22
 
     def load(self):
