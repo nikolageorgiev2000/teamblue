@@ -516,7 +516,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             from .classical import Script, down_frame, SURVEY_TCP, HOME_Q
             q, ok = self.planner.ik(HOME_Q, SURVEY_TCP, down_frame(np.array([0, 1.0, 0])))
             if ok:
-                S = Script(self.planner); S.move(q); S.hold(8)
+                S = Script(self.planner); S.move(q); S.hold(int(os.environ.get("RC_SURVEY_HOLD", "8")))
                 self.survey = S.actions; self.survey_q = S.q.copy()
         print(f"[v4r] loaded, net perception {self.use_net}, survey steps {len(self.survey)}", flush=True)
 
