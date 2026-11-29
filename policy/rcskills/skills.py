@@ -1178,6 +1178,11 @@ def washer_on_bolt(r: Runner, name, bolt):
         r.line(pc + err, Rc, allow=(name, bolt), vmax=0.02)
     checkpoint(r, name)
     pc0, Rc = r.palm(); w0 = W.part_pose(name)[0]
+    if o.get("washer_drop", True):   # open over the tip: the falling washer finds the shank, the fork push seats it
+        r.line(pc0 - UP * (hover - o.get("washer_drop_gap", -0.002)), Rc, allow=(name, bolt), vmax=0.02)
+        release(r, name, o.get("washer_back", 0.08))
+        fork_push(r, name, bolt, tip, axis_xy)
+        return
     probe = o.get("washer_probe", 0.0025)       # descent below the tip used to test that the shank entered
     sleeve = o.get("washer_sleeve", 0.015)
     def state():
@@ -1213,6 +1218,33 @@ def washer_on_bolt(r: Runner, name, bolt):
         off = cand
     if not ok: raise RuntimeError("washer_on_bolt: search failed")
     release(r, name, o.get("washer_back", 0.08))
+    if o.get("washer_fork", True):
+        fork_push(r, name, bolt, tip, axis_xy)
+
+def fork_push(r: Runner, name, bolt, tip, axis_xy):
+    """A washer released over the tip can stay perched, tilted on the thread: straddle the shank with the open-ish
+    fingertips and slide it down to the bolt head. Harmless when it already rests on the head."""
+    W = r.W; tp = W.part(name); btp = W.part(bolt)
+    half_gap = 0.5 * btp.diameter + W._opts.get("fork_play", 0.0035)
+    if half_gap > 0.5 * tp.outer_diameter - 0.0015:
+        return   # the pad faces would pass outside the washer
+    g, Zp = pad_for_gap(half_gap)
+    seat_top = tip[2] - btp.length + tp.thickness
+    pl, Rl = r.palm(); Rd = Rl if Rl[2, 2] < -0.95 else down_frame(Rl[:, 0])
+    def palm_at(z_pad_bottom):
+        c = np.array([*axis_xy(z_pad_bottom), z_pad_bottom + PAD_HALF[2]])
+        return c - Rd[:, 2] * Zp
+    try:
+        r.line(palm_at(tip[2] + 0.012), Rd, allow=(name, bolt))
+        r.hold(8, grip=g)
+        r.line(palm_at(seat_top - W._opts.get("fork_press", 0.001)), Rd, allow=(name, bolt), vmax=0.02)
+        r.hold(4, grip=g)
+        r.line(palm_at(tip[2] + 0.02), Rd, allow=(name, bolt), vmax=0.03)
+        r.hold(OPEN_STEPS, grip=1.0)
+    except RuntimeError as e:
+        r.log.append(f"fork_push {name}: {e}")
+    if DEBUG:
+        p, R = W.part_pose(name); print(f"  fork push {name} step {r.steps} pos {np.round(p, 3)} tilt {math.degrees(math.acos(min(1, abs(R[2, 2])))):.1f}")
 
 def run_goal(r: Runner, goal):
     """One engine Goal -> skill."""

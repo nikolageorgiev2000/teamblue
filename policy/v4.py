@@ -449,6 +449,8 @@ def merge_duplicates(hyps):
             return "bolt" in h["kind"] and h["state"] in up and k["state"] in up and d < 0.12
         dup = next((k for k in keep if same(k)), None)
         if dup is not None:
+            if "bolt" in h["kind"] and h["state"] in ("standing", "head_up", "leaning"):
+                dup.setdefault("alt_xy", []).append([float(v) for v in h["xy"]])
             print(f"[v4r] merging duplicate {h['kind']} {h['state']} at {np.round(h['xy'], 3).tolist()} (conf {conf(h):.2f}) "
                   f"into the one at {np.round(dup['xy'], 3).tolist()} (conf {conf(dup):.2f})", flush=True)
             continue
@@ -607,15 +609,22 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             env0 = build_twin(sel, [g], fixture, q)
             m, d = env0.model, env0.data; bb = env0.part_body[bolt]
             adr = m.jnt_qposadr[m.body_jntadr[bb]]; old = d.qpos[adr:adr + 2].copy()
-            img = decode(obs["images"]["wrist"])
-            xy, inf = estimate_part_xy(m, d, bb, img, span=0.04, coarse=17, fine=9)
-            d.qpos[adr:adr + 2] = xy; import mujoco; mujoco.mj_forward(m, d)
-            xy, inf = estimate_part_xy(m, d, bb, img, span=0.006, coarse=7, fine=7)
-            shift = float(np.linalg.norm(np.asarray(xy) - old))
+            img = decode(obs["images"]["wrist"]); import mujoco
+            best = None
+            for c in (w.get("cands") or [old]):
+                d.qpos[adr:adr + 2] = c; mujoco.mj_forward(m, d)
+                xy, inf = estimate_part_xy(m, d, bb, img, span=0.04, coarse=17, fine=9)
+                d.qpos[adr:adr + 2] = xy; mujoco.mj_forward(m, d)
+                xy, inf = estimate_part_xy(m, d, bb, img, span=0.006, coarse=7, fine=7)
+                if best is None or inf["iou"] > best[1]["iou"]:
+                    best = (np.asarray(xy, float), inf, np.asarray(c, float))
+            xy, inf, c = best
+            shift = float(np.linalg.norm(xy - c))
             # a good look matches the bolt (IoU 0.3-0.9: an M24 shows a smaller silhouette); the one wrong match moved it 55 mm.
-            # Survey errors seen are up to ~35 mm, so a larger shift is a mis-match too.
-            ok = inf["iou"] >= 0.3 and shift <= 0.045
-            print(f"[wob] step {step} bolt {bolt} looked at from above: shift {1000 * np.linalg.norm(np.asarray(xy) - old):.1f} mm "
+            # Survey errors seen are up to ~35 mm, so a larger shift is a mis-match too. A standing M16 shows only its
+            # thin shank end from above (IoU 0.18-0.29 when right), so a few-mm correction is kept at lower overlap.
+            ok = (inf["iou"] >= 0.3 and shift <= 0.045) or (inf["iou"] >= 0.17 and shift <= 0.008)
+            print(f"[wob] step {step} bolt {bolt} looked at from above ({len(w.get('cands') or [old])} candidates): shift {1000 * np.linalg.norm(np.asarray(xy) - old):.1f} mm "
                   f"{inf} {'used' if ok else 'ignored (low overlap)'} {1000 * (time.time() - t0):.0f} ms", flush=True)
             if ok:
                 for h in sel:
@@ -714,11 +723,12 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             look_tgt = o if (g.get("on") and not g.get("seat") and o is not None) else (
                 h if ("bolt" in h["kind"] and h.get("state") in ("standing", "head_up") and not g.get("on")) else None)
             if (self.WOB_LOOK and look_tgt is not None and not tr.get("looked") and remaining > 400):
-                look = self._wob_look_motion(look_tgt["xy"])
+                cands = [np.asarray(look_tgt["xy"], float)] + [np.asarray(a, float) for a in look_tgt.get("alt_xy", [])]
+                look = self._wob_look_motion(np.mean(cands, axis=0))
                 if look:
                     tr["looked"] = True; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
                     pool = (table if not first else hyps) + ([seated_on] if seated_on else [])
-                    self.wob_look = dict(tr=tr, g=dict(g), pool=[dict(x) for x in pool], fixture=fixture, target=look_tgt["id"])
+                    self.wob_look = dict(tr=tr, g=dict(g), pool=[dict(x) for x in pool], fixture=fixture, target=look_tgt["id"], cands=cands)
                     print(f"[v4r] step {step} goal {g}: look down at the standing bolt {look_tgt['id']} before planning", flush=True)
                     return look
             tr["tries"] += 1; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
