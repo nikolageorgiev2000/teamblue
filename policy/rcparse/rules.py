@@ -57,6 +57,12 @@ def _norm(t):
     t = re.sub(r"\b(?:the )?(?:bin|box|container|basket)\b", "the tray", t)
     t = re.sub(r"\beverything\b", "all the parts", t)
     t = re.sub(r"^\s*(?:last|lastly|finally)\s*,?\s*(.*?)\s*[.;]\s*first\s*,?\s*(.*?)\s*$", r" \2 then \1 ", t)
+    # reversed orders: "X. before that, Y" / "X last; start with Y" / "Y second and X first" -> "Y then X" (or X then Y)
+    t = re.sub(r"^\s*(.*?)\s*[.;]\s*(?:before that|beforehand|but first|first though)\s*,?\s*(.*?)\s*[.]?\s*$", r" \2 then \1 ", t)
+    t = re.sub(r"^\s*(.*?)\s+(?:last|at the end)\s*[.;,]\s*(?:start|begin)(?:ning)? (?:with|by)\s*(.*?)\s*[.]?\s*$", r" put \2 then \1 ", t)
+    t = re.sub(r"^\s*(.*?)\s+second\s*,?\s*and\s+(.*?)\s+first\s*[.]?\s*$", r" \2 then \1 ", t)
+    # "start with the nut: seat it in its pocket." -> "seat the nut in its pocket."
+    t = re.sub(r"^\s*(?:start|begin) with (the [a-z0-9 -]+?)\s*[:,-]\s*(\w+) it\b", r" \2 \1", t)
     t = re.sub(r"\bstart(?:ing)? with\b", "put", t)
     t = re.sub(r"(?:,\s*)?(?:and )?(?:finish|end)(?:ing)? with\b", " then put", t)
     t = re.sub(r"(\d+)\s*-?\s*mm(?:[- ]long)?\b", r"\1mm", t)
