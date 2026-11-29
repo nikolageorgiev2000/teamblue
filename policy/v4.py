@@ -369,6 +369,9 @@ LAG_CHUNK = int(_os.environ.get("RC_LAG_CHUNK", "4"))
 LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 
 
+NUT_LOOK = os.environ.get("RC_NUT_LOOK", "1") == "1"
+WASHER_HOLE_LOOK = os.environ.get("RC_WASHER_HOLE_LOOK", "1") == "1"   # close look at an M33 washer before putting it over a hole
+CLOSE_LOOK_Z = float(os.environ.get("RC_CLOSE_LOOK_Z", "0.28"))   # flat parts (nut, washer): closer look, no parallax   # overhead look at a nut before picking it for its pocket
 GHOST_CONF = float(os.environ.get("RC_GHOST_CONF", "0.85"))   # below this a detection may be a ghost
 
 
@@ -588,9 +591,9 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
     WOB_LOOK = os.environ.get("RC_WOB_LOOK", "1") == "1"
     LOOK_Z = 0.36
 
-    def _wob_look_motion(self, bolt_xy):
+    def _wob_look_motion(self, bolt_xy, z=None):
         from .classical import Script, down_frame
-        pos = np.array([float(bolt_xy[0]), float(bolt_xy[1]), self.LOOK_Z])
+        pos = np.array([float(bolt_xy[0]), float(bolt_xy[1]), self.LOOK_Z if z is None else z])
         q, ok = self.planner.ik(self.q_cmd, pos, down_frame(np.array([0, 1.0, 0])))
         if not ok or not self.planner.safe(q):
             return None
@@ -726,9 +729,21 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             # standing M24 to put in the tray 4.0 cm): look straight down at it before planning
             look_tgt = o if (g.get("on") and not g.get("seat") and o is not None) else (
                 h if ("bolt" in h["kind"] and h.get("state") in ("standing", "head_up") and not g.get("on")) else None)
+            # a nut for its hex pocket: the jaws centre it only along their closing axis, so a survey error across the pads
+            # (4.5 mm measured vs truth) is carried into the release and the nut lands against a pocket wall (judged Q 0.39)
+            if (look_tgt is None and NUT_LOOK and "nut" in h["kind"] and str(g.get("seat", "")).startswith("hex")
+                    and h.get("state") in ("lying", "flat")):
+                look_tgt = h
+            # an M33 washer going over a hole (not onto a bolt: the fork push there tolerates a couple of mm): its centre
+            # must be within 5 mm of the bore for credit and full credit needs ~1 mm; a survey error across the pads
+            # (1.8-2.9 mm measured) carries into the release. Look at it closely before picking.
+            if (look_tgt is None and WASHER_HOLE_LOOK and "washer_m33" in h["kind"] and not g.get("on")
+                    and str(g.get("seat", "")).startswith("bore") and h.get("state") in ("lying", "flat")):
+                look_tgt = h
             if (self.WOB_LOOK and look_tgt is not None and not tr.get("looked") and remaining > 400):
                 cands = [np.asarray(look_tgt["xy"], float)] + [np.asarray(a, float) for a in look_tgt.get("alt_xy", [])]
-                look = self._wob_look_motion(np.mean(cands, axis=0))
+                flat = look_tgt["id"] == h["id"] and ("nut" in h["kind"] or "washer" in h["kind"])
+                look = self._wob_look_motion(np.mean(cands, axis=0), z=(CLOSE_LOOK_Z if flat else None))
                 if look:
                     tr["looked"] = True; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
                     pool = (table if not first else hyps) + ([seated_on] if seated_on else [])

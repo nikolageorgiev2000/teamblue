@@ -24,6 +24,13 @@ def inv(M): R, p = M[:3, :3], M[:3, 3]; return T(-R.T @ p, R.T)
 def yaw_R(yaw): c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
 
 
+WASHER_INTERNAL_SQUEEZE = float(__import__("os").environ.get("RC_WASHER_INTERNAL_SQUEEZE", "0.003"))   # pad past the rim
+WASHER_INTERNAL_TIP = float(__import__("os").environ.get("RC_WASHER_INTERNAL_TIP", "0.0012"))   # pad tips above the underside
+WASHER_INTERNAL_MEASURED = __import__("os").environ.get("RC_WASHER_INTERNAL_MEASURED", "0") == "1"
+WASHER_INTERNAL_RISE = float(__import__("os").environ.get("RC_WASHER_INTERNAL_RISE", "0.0005"))
+WASHER_REGRASP = int(__import__("os").environ.get("RC_WASHER_REGRASP", "0"))
+WASHER_TILT_MAX = float(__import__("os").environ.get("RC_WASHER_TILT_MAX", "2.5"))
+WASHER_RISES = tuple(float(x) for x in __import__("re").split(r"[,:]", __import__("os").environ.get("RC_WASHER_RISES", "0.0:0.003:0.006:0.010")))
 HEAD_GRIP = __import__("os").environ.get("RC_HEAD_GRIP", "1") == "1"   # head-up regrasp grips the bolt head
 PICK_CAP = __import__("os").environ.get("RC_PICK_CAP", "0") == "1"   # contact speed cap through approach/close/lift
 HEAD_ONLY = __import__("os").environ.get("RC_HEAD_ONLY", "1") == "1"   # with HEAD_GRIP: no shank fallback grasps
@@ -1093,16 +1100,118 @@ def nudge_into_pocket(r: Runner, name, seat):
     r.line(end + UP * 0.05, Rg, allow=(name,))
     if DEBUG: print(f"  nudge step {r.steps} dir {np.round(d,2)} ext {1000*ext:.1f}")
 
+WASHER_INTERNAL = __import__("os").environ.get("RC_WASHER_INTERNAL", "1") == "1"
+
+
+def washer_internal_pick(r: Runner, name, lift=0.10):
+    """Inside-out grasp of a flat ring washer: closed fingertips down through its hole, then open against the inner
+    rim. Each flat pad meets the circular rim at two corners, so the ring is centred on the palm axis in both
+    directions and held level (the outer-edge pinch held the M33 washer 3-4 deg tilted, so it landed on one edge and
+    scored low on height). Returns the in-hand pose."""
+    from .core import PAD_Y, PAD_Z, PAD_G
+    W = r.W; tp = W.part(name); p, R = W.part_pose(name)
+    if abs(R[2, 2]) < 0.95: raise NoGrasp(f"internal pick {name}: not lying flat")
+    ri = 0.5 * tp.hole
+    cy = math.sqrt(max(ri ** 2 - PAD_HALF[0] ** 2, 1e-8))            # pad outer face at corner contact
+    g_in = max(0.0, float(np.interp(cy - PAD_HALF[1] - 0.004, PAD_Y, PAD_G)))
+    g_hold = float(np.interp(cy - PAD_HALF[1] + WASHER_INTERNAL_SQUEEZE, PAD_Y, PAD_G))
+    if float(np.interp(g_in, PAD_G, PAD_Y)) + PAD_HALF[1] > cy - 0.0015: raise NoGrasp(f"internal pick {name}: hole too small")
+    zc = float(np.interp(cy - PAD_HALF[1], PAD_Y, PAD_Z))
+    tip_z = p[2] - 0.5 * tp.thickness + WASHER_INTERNAL_TIP
+    palm_z = tip_z + zc + PAD_HALF[2]
+    best = None
+    for k in range(12):
+        Rg = down_frame(yaw_R(k * math.pi / 12)[:, 0]); pal = np.array([p[0], p[1], palm_z])
+        try:
+            r.grip = g_in
+            qf = r.solve(pal, Rg, allow=(name,)); qp = r.solve(pal + UP * 0.07, Rg, allow=(name,), ref=qf)
+        except RuntimeError as e:
+            r.log.append(f"internal pick {name}: {e}"); continue
+        cost = np.abs(qp - r.q).max() + np.abs(qf - qp).max()
+        if best is None or cost < best[0] - 1e-3: best = (cost, pal, Rg, qp)
+    if best is None: raise NoGrasp(f"internal pick {name}: no feasible pose; " + " | ".join(r.log[-2:])[:200])
+    _, pal, Rg, qp = best
+    p0, R0 = r.palm()
+    if p0[2] < PRESHAPE_Z:
+        try: r.line(np.r_[p0[:2], PRESHAPE_Z], R0)
+        except RuntimeError: pass
+    r.grip = g_in
+    reach(r, qp)
+    r.line(pal, Rg, allow=(name,), vmax=r.W._opts.get("washer_vdesc", 0.025))
+    r.settle()
+    pa, _ = W.part_pose(name)
+    if np.linalg.norm(pa[:2] - p[:2]) > 0.006:   # fingertips caught the ring instead of entering the hole
+        pl, Rl = r.palm(); r.line(pl + UP * 0.06, Rl, allow=(name,))
+        raise GraspSlip(f"internal pick {name}: ring pushed {1000 * np.linalg.norm(pa[:2] - p[:2]):.0f} mm on entry")
+    r.hold(CLOSE_STEPS, grip=g_hold)
+    pw, Rw = W.part_pose(name)
+    Tp = inv(T(pal, Rg)) @ T(pw, Rw)
+    Tp[:3, :3] = Rg.T                        # level: both pads bear on the rim at the same height
+    if not WASHER_INTERNAL_MEASURED: Tp[0, 3] = Tp[1, 3] = 0.0   # else keep the modelled ~1 mm offset (more accurate)
+    r.held = name; r.grasp = None; r.inhand = Tp; r.held_internal = g_hold
+    if DEBUG: print(f"  internal pick {name} step {r.steps} tilt {math.degrees(math.acos(min(1, abs(Rw[2, 2])))):.1f} deg off {1000*np.linalg.norm(pw[:2]-pal[:2]):.1f} mm g_in {g_in:.2f} g_hold {g_hold:.2f}")
+    r.line(pal + UP * lift, Rg, allow=(name,))
+    pa, _ = W.part_pose(name); pc, Rc = r.palm()
+    if np.linalg.norm(pa - (T(pc, Rc) @ Tp)[:3, 3]) > 0.02:
+        r.held = None; r.hold(OPEN_STEPS, grip=0.0)
+        raise GraspSlip(f"internal pick {name}: ring not in hand after lift")
+    return Tp
+
+
+def washer_internal_place(r: Runner, name, seat_id):
+    """Set the internally held washer flush on the fixture face over the bore, release by closing the fingers."""
+    W = r.W; seat = W.seats()[seat_id]; tp = W.part(name)
+    c = np.array([seat.xy[0], seat.xy[1], seat.top_z + 0.5 * tp.thickness + WASHER_INTERNAL_RISE])
+    best = None
+    for k in range(12):
+        Tpalm = T(c, yaw_R(k * math.pi / 6)) @ inv(r.inhand); pp, Rp = Tpalm[:3, 3], Tpalm[:3, :3]
+        try:
+            qf = r.solve(pp, Rp, allow=(name,), held=name)
+            qa = r.solve(pp + UP * 0.04, Rp, allow=(name,), held=name, ref=qf)
+        except RuntimeError as e:
+            r.log.append(f"internal place {name}: {e}"); continue
+        cost = np.abs(qa - r.q).max() + np.abs(qf - qa).max()
+        if best is None or cost < best[0] - 1e-3: best = (cost, pp, Rp, qa)
+    if best is None: raise RuntimeError(f"internal place {name}: no feasible pose; " + " | ".join(r.log[-2:])[:200])
+    _, pp, Rp, qa = best
+    r.goto(pp + UP * 0.04, Rp, allow=(name,), via_z=0.40, ref=qa)
+    r.settle(nmax=10); check_held(r, name)
+    checkpoint(r, name)
+    r.line(pp, Rp, allow=(name,), vmax=0.02)
+    r.settle(nmax=6)
+    r.hold(OPEN_STEPS + 4, grip=0.0)          # fingers in: the ring is free, flush on the face
+    r.held = None
+    if DEBUG:
+        pw, Rw = W.part_pose(name); print(f"  internal place {name} step {r.steps} pos {np.round(pw, 4)} tilt {math.degrees(math.acos(min(1, abs(Rw[2, 2])))):.1f} deg")
+    r.line(pp + UP * 0.06, Rp, allow=(name,))
+
+
 def washer_over_hole(r: Runner, name, seat_id):
+    tp0 = r.W.part(name)
+    if WASHER_INTERNAL and tp0.shape == "washer" and getattr(tp0, "hole", 0) >= 0.03 and r.held != name:
+        try:
+            washer_internal_pick(r, name)
+        except (NoGrasp, GraspSlip, RuntimeError) as e:
+            r.log.append(f"internal grasp: {e}")
+            if DEBUG: print("  internal grasp failed:", str(e)[:160])
+        else:
+            return washer_internal_place(r, name, seat_id)
     acquire(r, name)
+    # held tilted (4.6 deg seen), the washer lands on one edge and its height scores low whatever the release height:
+    # put it down and pick it again, as for nuts
+    for _ in range(WASHER_REGRASP):
+        tilt = math.degrees(math.acos(min(1.0, abs(r.inhand[2, 2]))))
+        if tilt < WASHER_TILT_MAX: break
+        if DEBUG: print(f"  washer tilted {tilt:.1f} deg in hand: regrasp")
+        put_down(r, name); acquire(r, name)
     seat = r.W.seats()[seat_id]; tp = r.W.part(name)
     p, R = r.palm(); Rw = (T(p, R) @ r.inhand)[:3, :3]
-    for k, rise in enumerate(r.W._opts.get("washer_rises", (0.003, 0.006, 0.010))):
+    for k, rise in enumerate(r.W._opts.get("washer_rises", WASHER_RISES)):
         z = seat.top_z + 0.5 * tp.thickness + rise
         targets = [T(np.array([seat.xy[0], seat.xy[1], z]), yaw_R(k * math.pi / 6) @ Rw) for k in range(12)]
         try: return place_pose(r, name, targets, above=0.04)
         except RuntimeError:
-            if k == 2: raise
+            if k == len(r.W._opts.get("washer_rises", WASHER_RISES)) - 1: raise
 
 def _settle_part(r: Runner, name, nmax=16, tol=0.0003):
     """Hold until the perceived part pose stops moving (in-hand swing has died out)."""
@@ -1140,7 +1249,7 @@ def washer_on_bolt(r: Runner, name, bolt):
         except GraspSlip as e:
             r.log.append(str(e)); r.hold(6)
             if DEBUG: print(" ", e)
-            if k == 2: raise
+            if k == len(r.W._opts.get("washer_rises", WASHER_RISES)) - 1: raise
     if held: gr = r.grasp
     prior = W._opts.get("washer_prior", True)
     if prior and not held:   # in-hand centre: jaws centre it across the fingers (y=0); its height on the table is known
