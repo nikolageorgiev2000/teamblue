@@ -9,8 +9,9 @@ from .core import Runner, World, pad_for_gap, rot_axis, PAD_HALF, VMAX, HUB_Q
 
 UP = np.array([0., 0., 1.])
 DEBUG = False
-CLOSE_STEPS = 12
-OPEN_STEPS = 8
+CLOSE_STEPS = int(__import__("os").environ.get("RC_CLOSE_STEPS", "9"))
+OPEN_STEPS = int(__import__("os").environ.get("RC_OPEN_STEPS", "8"))
+OPEN_STEPS_SMALL = int(__import__("os").environ.get("RC_OPEN_STEPS_SMALL", "5"))   # nut/washer release; bolts keep OPEN_STEPS
 TIP_CLEAR = 0.0015          # pad tip above the table when closed
 
 def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
@@ -330,7 +331,7 @@ def release(r: Runner, name, back=0.08):
     r.settle()
     if DEBUG:
         p, R = r.env.part_pose(name); print(f"  release {name} step {r.steps} pos {np.round(p,3)} axis {np.round(R[:,0],2)} z {np.round(R[:,2],2)}")
-    r.hold(OPEN_STEPS, grip=1.0)
+    r.hold(OPEN_STEPS if getattr(r.W.part(name), "shape", "bolt") == "bolt" else OPEN_STEPS_SMALL, grip=1.0)
     r.held = None
     p, R = r.palm()
     for q in (p - R[:, 2] * back * 0.5 + UP * back * 0.5, p + UP * back * 0.7, p + UP * back * 0.3):
