@@ -430,9 +430,9 @@ def merge_duplicates(hyps):
     nothing. Two detections of one kind closer than their footprints allow are one part: keep the more confident."""
     conf = lambda h: float(h.get("blob", {}).get("conf", 1.0))
     keep = []
-    # on equal confidence prefer a detection read as standing over one relabeled from 'leaning': the relabeled one is
+    # prefer a detection read as standing over one relabeled from 'leaning' unless it is much fainter: the relabeled one is
     # usually the perspective echo of an upright bolt, displaced 6-9 cm along a side camera's ray
-    for h in sorted(hyps, key=lambda h: (conf(h), not h.get("relabeled")), reverse=True):
+    for h in sorted(hyps, key=lambda h: conf(h) - (0.3 if h.get("relabeled") else 0.0), reverse=True):
         def same(k):
             if k["kind"] != h["kind"]:
                 return False
@@ -616,9 +616,10 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 xy, inf = estimate_part_xy(m, d, bb, img, span=0.04, coarse=17, fine=9)
                 d.qpos[adr:adr + 2] = xy; mujoco.mj_forward(m, d)
                 xy, inf = estimate_part_xy(m, d, bb, img, span=0.006, coarse=7, fine=7)
-                if best is None or inf["iou"] > best[1]["iou"]:
-                    best = (np.asarray(xy, float), inf, np.asarray(c, float))
-            xy, inf, c = best
+                sc = inf["iou"] - 2.0 * float(np.linalg.norm(np.asarray(xy, float) - c))   # equal overlap: the nearer start
+                if best is None or sc > best[3]:
+                    best = (np.asarray(xy, float), inf, np.asarray(c, float), sc)
+            xy, inf, c, _ = best
             shift = float(np.linalg.norm(xy - c))
             # a good look matches the bolt (IoU 0.3-0.9: an M24 shows a smaller silhouette); the one wrong match moved it 55 mm.
             # Survey errors seen are up to ~35 mm, so a larger shift is a mis-match too. A standing M16 shows only its

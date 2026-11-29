@@ -1180,8 +1180,14 @@ def washer_on_bolt(r: Runner, name, bolt):
     pc0, Rc = r.palm(); w0 = W.part_pose(name)[0]
     if o.get("washer_drop", True):   # open over the tip: the falling washer finds the shank, the fork push seats it
         r.line(pc0 - UP * (hover - o.get("washer_drop_gap", -0.002)), Rc, allow=(name, bolt), vmax=0.02)
-        release(r, name, o.get("washer_back", 0.08))
-        fork_push(r, name, bolt, tip, axis_xy)
+        # the twin ends its episode when the dropped washer seats; the real one may hang on the tip, so the push
+        # is always recorded
+        prev = getattr(r, "ignore_done", False); r.ignore_done = True
+        try:
+            release(r, name, o.get("washer_back", 0.08))
+            fork_push(r, name, bolt, tip, axis_xy)
+        finally:
+            r.ignore_done = prev
         return
     probe = o.get("washer_probe", 0.0025)       # descent below the tip used to test that the shank entered
     sleeve = o.get("washer_sleeve", 0.015)
