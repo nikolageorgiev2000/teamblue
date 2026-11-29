@@ -291,6 +291,7 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
         fixture, hyps = self.perceive(obs)
         if self.calib:
             return []
+        fallback_flange_vmax = None
         try:
             from .twin_plan import build_twin, imagine
             spec = parse(obs.get("instruction", ""))
@@ -298,6 +299,8 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
             goals = resolve_goals(obs.get("instruction", ""), hyps, fixture, map_goals(spec, hyps))
             if not goals:
                 raise RuntimeError("no goals mapped")
+            if any(g.get("pose") == "standing" and g.get("seat") == "tray" for g in goals):
+                fallback_flange_vmax = 0.25
             hyps = select(hyps, goals)
             q = np.array(obs["proprio"]["joint_pos"], float)
             env = build_twin(hyps, goals, fixture, q)
@@ -309,7 +312,7 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
                 return rec + [(np.zeros(6), g)] * 10
         except Exception:
             traceback.print_exc()
-        return super().plan(obs)
+        return super().plan(obs, flange_vmax=fallback_flange_vmax)
 
     def wants_image(self):
         """True when the next /act will need fresh camera frames (harness render skipping only)."""

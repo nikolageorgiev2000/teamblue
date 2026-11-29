@@ -174,8 +174,9 @@ class Planner:
 class Script:
     """Builds the action list: (6 joint deltas, gripper)."""
 
-    def __init__(self, planner):
+    def __init__(self, planner, *, flange_vmax=None):
         self.P = planner; self.q = HOME_Q.copy(); self.grip = 1.0; self.actions = []; self.L = 0.082
+        self.flange_vmax = FLANGE_VMAX if flange_vmax is None else float(flange_vmax)
 
     def step(self, dq):
         self.actions.append((np.asarray(dq, float), self.grip)); self.q = self.q + dq
@@ -190,7 +191,7 @@ class Script:
         dq = qg - self.q
         pts = [self.P.flange(self.q + t * dq) for t in np.linspace(0, 1, 9)]
         length = sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:]))
-        n = max(1, int(np.ceil(np.abs(dq).max() / VMAX)), int(np.ceil(length / (FLANGE_VMAX * CONTROL_DT))))
+        n = max(1, int(np.ceil(np.abs(dq).max() / VMAX)), int(np.ceil(length / (self.flange_vmax * CONTROL_DT))))
         for _ in range(n):
             self.step(dq / n)
 
@@ -257,7 +258,7 @@ class ClassicalPolicyV2(Policy):
         self.plans: dict[str, list] = {}
         print("[classical] submission_v2 loaded", flush=True)
 
-    def plan(self, obs) -> list:
+    def plan(self, obs, *, flange_vmax=None) -> list:
         img = decode(obs["images"]["wrist"])
         q_meas = np.array(obs["proprio"]["joint_pos"], float)
         self.cam.set_q(q_meas)
@@ -271,7 +272,7 @@ class ClassicalPolicyV2(Policy):
             fxy = top - np.array([c * off[0] - s * off[1], s * off[0] + c * off[1]])
         parts = wv.find_parts(img, self.cam)
         spec = parse(obs.get("instruction", ""))
-        S = Script(self.planner); S.q = self.survey_q.copy()
+        S = Script(self.planner, flange_vmax=flange_vmax); S.q = self.survey_q.copy()
         used = []
         fx = np.array([math.cos(fyaw), math.sin(fyaw), 0.0])
         for goal in spec["goals"]:
