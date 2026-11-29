@@ -11,6 +11,11 @@ UP = np.array([0., 0., 1.])
 DEBUG = False
 CLOSE_STEPS = 12
 OPEN_STEPS = 8
+_E = __import__("os").environ   # release calibration: measured mean (final - target) in world mm, subtracted from the release target
+NUT_DX = -1e-3 * float(_E.get("RC_NUT_DX", "0.55")); NUT_DY = -1e-3 * float(_E.get("RC_NUT_DY", "0.25"))
+WB_DX = -1e-3 * float(_E.get("RC_WB_DX", "0")); WB_DY = -1e-3 * float(_E.get("RC_WB_DY", "0"))
+WOB24_DX = -1e-3 * float(_E.get("RC_WOB24_DX", "0")); WOB30_DX = -1e-3 * float(_E.get("RC_WOB30_DX", "0"))
+B16_DX = -1e-3 * float(_E.get("RC_B16_DX", "0")); B16_DY = -1e-3 * float(_E.get("RC_B16_DY", "0"))
 TIP_CLEAR = 0.0015          # pad tip above the table when closed
 
 def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
@@ -739,11 +744,11 @@ def lay_down_bolt(r: Runner, name, want=None):
 def seat_targets_bolt(W, name, seat, rest_z, head_up=True, rise=0.012, nyaw=12):
     tp = W.part(name)
     Rx = np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]]) if head_up else np.array([[0, 0, 1.], [0, 1, 0], [-1, 0, 0]])
-    out = []
+    out = []; cx, cy = (B16_DX, B16_DY) if tp.length < 0.06 else (0.0, 0.0)
     for k in range(nyaw):
         R = yaw_R(2 * math.pi * k / nyaw) @ Rx
         if head_up:
-            pos = np.array([seat.xy[0], seat.xy[1], rest_z + rise]) - R[:, 0] * tp.under_head_x
+            pos = np.array([seat.xy[0] + cx, seat.xy[1] + cy, rest_z + rise]) - R[:, 0] * tp.under_head_x
         else:  # head down, head end at rest_z + rise
             pos = np.array([seat.xy[0], seat.xy[1], rest_z + rise]) - R[:, 0] * (tp.head_local_x + 0.5 * tp.head_height)
         out.append(T(pos, R))
@@ -1050,7 +1055,8 @@ def to_hex(r: Runner, name, seat_id):
     W = r.W; seat = W.seats()[seat_id]; tp = W.part(name)
     yaw0 = seat.flat_normal_yaw - math.pi / 2 + math.pi / 6
     z = seat.top_z + 0.5 * tp.thickness + W._opts.get("nut_rise", 0.004)
-    targets = [T(np.array([seat.xy[0], seat.xy[1], z]), yaw_R(yaw0 + k * math.pi / 3)) for k in range(6)]
+    sx, sy = seat.xy[0] + NUT_DX, seat.xy[1] + NUT_DY   # measured constant release offset (final - target), subtracted
+    targets = [T(np.array([sx, sy, z]), yaw_R(yaw0 + k * math.pi / 3)) for k in range(6)]
     targets += [T(t[:3, 3], t[:3, :3] @ np.diag([1, -1, -1.])) for t in targets]   # either face down
     place_pose(r, name, targets, above=0.05)
     for _ in range(W._opts.get("nudges", 2)):
@@ -1099,7 +1105,7 @@ def washer_over_hole(r: Runner, name, seat_id):
     p, R = r.palm(); Rw = (T(p, R) @ r.inhand)[:3, :3]
     for k, rise in enumerate(r.W._opts.get("washer_rises", (0.003, 0.006, 0.010))):
         z = seat.top_z + 0.5 * tp.thickness + rise
-        targets = [T(np.array([seat.xy[0], seat.xy[1], z]), yaw_R(k * math.pi / 6) @ Rw) for k in range(12)]
+        targets = [T(np.array([seat.xy[0] + WB_DX, seat.xy[1] + WB_DY, z]), yaw_R(k * math.pi / 6) @ Rw) for k in range(12)]
         try: return place_pose(r, name, targets, above=0.04)
         except RuntimeError:
             if k == 2: raise
@@ -1122,6 +1128,7 @@ def washer_on_bolt(r: Runner, name, bolt):
         # a bolt standing on its head on the table is vertical with its tip at a known height: only the
         # perceived xy is used (rotation and z errors removed)
         ax = UP.copy(); tip = np.array([bp[0], bp[1], btp.head_local_x + 0.5 * btp.head_height - btp.tip_x])
+    tip = np.array(tip, float); tip[0] += WOB30_DX if btp.length > 0.085 else WOB24_DX
     half = 0.5 * tp.thickness; o = W._opts
     hover = o.get("washer_hover", 0.012)                            # washer underside above the tip
     wp0 = W.part_pose(name)[0]
