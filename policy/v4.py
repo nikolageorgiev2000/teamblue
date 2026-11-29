@@ -370,6 +370,7 @@ LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 
 
 GHOST_CONF = float(os.environ.get("RC_GHOST_CONF", "0.85"))   # below this a detection may be a ghost
+GHOST_CONF_OTHER = float(os.environ.get("RC_GHOST_CONF_OTHER", "0.70"))   # ... when only a different size is confident
 
 
 def parse_view(hyps, sure=0.95):
@@ -381,7 +382,11 @@ def parse_view(hyps, sure=0.95):
     fam = lambda h: h["kind"].split("_")[0]
     keep = []
     for h in hyps:
-        if conf(h) < GHOST_CONF and any(fam(x) == fam(h) and x is not h and conf(x) >= sure for x in hyps):
+        # a real part of another size is often read at 0.70-0.85 (M30 bolt, M36 nut) beside a confident one, and dropping
+        # it made the decoy the goal: across sizes only a faint detection is a ghost; at the same size, below GHOST_CONF
+        if any(x is not h and conf(x) >= sure and
+               ((x["kind"] == h["kind"] and conf(h) < GHOST_CONF) or (fam(x) == fam(h) and conf(h) < GHOST_CONF_OTHER))
+               for x in hyps):
             print(f"[v4r] parse: ignoring {h['id']} ({h['kind']} {h['state']} at {np.round(h['xy'], 3).tolist()}, "
                   f"conf {conf(h):.2f}) as a likely ghost", flush=True)
             continue
