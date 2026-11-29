@@ -29,9 +29,12 @@ def part_pose(h, fixture):
         if h["state"] == "standing":
             return np.r_[xy, part.length / 2 + 0.004], _frame([0, 0, -1.0], z_hint=(1, 0, 0))
         # leaning: head on the table at the far end, shank tilted ~55 deg up toward the fixture
-        t = math.radians(55); L = part.length
+        # head edge on the table: centre height = half the full length up the slope + the head's half width
+        # (matches the engine: M30x100 at 60 deg -> 0.063 m). The old 55 deg / +0.012 m put the bolt ~1 cm into
+        # the table, and the settle popped it upright, so every grasp was planned for a standing bolt.
+        t = math.radians(60); Lf = part.length + part.head_height
         x = np.r_[-d[:2] * math.cos(t), -math.sin(t)]   # body +x points to the head (down, away from fixture)
-        c = np.r_[xy, 0.5 * L * math.sin(t) + 0.012]
+        c = np.r_[xy, 0.5 * Lf * math.sin(t) + 0.5 * part.across_flats * math.cos(t) + 0.001]
         return c, _frame(x)
     if part.shape == "nut":
         if h["state"] == "on_edge":
@@ -81,9 +84,23 @@ def build_twin(hyps, goals, fixture, q, grip=1.0, settle_s=0.6):
     d.qpos[:n] = q; d.qvel[:n] = 0; d.ctrl[:n] = q
     env.q_cmd = np.array(q, float); env.target = np.array(q, float)
     mujoco.mj_forward(m, d)
+    init = {}
+    for h in hyps:
+        b = env.part_body[h["id"]]; j = m.body_jntadr[b]
+        init[h["id"]] = (m.jnt_qposadr[j], m.jnt_dofadr[j], d.qpos[m.jnt_qposadr[j]:m.jnt_qposadr[j] + 7].copy())
     for _ in range(int(settle_s / m.opt.timestep)):
         d.qpos[:n] = q; d.qvel[:n] = 0
         mujoco.mj_step(m, d)
+    # a leaning bolt must stay leaning: if the settle moved it far from the perceived pose (popped upright or
+    # fell flat), put it back and hold it there; planning on the wrong state gives grasps that miss
+    for h in hyps:
+        if h["state"] != "leaning":
+            continue
+        a, va, q0 = init[h["id"]]
+        tilt = abs(d.xmat[env.part_body[h["id"]]].reshape(3, 3)[2, 0])
+        if not (math.sin(math.radians(25)) < tilt < math.cos(math.radians(15))) or np.linalg.norm(d.qpos[a:a + 2] - q0[:2]) > 0.02:
+            print(f"[twin] leaning {h['id']} settled to tilt-z {tilt:.2f}, moved {np.linalg.norm(d.qpos[a:a + 2] - q0[:2]):.3f} m: restored", flush=True)
+            d.qpos[a:a + 7] = q0; d.qvel[va:va + 6] = 0
     mujoco.mj_forward(m, d)
     return env
 
@@ -116,9 +133,15 @@ REPLAN_LAY = os.environ.get("RC_REPLAN_LAY", "1") == "1"   # split rounds after 
 TWIN_VMAX = float(os.environ.get("RC_TWIN_VMAX", "0.50"))
 
 
-def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpoint=False, held=None):
+def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpoint=False, held=None,
+                 pick_check=False, runner=None):
     """Closed-loop round: run the twin's single goal with rcskills, then lift and return to `return_q`
-    (the wrist survey pose) so the real robot can re-look. Returns recorded [(dq, grip)] and the outcome."""
+    (the wrist survey pose) so the real robot can re-look. Returns recorded [(dq, grip)] and the outcome.
+
+    pick_check=True stops after the first pick + lift (skills.PickCheckpoint): info then has "pick_check": part
+    name and "runner": the Runner to resume with (runner=...) once the real grasp is checked on the wrist camera.
+    A skills.HoverCheckpoint (opts stop_at_hover) returns info "hover" for wrist-camera servoing; a
+    skills.PushCheckpoint returns info "pushed" after recording the return to the survey pose."""
     rec = []; exp = []; step0 = env.step; t = time.time(); fid = env.model.body("tool0").id
 
     def step(a):
@@ -130,7 +153,13 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
         finally:   # twin arm state after this action: what the real proprio should read (lag guard)
             exp.append((env.data.qpos[:6].copy(), float(env.data.xpos[fid][2])))
     env.step = step
-    W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
+    resumed = runner is not None
+    if resumed:
+        r = runner; W = r.W; r.max_steps = r.steps + max_steps; r.res = None; err = None
+    else:
+        W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
+    W._opts["checkpoint_after_acquire"] = bool(pick_check) or W._opts.get("checkpoint_after_acquire", False)
+    skip = getattr(env, "_skip_goal_parts", set())
     W._opts["speed_limit"] = TWIN_VMAX   # real-arm speed runs up to ~35% above the twin's (contact, lag catch-up)
     W._opts["tray_slot"] = TRAY_SLOT
     W._opts["replan_after_lay"] = REPLAN_LAY; replan = None; cps = []
@@ -153,14 +182,32 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
             if env._parts[held["part"]].part.shape == "bolt":
                 skills.lay_down_bolt(r, held["part"])
             raise skills.Replan(held["part"])
-        for name in push_first:   # retry after an unexplained real miss: knock it over into a different state first
+        for name in (push_first if not resumed else ()):   # retry after an unexplained real miss: knock it over into a different state first
             try:
                 skills.push_over(r, name)
             except Exception as e:
                 r.log.append(f"push_first {name}: {e!r}")
         for g in skills.order_goals(env.task.goals):
+            if g.part in skip:
+                continue
             cur[0] = g; skills.run_goal(r, g)
         r.hold(6, grip=1.0)
+    except skills.PickCheckpoint as e:
+        env.step = step0
+        return rec, dict(success=False, steps=r.steps, err=None, wall=round(time.time() - t, 1),
+                         stop=env.protective_stop, exp=exp, pick_check=e.name, runner=r)
+    except skills.PushCheckpoint as e:
+        try:
+            r.move(np.asarray(return_q, float)); r.hold(6, grip=1.0)   # back to the survey pose to re-perceive
+        except Exception:
+            pass
+        env.step = step0
+        return rec, dict(success=False, steps=r.steps, err=None, wall=round(time.time() - t, 1),
+                         stop=env.protective_stop, exp=exp, pushed=e.name)
+    except skills.HoverCheckpoint as e:
+        env.step = step0
+        return rec, dict(success=False, steps=r.steps, err=None, wall=round(time.time() - t, 1),
+                         stop=env.protective_stop, hover=e.info, runner=r)
     except skills.Checkpoint as e:   # stop recording at the hover: the caller looks, measures, then finishes
         stopped = cps[-1]
     except skills.Replan as e:   # bolt laid down for a regrasp: execute up to here, re-perceive, plan the rest
@@ -212,3 +259,48 @@ def finish_from_hover(hyps, goals, fixture, q_hover, part, Tp_meas, return_q, ma
     and the return to return_q. tilted: lay the part down instead (info["replan"] set) so the caller re-looks."""
     env = build_twin(hyps, goals, fixture, q_hover)
     return imagine_goal(env, return_q, max_steps, budget_s=budget_s, held=dict(part=part, Tp=Tp_meas, tilted=tilted))
+
+
+def imagine_abort(env, r, return_q, budget_s=5.0):
+    """The real grasp failed: open, back straight off, return to `return_q` (survey) so the part is re-perceived."""
+    rec = []; step0 = env.step; t = time.time()
+
+    def step(a):
+        if time.time() - t > budget_s:
+            raise StopIteration("imagination budget")
+        rec.append((np.asarray(a.values, float).copy(), float(a.gripper)))
+        return step0(a)
+    env.step = step
+    try:
+        r.held = None; r.hold(skills.OPEN_STEPS, grip=1.0)
+        p, R = r.palm(); r.goto(p + skills.UP * 0.10, R)
+        r.move(np.asarray(return_q, float)); r.hold(8, grip=1.0)
+    except Exception:
+        pass
+    env.step = step0
+    return rec
+
+
+def imagine_moves(env, r, fn, budget_s=6.0):
+    """Record the actions of fn(r) run on the twin (small servo moves between real observations).
+    The twin's own success must not end the recording (the release and retreat still have to be sent)."""
+    rec = []; step0 = env.step; t = time.time(); err = None
+
+    def step(a):
+        if time.time() - t > budget_s:
+            raise StopIteration("imagination budget")
+        rec.append((np.asarray(a.values, float).copy(), float(a.gripper)))
+        res = step0(a)
+        try:
+            res.done = False
+        except Exception:
+            pass
+        return res
+    env.step = step
+    r.res = None; r.max_steps = r.steps + 10_000
+    try:
+        fn(r)
+    except Exception as e:
+        err = repr(e)
+    env.step = step0
+    return rec, err

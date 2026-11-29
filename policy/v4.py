@@ -1,7 +1,7 @@
 """submission_v3: wrist-survey perception -> perceived digital twin (vendored engine) -> rcskills in imagination
 -> recorded joint deltas streamed in 16-action chunks. Falls back to the v2 script if the twin cannot plan."""
 from __future__ import annotations
-import math, re, time, traceback
+import math, os, re, time, traceback
 import numpy as np
 import cv2
 from .classical import ClassicalPolicyV2, decode, FIX_TOP_LOCAL, FIX_TOP_BIAS
@@ -349,6 +349,14 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
     wrist survey pose, re-perceive; a goal whose part is still on the table is re-planned from the new view."""
     MAX_TRIES = 3
     ACT_BUDGET_S = 48.0
+    # In-hand feedback: stop each goal after the pick + lift, check the real grasp on the wrist camera
+    # (rcskills.inhand: gripper opening + silhouette render-and-compare), reset if it is not held, else
+    # re-plan the placement from the measured in-hand pose. RC_INHAND=0 restores submission_v5 behaviour.
+    INHAND_CHECK = os.environ.get("RC_INHAND", "1") == "1"
+    # Wrist-camera visual servoing of bolt insertions (after the in-hand check): hover above the hole, measure
+    # the washer (if any) and the bolt tip on the real wrist frame, correct, descend to the mouth, correct, insert.
+    SERVO = os.environ.get("RC_SERVO", "1") == "1"
+    SERVO_MAX_ROUNDS = 22
 
     def load(self):
         super().load(); self._cur = None; self.use_net = False
@@ -413,7 +421,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
 
     def _reset(self, ep):
         self._cur = ep; self.queue = []; self.finished = False; self.tracks = None
-        self.fix0 = None; self.t_act = 0.0; self.rounds = []
+        self.fix0 = None; self.t_act = 0.0; self.rounds = []; self.pending = None; self.servo = None
         from .classical import HOME_Q
         self.q_cmd = np.array(HOME_Q, float)   # the controller's commanded target: HOME + all deltas sent
         self.exp = []; self.exp_last = None; self._round_exp = None
@@ -457,8 +465,132 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             return None
         return min(c, key=lambda h: float(np.linalg.norm(np.asarray(h["xy"]) - xy)) if xy is not None else 0.0)
 
+    def _resume_after_check(self, obs, step):
+        """The robot holds the part at the check pose: look at the real grasp, then reset or continue."""
+        import mujoco
+        from .twin_plan import imagine_goal, imagine_abort
+        from .rcskills.inhand import grasp_check, _palm, _set_part
+        pd, self.pending = self.pending, None
+        env, r, name, tr = pd["env"], pd["r"], pd["name"], pd["tr"]
+        m = env.model; d = mujoco.MjData(m); d.qpos[:] = env.data.qpos
+        d.qpos[:6] = np.asarray(obs["proprio"]["joint_pos"], float)   # measured arm; gripper as the twin closed it
+        mujoco.mj_forward(m, d)
+        opening = float(obs["proprio"].get("gripper", 1.0))
+        t0 = time.time()
+        try:
+            ok, why, info = grasp_check(m, d, env.part_body[name], decode(obs["images"]["wrist"]), r.inhand, opening)
+        except Exception as e:   # never let the check itself break the episode: carry on with the twin's grasp
+            traceback.print_exc(); ok, why, info = True, f"check failed: {e!r}", {"Tin": r.inhand}
+        show = {k: v for k, v in info.items() if k != "Tin"}
+        print(f"[inhand] step {step} {name}: {'HELD' if ok else 'RESET'} ({why}) opening {opening:.3f} "
+              f"{show} {1000 * (time.time() - t0):.0f} ms", flush=True)
+        self.rounds.append(("inhand", name, ok, show))
+        remaining = 1200 - step
+        if not ok:   # open, back off, return to survey; the next round re-perceives and re-plans this goal
+            return imagine_abort(env, r, self.survey_q)
+        Tin = info["Tin"]
+        shape = env._parts[name].part.shape
+        if shape != "washer":   # a washer is held across its rim: its in-hand pose hardly matters, and moving it
+            _set_part(m, env.data, env.part_body[name], _palm(m, env.data) @ Tin)   # in the twin knocks it loose
+            r.inhand = Tin
+        r.held = name; r.W._opts["held_already"] = name
+        r.W._opts["stop_at_hover"] = self.SERVO
+        budget = max(5.0, min(25.0, self.ACT_BUDGET_S - self.t_act - 5.0))
+        rec, info2 = imagine_goal(env, self.survey_q, remaining - 20, budget_s=budget, runner=r)
+        if info2.get("hover") and rec:
+            self.servo = dict(env=env, r=info2.pop("runner"), name=name, tr=tr, h=info2["hover"], phase="hover", it=0)
+            print(f"[servo] step {step} {name}: at hover, servoing on the wrist camera", flush=True)
+            return rec
+        info2.pop("runner", None)
+        print(f"[v4r] step {step} resume {name} -> {{'success': {info2.get('success')}, 'steps': {info2.get('steps')}, "
+              f"'err': {info2.get('err')!r}, 'stop': {info2.get('stop')}}}", flush=True)
+        tr["last_ok"] = bool(info2.get("success"))
+        if rec and not info2.get("stop"):
+            self._apply_replan(tr, info2); self._round_exp = info2.get("exp")
+            return rec
+        return imagine_abort(env, r, self.survey_q)
+
+    def _servo_round(self, obs, step):
+        """One visual-servo round of a bolt insertion: measure on the real wrist frame, then move a little."""
+        import mujoco
+        from .twin_plan import imagine_moves
+        from .rcskills.inhand import estimate_part_xy, _palm, _set_part
+        from .rcskills import skills as SK
+        sv = self.servo; env, r, name, h = sv["env"], sv["r"], sv["name"], sv["h"]
+        m, d = env.model, env.data
+        qm = np.asarray(obs["proprio"]["joint_pos"], float)
+        lag = float(np.abs(qm - self.q_cmd).max())           # measured joints behind the command: blocked
+        d.qpos[:6] = qm; d.qvel[:6] = 0; mujoco.mj_forward(m, d)
+        Tw = _palm(m, d) @ r.inhand; p, R = Tw[:3, 3], Tw[:3, :3]
+        _set_part(m, d, env.part_body[name], Tw)
+        centre = np.array(h["hole"], float); winfo = {}
+        if h.get("on"):
+            wb = env.part_body[h["on"]]
+            try:
+                wxy, winfo = estimate_part_xy(m, d, wb, decode(obs["images"]["wrist"]), hide_bodies=(env.part_body[name],))
+                a = m.jnt_qposadr[m.body_jntadr[wb]]; d.qpos[a:a + 2] = wxy; mujoco.mj_forward(m, d)
+                centre = 0.5 * centre + 0.5 * np.asarray(wxy)   # the shank must clear both the washer bore and the hole
+            except Exception:
+                traceback.print_exc()
+        tip = p + R[:, 0] * h["tip_x"]; uh = p + R[:, 0] * h["under_head_x"]
+        err = max(float(np.linalg.norm(tip[:2] - centre)), float(np.linalg.norm(uh[:2] - centre)))
+        Tt = np.array(h["Tt"]); Tt[:2, 3] += centre - np.asarray(h["centre"])
+        Tin_inv = np.linalg.inv(r.inhand)
+
+        def palm_for(height):
+            Tp = Tt.copy(); Tp[2, 3] += height; M = Tp @ Tin_inv; return M[:3, 3], M[:3, :3]
+        sv["it"] += 1; phase = sv["phase"]
+        print(f"[servo] step {step} {phase} round {sv['it']}: err {1000 * err:.1f} mm lag {lag:.4f} "
+              f"height {1000 * sv.get('h_cur', h['hover'] if phase == 'hover' else h['mouth']):.0f} mm (release at "
+              f"{1000 * h['rise']:.0f}) washer {winfo}", flush=True)
+        self.rounds.append(("servo", phase, round(1000 * err, 1)))
+        remaining = 1200 - step
+        if sv["it"] > self.SERVO_MAX_ROUNDS or remaining < 150 or self.t_act > self.ACT_BUDGET_S:
+            phase = "final"   # out of rounds: insert from where we are
+        tol = {"hover": 0.0008, "mouth": 0.0006}.get(phase, 0.0010)
+        cur = {"hover": h["hover"], "mouth": h["mouth"]}.get(phase, sv.get("h_cur", h["mouth"]))
+        step_dn = 0.008   # staged descent below the mouth: re-measure every 8 mm, release only at the lowest height
+        if phase in ("mouth", "descend") and lag > 0.008:
+            pc, Rc = r.palm(); off = 0.0015 * np.array([math.cos(sv["it"]), math.sin(sv["it"]), 0.0])
+            fn = lambda rr: (rr.line(pc + SK.UP * 0.004 + off, Rc, allow=(name,)), rr.hold(3))
+            print(f"[servo] blocked (lag {lag:.4f}): lift and offset", flush=True)
+        elif phase in ("hover", "mouth", "descend") and err > tol:
+            pa, Ra = palm_for(cur)
+            fn = lambda rr: (rr.line(pa, Ra, allow=(name,)), rr.hold(3))
+        elif phase == "hover":
+            sv["phase"] = "mouth"; pa, Ra = palm_for(h["mouth"])
+            fn = lambda rr: (rr.line(pa, Ra, allow=(name,), vmax=0.05), rr.hold(3))
+        elif phase in ("mouth", "descend") and cur - step_dn > h["rise"] + 1e-4:
+            sv["phase"] = "descend"; sv["h_cur"] = cur - step_dn; pa, Ra = palm_for(sv["h_cur"])
+            fn = lambda rr: (rr.line(pa, Ra, allow=(name,), vmax=0.02), rr.hold(3))
+        else:
+            self.servo = None; sv["tr"]["last_ok"] = True; pa, Ra = palm_for(h["rise"])
+            def fn(rr):
+                rr.line(pa, Ra, allow=(name,), vmax=0.03)
+                SK.release(rr, name, 0.08)
+                rr.move(np.asarray(self.survey_q, float)); rr.hold(8, grip=1.0)
+            print(f"[servo] step {step} {name}: insert and release (err {1000 * err:.1f} mm)", flush=True)
+        rec, e = imagine_moves(env, r, fn)
+        if e:
+            print(f"[servo] move failed: {e}", flush=True)
+        if not rec:   # nothing to do (or the move failed): keep the hand still for one look, then finish
+            if self.servo is not None and e:
+                self.servo = None
+            rec = [(np.zeros(6), float(r.grip))] * 3
+        return rec
+
+    @staticmethod
+    def _apply_replan(tr, info):
+        if info.get("replan") and tr.get("replans", 0) < 2:   # regrasp split: look again where it was laid
+            tr["replans"] = tr.get("replans", 0) + 1; tr["xy"] = np.asarray(info["replan"]["xy"])
+            tr["h0"] = dict(tr["h0"], xy=list(info["replan"]["xy"]), state="lying")
+
     def next_round(self, obs, step):
         from .twin_plan import build_twin, imagine_goal
+        if self.servo is not None:
+            return self._servo_round(obs, step)
+        if self.pending is not None:
+            return self._resume_after_check(obs, step)
         remaining = 1200 - step
         fixture, hyps = self.perceive(obs)
         first = self.tracks is None
@@ -522,22 +654,35 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 pool = (table if not first else hyps) + ([seated_on] if seated_on else [])
                 sel = select(pool, [g])
                 tg = [dict(part="pw", seat=seat), g] if seated_on else [g]
+                if g.get("on") and not seated_on and seat:   # the engine needs the washer's own goal over the same hole
+                    tg = [dict(part=g["on"], seat=seat), g]
                 env = build_twin(sel, tg, fixture, q)
+                if seated_on:   # already in place: the twin must not pick it up again
+                    env._skip_goal_parts = {"pw"}
                 budget = max(5.0, min(25.0, self.ACT_BUDGET_S - self.t_act - 5.0))
                 if g.get("seat") == "tray":
                     from . import twin_plan as _tp
                     trays = [t for t in self.tracks if t["goal"].get("seat") == "tray"]
                     _tp.TRAY_SLOT = (sum(1 for t in trays if t is not tr and t.get("last_ok")), len(trays))
-                rec, info = imagine_goal(env, self.survey_q, remaining - 20, budget_s=budget, push_first=push)
+                rec, info = imagine_goal(env, self.survey_q, remaining - 20, budget_s=budget, push_first=push,
+                                         pick_check=self.INHAND_CHECK)
             except Exception:
                 traceback.print_exc(); rec, info = [], dict(err="twin build")
+            if info.get("pick_check") and rec:
+                self.pending = dict(env=env, r=info.pop("runner"), name=info["pick_check"], tr=tr)
+                self._round_exp = info.get("exp")
+                print(f"[v4r] step {step} goal {g} try {tr['tries']} -> pick + lift, then in-hand check", flush=True)
+                return rec
+            info.pop("runner", None)
+            if info.get("pushed") and rec:
+                print(f"[v4r] step {step} goal {g} try {tr['tries']} -> push {info['pushed']}, then re-perceive", flush=True)
+                self._round_exp = info.get("exp")
+                return rec
             self.rounds.append((tr["kind"], tr["tries"], {k: info.get(k) for k in ("success", "steps", "err", "wall", "stop")}))
             tr["last_ok"] = bool(info.get("success"))
             print(f"[v4r] step {step} goal {g} try {tr['tries']} -> {self.rounds[-1][2]}", flush=True)
             if rec and not info.get("stop") and (info.get("success") or info.get("err") is None):
-                if info.get("replan") and tr.get("replans", 0) < 2:   # regrasp split: look again where it was laid
-                    tr["replans"] = tr.get("replans", 0) + 1; tr["xy"] = np.asarray(info["replan"]["xy"])
-                    tr["h0"] = dict(tr["h0"], xy=list(info["replan"]["xy"]), state="lying")
+                self._apply_replan(tr, info)
                 self._round_exp = info.get("exp")
                 return rec
             if first:   # twin cannot plan the first goal: whole-episode v4/v2 fallback, open loop
@@ -566,7 +711,8 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             if not self.queue and not self.finished:
                 self._round_exp = None
                 try:
-                    self.queue = list(self.next_round(obs, step))
+                    from .rcskills.inhand import policy_thread   # all planning + rendering on one GL-safe thread
+                    self.queue = list(policy_thread.submit(self.next_round, obs, step).result())
                 except Exception:
                     traceback.print_exc(); self.finished = True; self.queue = []
                 e = list(self._round_exp or [])[:len(self.queue)]

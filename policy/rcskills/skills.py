@@ -3,6 +3,7 @@
 Frames: palm = gripperframe site. Columns: x = pad width, y = finger closing axis, z = approach.
 """
 from __future__ import annotations
+import os
 import math
 import numpy as np, mujoco
 from .core import Runner, World, pad_for_gap, rot_axis, PAD_HALF, VMAX, HUB_Q
@@ -84,6 +85,12 @@ def bolt_grasps(W, name, mode="mid"):
         h = np.cross(ah, UP)
         ys = [h, -h] if np.linalg.norm(h) > 0.3 else [yaw_R(k * math.pi / 4)[:, 0] for k in range(8)]
         betas = (0, 20, -20, 35, -35, 50, -50)
+        if mode == "mid" and np.linalg.norm(h) > 0.3 and abs(ah[2]) > math.sin(math.radians(20)):
+            # leaning shank: approach exactly perpendicular to the stem (tilted 90 deg - elevation from vertical),
+            # fingers closing across it; listed first, no penalty
+            zn = -unit(UP - (UP @ ah) * ah)
+            for y in (unit(h), -unit(h)):
+                gr = Grasp(g, np.column_stack([np.cross(y, zn), y, zn]), 0.5 * tp.diameter); gr.pen = 0.0; out.append(gr)
         for y in ys:
             for beta in betas:
                 gr = Grasp(g, tilt(down_frame(y), math.radians(beta)), 0.5 * tp.diameter)
@@ -472,6 +479,12 @@ def insert_bolt(r: Runner, name, seat, rest, on=None):
     Tt = base[i]
     if DEBUG: print(f"  insert yaw#{i} rise {rise:.3f} step {r.steps}")
     transfer(r, qa, name)
+    if o.get("stop_at_hover"):
+        r.settle(nmax=10)
+        mouth = shank + max(o.get("mouth_clear", 0.004), rest - seat.top_z + 0.003)
+        raise HoverCheckpoint(name, dict(Tt=Tt.copy(), rise=float(rise), mouth=float(mouth), hover=float(shank + clear),
+                                         centre=np.array(centre, float), hole=np.array(seat.xy, float), on=on,
+                                         tip_x=float(tp.tip_x), under_head_x=float(tp.under_head_x)))
     def servo(h, it=o.get("servo_it", 4), tol=0.0008):
         for _ in range(it):
             r.settle(nmax=10)
@@ -731,10 +744,54 @@ def head_sink(tp, seat):
     return float(np.clip(seat.radius + seat.chamfer - corner, 0.0, seat.chamfer))
 
 # ---------------------------------------------------------------- top-level skills
+class HoverCheckpoint(Exception):
+    """Raised by insert_bolt at the hover pose when the caller servos the insertion on the real wrist camera."""
+    def __init__(self, name, info):
+        super().__init__(f"hover over the hole with {name}"); self.name = name; self.info = info
+
+
+class PushCheckpoint(Exception):
+    """Raised after a push (lean push / push_over): where the part really ends up is not predictable, so the
+    policy executes the push, returns to the survey pose and re-perceives before picking."""
+    def __init__(self, name):
+        super().__init__(f"re-perceive {name} after a push"); self.name = name
+
+
+def _after_push(r, name):
+    if r.W._opts.get("checkpoint_after_acquire"):
+        p, R = r.palm()
+        r.goto(np.array([p[0], p[1], max(p[2], CHECK_Z)]), R); r.hold(2)
+        raise PushCheckpoint(name)
+
+
+class PickCheckpoint(Exception):
+    """Raised after a successful pick + lift when the caller wants to check the real grasp before going on."""
+    def __init__(self, name):
+        super().__init__(f"checkpoint after picking {name}"); self.name = name
+
+
+CHECK_Z = 0.30   # palm height of the grasp check pose (clear of the fixture block, parts well inside the wrist view)
+
+
 def acquire(r: Runner, name, want="any", tries=3):
-    """_acquire with re-planning from the new state when a grasp slips or a topple leaves the part tilted."""
-    if r.held == name and getattr(r, "inhand", None) is not None:   # resumed from a hover with the part in hand
+    """_acquire with re-planning from the new state when a grasp slips or a topple leaves the part tilted.
+    With W._opts["checkpoint_after_acquire"], the first successful acquire of a goal lifts to CHECK_Z, holds
+    still and raises PickCheckpoint so the policy can look at the real grasp (rcskills.inhand) first."""
+    if r.held == name and getattr(r, "inhand", None) is not None:   # resumed (hover / grasp check) with the part in hand
+        r.W._opts["held_already"] = None
         return r.grasp, r.inhand
+    out = _acquire_retry(r, name, want, tries)
+    if r.W._opts.get("checkpoint_after_acquire") and not r.W._opts.get("_checkpoint_done"):
+        r.W._opts["_checkpoint_done"] = True
+        p, R = r.palm()
+        if p[2] < CHECK_Z:
+            r.goto(np.array([p[0], p[1], CHECK_Z]), R)
+        r.hold(4)
+        raise PickCheckpoint(name)
+    return out
+
+
+def _acquire_retry(r: Runner, name, want="any", tries=3):
     k = pushes = 0
     while True:
         try: return _acquire(r, name, want)
@@ -746,11 +803,15 @@ def acquire(r: Runner, name, want="any", tries=3):
             if pushes > r.W._opts.get("max_push", 2): raise
             p = r.W.part_pose(name)[0]
             push_over(r, name, dist=0.07 + 0.04 * (pushes - 1) + (0.04 if edge_pen(p[:2]) > 0 else 0.0))
+            _after_push(r, name)
 
 def _acquire(r: Runner, name, want="any"):
     """Pick `name` from whatever start state. want: any | head_up | head_down (bolt in-hand orientation
     needed by the next placement). Handles topple / lay-down regrasps."""
     W = r.W; tp = W.part(name); st = classify(W, name)
+    if tp.shape == "bolt" and DEBUG:
+        _p, _R = W.part_pose(name)
+        print(f"[acquire] {name} twin state {st} want {want} pos {np.round(_p, 3)} head-dir {np.round(_R[:, 0], 2)}", flush=True)
     if tp.shape == "washer": return pick(r, name, washer_grasps(W, name))
     if tp.shape == "nut":
         if st == "on_edge" and want == "flat":
@@ -765,6 +826,17 @@ def _acquire(r: Runner, name, want="any"):
         try:
             topple_bolt(r, name); st = classify(W, name)
         except RuntimeError as e: r.log.append(str(e))
+    if st == "leaning" and W._opts.get("lean_push", os.environ.get("RC_LEAN_PUSH", "0") == "1"):
+        # a tilted shank grasp against the fixture wall squeezes the bolt out: knock it flat first (sweep away
+        # from the fixture with closed fingers), then pick it as a lying bolt
+        for k in range(2):
+            try:
+                push_over(r, name, dist=0.07 + 0.03 * k); wait_rest(r, name)
+            except RuntimeError as e:
+                r.log.append(f"lean push: {e}"); break
+            _after_push(r, name)
+            st = classify(W, name)
+            if st != "leaning": break
     if st in ("standing", "leaning", "head_up"):
         pick(r, name, bolt_grasps(W, name, "top" if st == "standing" else "mid"))
         lay_down_bolt(r, name); st = classify(W, name)
