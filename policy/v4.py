@@ -330,6 +330,18 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
         return out
 
 
+def _tray_size(kind):
+    from .twin_plan import KIT
+    p = KIT[kind]; return p.length + p.head_height + (p.outer_diameter or p.across_flats)
+
+
+def _keep_tray_final(tr, g, info):
+    """Where the twin left a part it put in the tray: stands in for a missed measurement in later rounds."""
+    f = (info.get("final") or {}).get(g.get("part"))
+    if g.get("seat") == "tray" and info.get("success") and f:
+        tr["tray_final"] = dict(f)
+
+
 def on_table(h, fixture):
     """Part still on the table (not in the tray/bore/pocket): blob centre outside the fixture footprint."""
     d, _ = fixture_distance(h["xy"], fixture)
@@ -348,10 +360,14 @@ def net_hyps(obs, side=True):
                  im.get("right") if side else None)
     if E["fixture"] is None:
         return None
-    hyps = []; seated = []
+    hyps = []; seated = []; tray = []
     for p in E["parts"]:
         if p.get("seat"):
             seated.append((p["kind"], p["seat"], float(p["conf"])))
+            if p["seat"] == "tray":   # where it lies in the tray: the next tray part is placed clear of it
+                y = p["yaw"]; tray.append(dict(kind=p["kind"], state=NET_STATE.get(p["state"], p["state"]),
+                                               xy=np.asarray(p["xy"], float), yaw=y,
+                                               dir=np.asarray(p.get("dir", (math.cos(y), math.sin(y))), float)))
             continue
         st = NET_STATE.get(p["state"], p["state"]); y = p["yaw"]
         d = np.asarray(p.get("dir", (math.cos(y), math.sin(y))), float)
@@ -359,7 +375,7 @@ def net_hyps(obs, side=True):
             d = -d
         hyps.append(dict(id=f"p{len(hyps)}", kind=p["kind"], state=st, xy=np.asarray(p["xy"], float), dir=d, yaw=y,
                          blob=dict(area=1000.0 * p["conf"], conf=p["conf"], z=p["z"])))
-    return E["fixture"], hyps, E["ms"], seated
+    return E["fixture"], hyps, E["ms"], seated, tray
 
 
 import os as _os
@@ -521,12 +537,12 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         print(f"[v4r] loaded, net perception {self.use_net}, survey steps {len(self.survey)}", flush=True)
 
     def perceive(self, obs):
-        self.seated = []
+        self.seated = []; self.tray_seen = []
         if getattr(self, "use_net", False):
             try:
                 out = net_hyps(obs, side=self.net_gpu or self.t_act < 25.0)   # CPU fallback: wrist only late on
                 if out is not None:
-                    fixture, hyps, ms, self.seated = out
+                    fixture, hyps, ms, self.seated, self.tray_seen = out
                     for hh in hyps:   # a bolt can only lean on the fixture: "leaning" in the open is an upright bolt
                         if "bolt" in hh["kind"] and hh["state"] == "leaning" and fixture_distance(hh["xy"], fixture)[0] > 0.08:
                             print(f"[v4r] {hh['id']} {hh['kind']} read as leaning {fixture_distance(hh['xy'], fixture)[0]:.2f} m "
@@ -580,6 +596,42 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         xys = [np.asarray(seats[t["goal"]["seat"]].xy) for t in self.tracks or ()
                if t["done"] and t.get("last_ok") and "washer" in t["kind"] and t["goal"].get("seat") in seats]
         return [h for h in table if all(float(np.linalg.norm(np.asarray(h["xy"]) - c)) > 0.025 for c in xys)]
+
+    def _tray_setup(self, tr, fixture, hyps):
+        """A tray goal: the parts now in the tray (measured; else where our earlier rounds put them) go into the
+        twin (two at most: the engine holds 4 parts), the rest are listed for to_tray, and room is kept for the tray goals
+        still to come. Returns the hypotheses to add to the twin's pool."""
+        from . import twin_plan as _tp
+        _tp.TRAY_OCC = []; _tp.TRAY_PENDING = []
+        if tr["goal"].get("seat") != "tray":
+            return []
+        from .twin.rc_twin.tasks.fixture import FixturePose, seats_for, FIXTURE_SPEC
+        seat = seats_for(FIXTURE_SPEC, FixturePose(*fixture))["tray"]
+        occ = []
+        for o in list(getattr(self, "tray_seen", ())) + [h for h in hyps if not on_table(h, fixture)
+                                                          and seat.in_tray(h["xy"], margin=-0.01)]:
+            if all(o["kind"] != x["kind"] or float(np.linalg.norm(np.asarray(o["xy"]) - np.asarray(x["xy"]))) > 0.05
+                   for x in occ):   # one part read twice (a perspective echo) counts once
+                occ.append(dict(o))
+        for t in self.tracks:
+            f = t.get("tray_final")
+            if t is tr or not t.get("last_ok") or f is None or t["goal"].get("seat") != "tray":
+                continue
+            if all(float(np.linalg.norm(np.asarray(o["xy"]) - np.asarray(f["xy"]))) > 0.04 for o in occ):
+                occ.append(dict(f))
+        occ = [dict(o, state="lying" if o.get("state") == "leaning" else o.get("state", "lying")) for o in occ]
+        occ.sort(key=lambda o: -_tray_size(o["kind"]))
+        _tp.TRAY_PENDING = [t["kind"] for t in self.tracks
+                            if t is not tr and not t["done"] and t["goal"].get("seat") == "tray"]
+        _tp.TRAY_OCC = [dict(kind=o["kind"], state=o["state"], xy=np.asarray(o["xy"], float),
+                             dir=np.asarray(o.get("dir", (1.0, 0.0)), float)) for o in occ[2:]]
+        add = [dict(id=f"t{i}", kind=o["kind"], state=o["state"], xy=np.asarray(o["xy"], float),
+                    dir=np.asarray(o.get("dir", (1.0, 0.0)), float), yaw=float(o.get("yaw", 0.0)), in_tray=True,
+                    blob=dict(area=1e6, conf=1.0, z=0.0)) for i, o in enumerate(occ[:2])]
+        if occ or _tp.TRAY_PENDING:
+            print(f"[v4r] tray {tr['kind']}: in the tray {[(o['kind'], o['state'], np.round(o['xy'], 3).tolist()) for o in occ]}"
+                  f" still to come {_tp.TRAY_PENDING}", flush=True)
+        return add
 
     def _find(self, hyps, kind, xy, used):
         c = [h for h in hyps if h["kind"] == kind and h["id"] not in used]
@@ -650,7 +702,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         except Exception:
             traceback.print_exc(); rec, info = [], dict(err="twin build")
         self.rounds.append((tr["kind"], tr["tries"], {k: info.get(k) for k in ("success", "steps", "err", "wall", "stop")}))
-        tr["last_ok"] = bool(info.get("success"))
+        tr["last_ok"] = bool(info.get("success")); _keep_tray_final(tr, g, info)
         print(f"[v4r] step {step} goal {g} try {tr['tries']} (after the look) -> {self.rounds[-1][2]}", flush=True)
         if rec and not info.get("stop") and (info.get("success") or info.get("err") is None):
             self._apply_replan(tr, info) if hasattr(self, "_apply_replan") else None
@@ -708,7 +760,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             if tr["tries"] - tr.get("replans", 0) >= self.MAX_TRIES or remaining < 150 or self.t_act > self.ACT_BUDGET_S:
                 tr["done"] = True; self.rounds.append(("give_up", tr["kind"])); continue
             g = {k: v for k, v in tr["goal"].items() if k in ("seat", "pose")}; g["part"] = h["id"]
-            seated_on = None; o = None
+            seated_on = None; o = None; in_tray = self._tray_setup(tr, fixture, hyps)
             if tr["on_kind"]:
                 o = byid.get(tr["goal"]["on"]) if first else self._find(table, tr["on_kind"], None, (h["id"],))
                 if o is None and seat and (any(k == tr["on_kind"] and st == seat for k, st, _ in self.seated)
@@ -736,21 +788,17 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 look = self._wob_look_motion(np.mean(cands, axis=0))
                 if look:
                     tr["looked"] = True; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
-                    pool = (table if not first else hyps) + ([seated_on] if seated_on else [])
+                    pool = (table if not first else hyps) + ([seated_on] if seated_on else []) + in_tray
                     self.wob_look = dict(tr=tr, g=dict(g), pool=[dict(x) for x in pool], fixture=fixture, target=look_tgt["id"], cands=cands)
                     print(f"[v4r] step {step} goal {g}: look down at the standing bolt {look_tgt['id']} before planning", flush=True)
                     return look
             tr["tries"] += 1; tr["xy"] = np.asarray(h["xy"]); tr["h"] = dict(h)
             try:
-                pool = (table if not first else hyps) + ([seated_on] if seated_on else [])
+                pool = (table if not first else hyps) + ([seated_on] if seated_on else []) + in_tray
                 sel = select(pool, [g])
                 tg = [dict(part="pw", seat=seat), g] if seated_on else [g]
                 env = build_twin(sel, tg, fixture, q)
                 budget = max(5.0, min(25.0, self.ACT_BUDGET_S - self.t_act - 5.0))
-                if g.get("seat") == "tray":
-                    from . import twin_plan as _tp
-                    trays = [t for t in self.tracks if t["goal"].get("seat") == "tray"]
-                    _tp.TRAY_SLOT = (sum(1 for t in trays if t is not tr and t.get("last_ok")), len(trays))
                 rec, info = imagine_goal(env, self.survey_q, remaining - 20, budget_s=budget, push_first=push)
             except Exception:
                 traceback.print_exc(); rec, info = [], dict(err="twin build")
@@ -773,7 +821,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                     self._round_exp = info2.get("exp")
                     return rec2
             self.rounds.append((tr["kind"], tr["tries"], {k: info.get(k) for k in ("success", "steps", "err", "wall", "stop")}))
-            tr["last_ok"] = bool(info.get("success"))
+            tr["last_ok"] = bool(info.get("success")); _keep_tray_final(tr, g, info)
             print(f"[v4r] step {step} goal {g} try {tr['tries']} -> {self.rounds[-1][2]}", flush=True)
             if rec and not info.get("stop") and (info.get("success") or info.get("err") is None):
                 if info.get("replan") and tr.get("replans", 0) < 2:   # regrasp split: look again where it was laid

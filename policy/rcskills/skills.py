@@ -805,28 +805,67 @@ def _acquire(r: Runner, name, want="any", edge_yaw=0.0):
         if W._opts.get("replan_after_lay"): raise Replan(name)
         return pick(r, name, bolt_grasps(W, name, want))
 
+def tray_spots(r: Runner, name, state):
+    """Tray drop spots [(xy, head dir or None)] for `name`, best first. Alone in the tray (nothing there, no other
+    tray goal to come): the tray centre, as always. Otherwise clear of the walls and of the parts now in the tray
+    (the twin's parts there, plus measured ones it could not hold: _opts tray_occ), leaving room for the tray
+    goals still to come (_opts tray_pending)."""
+    from . import tray_pack
+    from ..twin.rc_twin.tasks.tabletop import KIT
+    W = r.W; seat = W.seats()["tray"]; env = W.env; c, s_ = math.cos(seat.yaw), math.sin(seat.yaw)
+    to_loc = lambda d: np.array([c * d[0] + s_ * d[1], -s_ * d[0] + c * d[1]])
+    occ = []
+    for n in env._parts:
+        if n == name: continue
+        p, R = env.part_pose(n)
+        if not (seat.in_tray(p, margin=-0.01) and seat.floor_z - 0.01 < p[2] < seat.top_z + 0.12): continue
+        occ += tray_pack.occupant(W.part(n), classify(W, n), seat.local(p), to_loc(R[:2, 0]))
+    for o in W._opts.get("tray_occ") or ():
+        d = np.asarray(o.get("dir", (1.0, 0.0)), float)
+        occ += tray_pack.occupant(KIT[o["kind"]], o.get("state", "lying"), seat.local(o["xy"]), to_loc(d))
+    pending = [(KIT[k], "lying") for k in W._opts.get("tray_pending") or ()]
+    if not occ and not pending:
+        return [(np.asarray(seat.xy, float)[:2], None)]
+    ranked = tray_pack.choose(seat.half, W.part(name), state, occ, pending)
+    if not ranked:
+        return [(np.asarray(seat.xy, float)[:2], None)]
+    best = ranked[0][2]; out = []; kept = []
+    per_dir = 2 if W.part(name).shape == "bolt" else 4
+    for cl, dl, g in ranked:   # a few spots per head direction about as good as the best, 2 cm apart (IK picks)
+        key = tuple(np.round(dl).astype(int))
+        if g < best - 0.003 or sum(k == key for k, _ in kept) >= per_dir: continue
+        if any(k == key and np.linalg.norm(cl - c0) < 0.02 for k, c0 in kept): continue
+        kept.append((key, cl)); dw = seat.world(dl) - np.asarray(seat.world((0.0, 0.0)))
+        out.append((np.asarray(seat.world(cl), float)[:2], np.r_[dw / np.linalg.norm(dw), 0.0]))
+    if DEBUG: print(f"  tray spots {name}: occ {len(occ)} pending {len(pending)} gap {1000 * best:.1f} mm "
+                    f"{[(np.round(seat.local(xy) * 1000).tolist(), np.round(d[:2], 2).tolist()) for xy, d in out]}")
+    return out
+
 def to_tray(r: Runner, name):
     if r.W.part(name).shape == "bolt" and classify(r.W, name) == "standing" and r.W._opts.get("tray_stand", True):
         return to_tray_standing(r, name)
     acquire(r, name)
     W = r.W; seat = W.seats()["tray"]; tp = W.part(name)
     fy = np.array([-math.sin(seat.yaw), math.cos(seat.yaw), 0.])
-    k, n = W._opts.get("tray_slot", (0, 1)); txy = np.asarray(seat.xy, float)
-    if n > 1 and getattr(seat, "half", None):   # spread parts along the tray (stacked parts don't count as in it)
-        txy = np.asarray(seat.world((0.0, 0.8 * (-seat.half[1] + (k + 0.5) * 2 * seat.half[1] / n))), float)[:2]
+    spots = tray_spots(r, name, "lying"); txy = spots[0][0]
     targets = []
     if tp.shape == "bolt":   # along the tray's long side, any elevation (a tilted bolt falls along it)
-        for sgn in (1, -1):
-            for e in (0, 20, 40, 60, 75):
-                ax = math.cos(math.radians(e)) * sgn * fy - math.sin(math.radians(e)) * UP
-                for e2 in (1, -1):
-                    a2 = ax.copy(); a2[2] *= e2
-                    for lz in (0.012, 0.03, 0.05):
-                        targets.append(bolt_pose_axis(tp, txy, a2, seat.floor_z + lz))
+        half = 0.5 * (tp.length + tp.head_height)
+        for cxy, dw in spots:
+            for hd in ((fy, -fy) if dw is None else (dw,)):
+                for e in (0, 20, 40, 60, 75):
+                    ax = math.cos(math.radians(e)) * hd - math.sin(math.radians(e)) * UP
+                    for e2 in (1, -1):
+                        a2 = ax.copy(); a2[2] *= e2
+                        # released tilted, the bolt falls over its low end: the upper end lands farther out
+                        sh = 0.0 if dw is None else half * (1 - math.cos(math.radians(e))) * (1 if a2[2] < 0 else -1)
+                        for lz in (0.012, 0.03, 0.05):
+                            targets.append(bolt_pose_axis(tp, cxy + sh * hd[:2], a2, seat.floor_z + lz))
     else:
         p, R = r.palm(); Rw = (T(p, R) @ r.inhand)[:3, :3]
         h = 0.5 * (tp.outer_diameter or tp.across_flats) + 0.03
-        targets = [T(np.array([txy[0], txy[1], seat.floor_z + h]), yaw_R(j * math.pi / 4) @ Rw) for j in range(8)]
+        targets = [T(np.array([cxy[0], cxy[1], seat.floor_z + h]), yaw_R(j * math.pi / 4) @ Rw)
+                   for cxy, _ in spots for j in range(8)]
     if tp.shape == "bolt":
         low = [t for t in targets if abs(t[2, 0]) < 0.35]
         try: return place_pose(r, name, low, above=0.05, roll=0)
@@ -1010,7 +1049,7 @@ def to_tray_standing(r: Runner, name):
         break
     else: raise RuntimeError("to_tray_standing: could not get a standing grasp")
     seat = W.seats()["tray"]
-    place_standing(r, name, standing_targets(tp, seat.xy, seat.floor_z, W._opts.get("tray_rise", 0.005)))
+    place_standing(r, name, standing_targets(tp, tray_spots(r, name, "standing")[0][0], seat.floor_z, W._opts.get("tray_rise", 0.005)))
 
 def to_hole(r: Runner, name, seat_id, on=None):
     if r.W._opts.get("insert", True):

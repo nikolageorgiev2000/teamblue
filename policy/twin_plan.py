@@ -83,6 +83,8 @@ def build_twin(hyps, goals, fixture, q, grip=1.0, settle_s=0.6):
             s = seats[h["seat"]]; p, R = np.r_[s.xy, s.top_z + KIT[h["kind"]].thickness / 2 + 0.0005], np.eye(3)
         else:
             p, R = part_pose(h, fixture)
+            if h.get("in_tray"):   # measured in the tray: rests on its floor
+                p = p + np.r_[0.0, 0.0, seats["tray"].floor_z]
         d.qpos[a:a + 3] = p; d.qpos[a + 3:a + 7] = _quat(R); d.qvel[va:va + 6] = 0
     n = len(q)
     d.qpos[:n] = q; d.qvel[:n] = 0; d.ctrl[:n] = q
@@ -131,7 +133,8 @@ def imagine(env, max_steps, budget_s=40.0):
                      steps=r.steps, err=err, wall=round(time.time() - t, 1), stop=env.protective_stop)
 
 
-TRAY_SLOT = (0, 1)   # (index, count) of this tray goal among the episode's tray goals; spreads parts like the goal image
+TRAY_OCC = []       # parts measured in the tray that the twin does not hold: [dict(kind, state, xy, dir)]
+TRAY_PENDING = []   # kinds of the episode's tray goals still to come after this one (room is kept for them)
 RETURN_Z = float(os.environ.get("RC_RETURN_Z", "0.40"))   # palm height before the joint-space return to the survey pose
 REPLAN_LAY = os.environ.get("RC_REPLAN_LAY", "1") == "1"   # split rounds after a lay-down (real bolt may not lie as planned)
 TWIN_VMAX = float(os.environ.get("RC_TWIN_VMAX", "0.50"))
@@ -153,7 +156,7 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
     env.step = step
     W = core.World(env, 0.0, 0.0, 0); r = core.Runner(env, W, max_steps=max_steps); err = None
     W._opts["speed_limit"] = TWIN_VMAX   # real-arm speed runs up to ~35% above the twin's (contact, lag catch-up)
-    W._opts["tray_slot"] = TRAY_SLOT
+    W._opts["tray_occ"] = TRAY_OCC; W._opts["tray_pending"] = TRAY_PENDING
     W._opts["replan_after_lay"] = REPLAN_LAY; replan = None; cps = []
 
     cur = [None]; stopped = None
@@ -189,6 +192,14 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
     except Exception as e:
         err = repr(e)
     goal_ok = bool(r.res and r.res.success); stop = env.protective_stop
+    final = {}
+    for g in env.task.goals:   # where the goal parts ended (the next tray part is placed clear of them)
+        try:
+            pp, Rp = env.part_pose(g.part); ax = Rp[:2, 0] / (np.linalg.norm(Rp[:2, 0]) or 1.0)
+            final[g.part] = dict(kind=env._parts[g.part].part.part_id, state=skills.classify(W, g.part),
+                                 xy=pp[:2].copy(), dir=ax, yaw=float(math.atan2(Rp[1, 0], Rp[0, 0])))
+        except Exception:
+            pass
     if stopped is not None:
         env.step = step0
         return rec, dict(success=False, steps=r.steps, err=None, wall=round(time.time() - t, 1), stop=stop, exp=exp,
@@ -205,7 +216,7 @@ def imagine_goal(env, return_q, max_steps, budget_s=20.0, push_first=(), checkpo
         err = err or f"return: {e!r}"; print(f"[twin] return failed: {e!r}", flush=True)
     env.step = step0
     return rec, dict(success=goal_ok, steps=r.steps, err=err, wall=round(time.time() - t, 1), stop=stop, exp=exp,
-                     replan=replan, checkpoint=cps[-1] if cps else None, checkpoints=cps)
+                     replan=replan, checkpoint=cps[-1] if cps else None, checkpoints=cps, final=final)
 
 
 def _hold_part(env, r, name, Tp, close_s=0.6, settle_s=0.3):

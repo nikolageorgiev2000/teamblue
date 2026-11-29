@@ -1,0 +1,112 @@
+{
+ "task_id": "tray4_bolt16_nut24_nut30_washer",
+ "instruction": "Put all the parts in the tray.",
+ "parts": [
+  {
+   "id": "p0",
+   "part": "bolt_m16x50",
+   "spawn": {
+    "xy": [
+     0.6,
+     -0.1
+    ],
+    "jitter": [
+     0.02,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 6,
+     "leaning": 2,
+     "standing": 2
+    }
+   }
+  },
+  {
+   "id": "p1",
+   "part": "nut_m24",
+   "spawn": {
+    "xy": [
+     0.64,
+     -0.35
+    ],
+    "jitter": [
+     0.02,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 7,
+     "on_edge": 3
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "part": "nut_m30",
+   "spawn": {
+    "xy": [
+     0.88,
+     -0.05
+    ],
+    "jitter": [
+     0.02,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30,
+    "pose": {
+     "lying": 7,
+     "on_edge": 3
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "part": "washer_m33",
+   "spawn": {
+    "xy": [
+     0.88,
+     -0.3
+    ],
+    "jitter": [
+     0.02,
+     0.02
+    ],
+    "yaw_deg": 0,
+    "yaw_jitter_deg": 30
+   }
+  }
+ ],
+ "goals": [
+  {
+   "part": "p0",
+   "seat": "tray"
+  },
+  {
+   "part": "p1",
+   "seat": "tray"
+  },
+  {
+   "part": "p2",
+   "seat": "tray"
+  },
+  {
+   "part": "p3",
+   "seat": "tray"
+  }
+ ],
+ "decoys": [],
+ "ordered": false,
+ "clutter": [
+  {
+   "part": "washer_m12"
+  }
+ ],
+ "kind": "tabletop",
+ "visibility": "hidden",
+ "description": "local multi-part tray test",
+ "wire_id": "3"
+}
