@@ -624,7 +624,10 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             # a good look matches the bolt (IoU 0.3-0.9: an M24 shows a smaller silhouette); the one wrong match moved it 55 mm.
             # Survey errors seen are up to ~35 mm, so a larger shift is a mis-match too. A standing M16 shows only its
             # thin shank end from above (IoU 0.18-0.29 when right), so a few-mm correction is kept at lower overlap.
-            ok = (inf["iou"] >= 0.3 and shift <= 0.045) or (inf["iou"] >= 0.17 and shift <= 0.008)
+            # measured over 650 looks: a 15-45 mm move at IoU 0.30-0.45 was right 2 times in 6 (a wrong match put an M33
+            # washer 26 mm off an M30); at IoU >= 0.45 it was right 13/13
+            ok = (inf["iou"] >= 0.3 and shift <= 0.015) or (inf["iou"] >= 0.45 and shift <= 0.045) \
+                or (inf["iou"] >= 0.17 and shift <= 0.008)
             print(f"[wob] step {step} bolt {bolt} looked at from above ({len(w.get('cands') or [old])} candidates): shift {1000 * np.linalg.norm(np.asarray(xy) - old):.1f} mm "
                   f"{inf} {'used' if ok else 'ignored (low overlap)'} {1000 * (time.time() - t0):.0f} ms", flush=True)
             if ok:
