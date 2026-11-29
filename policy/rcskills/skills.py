@@ -518,7 +518,7 @@ def insert_bolt(r: Runner, name, seat, rest, on=None):
         r.line(M[:3, 3], M[:3, :3], allow=(name,))
         servo(mouth, it=3, tol=0.0006)
     Tp = Tt.copy(); Tp[2, 3] += rise; M = Tp @ inv(r.inhand)
-    r.line(M[:3, 3], M[:3, :3], allow=(name,), vmax=o.get("ins_vmax", 0.03))
+    r.line(M[:3, 3], M[:3, :3], allow=(name,), vmax=o.get("ins_vmax", 0.01))   # slow final descent: at 0.03 the bolt was released swinging and hung 1-1.7 deg off vertical
     if o.get("servo_low", False): servo(rise, it=2, tol=0.0012)
     release(r, name, o.get("ins_back", 0.08))
 
