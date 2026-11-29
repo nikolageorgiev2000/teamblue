@@ -12,27 +12,31 @@ FIX_KP = fixture_keypoints()
 FIX_CH = np.array([c for c, _ in FIX_KP]); FIX_LOC = np.array([l for _, l in FIX_KP])
 UNIQUE = list(range(16)); CH_Z = {c: l[2] for c, l in FIX_KP}
 
+def hm_refine_enabled():
+    return os.environ.get("OPTC_HM_REFINE", "1").strip().lower() not in ("0", "false", "no", "off")
+
 def load_net(path, device):
     sd = torch.load(path, map_location="cpu"); net = Net(in_ch=sd["stem.0.weight"].shape[1], cc="cc.2.weight" in sd, backbone=backbone_of(sd)); net.load_state_dict(sd); net.eval().to(device)
     if device != "cpu": net = net.half()
     return net
 
 @torch.no_grad()
-def run_net(net, imgs, device, thr=0.25, topk=40, cams=None):
+def run_net(net, imgs, device, thr=0.25, topk=40, cams=None, keep_hm=False):
     x = torch.zeros(len(imgs), net.in_ch, 384, 640)
     for i, im in enumerate(imgs):
         x[i, :3, :360] = torch.from_numpy(np.ascontiguousarray(im)).permute(2, 0, 1).float() / 255
         if net.in_ch > 3: x[i, 3, :360] = torch.from_numpy(geom_channel(cams[i]) if cams is not None else np.full((360, 640), -2.5, np.float32))
     x = x.to(device)
     if device != "cpu": x = x.half()
-    o = net(x); seg, hm, off, z = o[:4]
+    o = net(x); seg, hm_logits, off, z = o[:4]
     ccp = torch.softmax(o[4].float(), 1)[:, :, :180].half().cpu().numpy() if len(o) > 4 else None
-    hm = torch.sigmoid(hm.float()); seg = torch.softmax(seg.float(), 1)
+    hm = torch.sigmoid(hm_logits.float()); seg = torch.softmax(seg.float(), 1)
     keep = (F.max_pool2d(hm, 3, 1, 1) == hm) & (hm > thr); keep[:, :, 180:] = False
     out = []
     hmk = (hm * keep).flatten(2); sc, idx = hmk.topk(topk, -1)
     sc, idx = sc.cpu().numpy(), idx.cpu().numpy(); off = off.float().cpu().numpy(); z = z.float().cpu().numpy()
     segc = seg[:, :, :180].half().cpu().numpy()
+    hm_raw = hm_logits.float().cpu().numpy() if keep_hm else None
     for b in range(len(imgs)):
         P = {}
         for c in range(NKP):
@@ -44,7 +48,8 @@ def run_net(net, imgs, device, thr=0.25, topk=40, cams=None):
                 zz = z[b, ZCH.index(c), v, u] / 10 if c in ZCH else CH_Z.get(c, 0.0)
                 L.append((uu, vv, float(s), float(zz), u, v))
             P[c] = L
-        out.append({"kp": P, "seg": segc[b], **({"cc": ccp[b]} if ccp is not None else {})})
+        out.append({"kp": P, "seg": segc[b], **({"cc": ccp[b]} if ccp is not None else {}),
+                    **({"hm_logits": hm_raw[b]} if keep_hm else {})})
     return out
 
 # ------------------------------------------------------------------ cameras
@@ -318,7 +323,8 @@ def drop_washer_echo(out, r=0.10, zmin=0.05):
 # ------------------------------------------------------------------ sample-level
 def estimate(net, imgs, cams, device, side=("left", "right"), init=None, use_views=("wrist", "left", "right")):
     t0 = time.perf_counter()
-    vs = list(use_views); R = run_net(net, [imgs[v] for v in vs], device, cams=[cams[v] for v in vs]); dets = dict(zip(vs, R))
+    vs = list(use_views); R = run_net(net, [imgs[v] for v in vs], device, cams=[cams[v] for v in vs],
+                                       keep_hm=hm_refine_enabled()); dets = dict(zip(vs, R))
     if device != "cpu": torch.cuda.synchronize()
     t_net = time.perf_counter() - t0
     side = [v for v in side if v in vs]
