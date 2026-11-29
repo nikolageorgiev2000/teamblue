@@ -1,0 +1,7493 @@
+{
+ "tasks": {
+  "bolt_and_nut_to_fixture": {
+   "source": "public",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "large_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "bolt_to_tray#0": {
+   "source": "public",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "bolt_to_tray#1": {
+   "source": "public",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs_bolt_standing_tray": {
+   "source": "hidden_style",
+   "scene": {
+    "parts": [
+     {
+      "id": "big_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "big_bolt",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs_two_nuts_by_size": {
+   "source": "hidden_style",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_nut",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_nut",
+      "part": "nut_m36",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_nut",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "big_nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs_washer_bolt_hole": {
+   "source": "hidden_style",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m30",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs_washer_on_bolt_plus_hole": {
+   "source": "hidden_style",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.72,
+       -0.13
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_crowded_m16_standing_tray": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.72,
+       -0.17
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.37
+      ],
+      "state": "leaning"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_bolt",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_edge_nuts_near_sizes": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "on_edge"
+     },
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "on_edge"
+     },
+     {
+      "id": "n20",
+      "part": "nut_m20",
+      "xy": [
+       0.87,
+       -0.08
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "n30",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hc_ordered_stand_wob_nut": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "lie_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.72,
+       -0.13
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m24",
+      "xy": [
+       0.84,
+       -0.28
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "lie_bolt",
+     "seat": "tray",
+     "pose": "standing"
+    },
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": true
+  },
+  "hc_small_wob_nutpile": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut0",
+      "part": "nut_m20",
+      "xy": [
+       0.84,
+       -0.28
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut1",
+      "part": "nut_m24",
+      "xy": [
+       0.8999,
+       -0.28
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "nut1",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hc_wob_nutpile": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut0",
+      "part": "nut_m30",
+      "xy": [
+       0.84,
+       -0.28
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut1",
+      "part": "nut_m36",
+      "xy": [
+       0.9201,
+       -0.28
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "nut1",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_m16_standing_to_hole": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.72,
+       -0.14
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "big_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.36
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "sp_m16_thru_washer20": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m16",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "sp_small_nuts_tray": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "nut_m20",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m16",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "nut_m12",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "tray"
+    },
+    {
+     "part": "washer",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "sp_washer12_nut16_tray": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m12",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m16",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "sp_washer16_on_bolt16": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.72,
+       -0.13
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m16",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "small_bolt",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "sp_washer20_hole16": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "sp_washer20_tray_nut24": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_all_parts_to_tray": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "tray"
+    },
+    {
+     "part": "washer",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_any_bolt_to_hole": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_big_bolt_to_hole": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "big_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "big_bolt",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_big_nut_to_pocket": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "big_nut",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "big_nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_bolt_and_nut_sort": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid_bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_bolts_ordered": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.74,
+       -0.08
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.38
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "big_bolt",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": true
+  },
+  "hs2_sx_mid_bolt_to_hole": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid_bolt",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_mixed_sort": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "big_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.74,
+       -0.08
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.38
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m36",
+      "xy": [
+       0.88,
+       -0.28
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.52,
+       -0.26
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "big_bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "mid_bolt",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_nut_then_bolt_ordered": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "nut",
+     "seat": "hex_m30"
+    },
+    {
+     "part": "mid_bolt",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": true
+  },
+  "hs2_sx_three_bolts": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.74,
+       -0.08
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.38
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.52,
+       -0.26
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "mid_bolt",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "big_bolt",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_three_nuts_to_pockets": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "small_nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid_nut",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_nut",
+      "part": "nut_m36",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small_nut",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "mid_nut",
+     "seat": "hex_m30"
+    },
+    {
+     "part": "big_nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_washer_bolt_nut": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "stand_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "stand_bolt"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_washer_bolts_sort": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.88,
+       -0.28
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.74,
+       -0.08
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.38
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "tray"
+    },
+    {
+     "part": "small_bolt",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "big_bolt",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_washer_over_hole": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_sx_washer_tray_nut": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs2_washer_bolt_then_nut": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.69,
+       -0.37
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.14
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "dnut",
+      "part": "nut_m30",
+      "xy": [
+       0.88,
+       -0.31
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m30",
+     "on": "washer"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": true
+  },
+  "wob_m16_fitting_washer": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big_washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m16_w16": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m16",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m16_w16_far": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.52,
+       -0.3
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m16",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m16_w20": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m16_w20_plus_bolt30": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m20",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.72,
+       -0.14
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    },
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m24_w33": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m24_w33_crowded": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.76,
+       -0.36
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n36",
+      "part": "nut_m36",
+      "xy": [
+       0.65,
+       -0.265
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m30_w33": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_m30_w33_then_nut24": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m24",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m24"
+    }
+   ],
+   "ordered": true
+  },
+  "wob_two_upright_larger": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "b24",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "b30",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "b30"
+    }
+   ],
+   "ordered": false
+  },
+  "wob_two_upright_smaller": {
+   "source": "hidden_style2",
+   "scene": {
+    "parts": [
+     {
+      "id": "b24",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "b30",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "b24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g1_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "standing"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g1_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "standing"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g1_m24_lying16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g1_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "standing"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g1_m30_standing16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "standing"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g2_bore_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g2_bore_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g2_bore_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g2_m24_bolt_stays": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g3_m16_then_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_g3_m24_then_m30_states": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_g3_m24tray_then_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "tray"
+    },
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_g3_m30_then_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_g4_m16_not_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g4_m16_not_nut": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g4_m24_not_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g4_m24_not_others": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.52,
+       -0.28
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g4_m30tray_not_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "big",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g5_bolt24_nut30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.88,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "nut",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g5_bolt30_washer": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray"
+    },
+    {
+     "part": "washer",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g5_nut36_washer_decoy16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "nut",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "nut",
+     "seat": "tray"
+    },
+    {
+     "part": "washer",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g5_two_bolts": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "tray"
+    },
+    {
+     "part": "big",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g5_two_nuts": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n36",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "tray"
+    },
+    {
+     "part": "n36",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_hole_near_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_tray_near_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_tray_near_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_tray_near_nut": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "nut_m36",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.52,
+       -0.28
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_tray_near_part": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.88,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_g6_tray_twin_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "near",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "far",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "near",
+     "seat": "tray"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h1_m16_decoy30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h1_m16_lying": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h1_m24_mixed": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h1_m30_decoy24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "big",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h1_m30_mixed": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.72,
+       -0.22
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "tray",
+     "pose": "standing"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h2_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m24",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h2_m24_decoy30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m24",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h2_m24_standing": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m24",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h2_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m30",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h2_m30_decoy_nut": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "bolt",
+     "seat": "bore_m30",
+     "on": "washer"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h3_m24": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_m24_wide": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.88,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_m30_lying16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_m30_wide": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "bolt"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_two_larger": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "b24",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "b30",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "b30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h3_two_smaller": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "b24",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.66,
+       -0.38
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "b30",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.84,
+       -0.3
+      ],
+      "state": "standing"
+     },
+     {
+      "id": "washer",
+      "part": "washer_m33",
+      "xy": [
+       0.86,
+       -0.1
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "washer",
+     "on": "b24"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h4_m24_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "n30",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h4_m24_m30_edge": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "on_edge"
+     },
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "on_edge"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "n30",
+     "seat": "hex_m30"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h4_m24_m36": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n36",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "n36",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h4_m24_m36_decoy30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n24",
+      "part": "nut_m24",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n36",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "n24",
+     "seat": "hex_m24"
+    },
+    {
+     "part": "n36",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h4_m30_m36": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "n30",
+      "part": "nut_m30",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "n36",
+      "part": "nut_m36",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "n30",
+     "seat": "hex_m30"
+    },
+    {
+     "part": "n36",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h5_m24_m36": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m36",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h5_m24_m36_decoys": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_bolt",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m36",
+      "xy": [
+       0.87,
+       -0.07
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small_nut",
+      "part": "nut_m24",
+      "xy": [
+       0.88,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h5_m24_m36_states": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "bolt",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "nut",
+      "part": "nut_m36",
+      "xy": [
+       0.88,
+       -0.3
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "bolt",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "nut",
+     "seat": "hex_m36"
+    }
+   ],
+   "ordered": false
+  },
+  "hs3_h6_m16_then_m24_fwd": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h6_m16_then_m30": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    },
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h6_m24_then_m30_states": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "bore_m24"
+    },
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h6_m24tray_then_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "mid",
+      "part": "bolt_m24x70",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": false
+   },
+   "goals": [
+    {
+     "part": "mid",
+     "seat": "tray"
+    },
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": true
+  },
+  "hs3_h6_m30_then_m16": {
+   "source": "hs3",
+   "scene": {
+    "parts": [
+     {
+      "id": "small",
+      "part": "bolt_m16x50",
+      "xy": [
+       0.7,
+       -0.15
+      ],
+      "state": "lying"
+     },
+     {
+      "id": "big",
+      "part": "bolt_m30x100",
+      "xy": [
+       0.7,
+       -0.34
+      ],
+      "state": "lying"
+     }
+    ],
+    "spawn_swap": true
+   },
+   "goals": [
+    {
+     "part": "big",
+     "seat": "bore_m30"
+    },
+    {
+     "part": "small",
+     "seat": "bore_m16"
+    }
+   ],
+   "ordered": true
+  }
+ },
+ "cases": [
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+   "when": [
+    "nearest:small_bolt:tray"
+   ]
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "bolt_and_nut_to_fixture",
+   "source": "public",
+   "text": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Pick up the bolt and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Put the bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Drop the bolt into the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Move the bolt to the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Place the bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Pick up the bolt and put it in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Set the bolt down in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#0",
+   "source": "public",
+   "text": "Carry the bolt over to the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Pick up the washer and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Put the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Move the washer to the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Place the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Pick up the washer and put it in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Drop the washer into the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Set the washer down in the tray.",
+   "when": []
+  },
+  {
+   "task": "bolt_to_tray#1",
+   "source": "public",
+   "text": "Carry the washer over to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs_bolt_standing_tray",
+   "source": "hidden_style",
+   "text": "Stand the larger bolt upright on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs_bolt_standing_tray",
+   "source": "hidden_style",
+   "text": "Put the bigger bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs_bolt_standing_tray",
+   "source": "hidden_style",
+   "text": "Place the longer bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs_two_nuts_by_size",
+   "source": "hidden_style",
+   "text": "Seat the smallest nut and the largest nut in their matching hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs_two_nuts_by_size",
+   "source": "hidden_style",
+   "text": "Put the M24 nut and the M36 nut into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs_two_nuts_by_size",
+   "source": "hidden_style",
+   "text": "Place the largest nut in its pocket, and the smallest nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_bolt_hole",
+   "source": "hidden_style",
+   "text": "Place the washer over the largest hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_bolt_hole",
+   "source": "hidden_style",
+   "text": "Put the washer on the hole that fits the bolt and push the bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_bolt_hole",
+   "source": "hidden_style",
+   "text": "First lay the washer over the M30 hole, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_on_bolt_plus_hole",
+   "source": "hidden_style",
+   "text": "Drop the washer over the standing bolt, and insert the smaller bolt into its hole.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_on_bolt_plus_hole",
+   "source": "hidden_style",
+   "text": "Slide the washer onto the upright bolt and put the smaller bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs_washer_on_bolt_plus_hole",
+   "source": "hidden_style",
+   "text": "Insert the smaller bolt into its matching hole, then put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs2_crowded_m16_standing_tray",
+   "source": "hidden_style2",
+   "text": "Stand the smallest bolt upright on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs2_crowded_m16_standing_tray",
+   "source": "hidden_style2",
+   "text": "Put the M16 bolt in the tray standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs2_crowded_m16_standing_tray",
+   "source": "hidden_style2",
+   "text": "Place the small bolt head-down, upright, in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs2_edge_nuts_near_sizes",
+   "source": "hidden_style2",
+   "text": "Seat the M24 nut and the M30 nut in their matching hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs2_edge_nuts_near_sizes",
+   "source": "hidden_style2",
+   "text": "Put the two larger nuts into the pockets that fit them.",
+   "when": []
+  },
+  {
+   "task": "hs2_edge_nuts_near_sizes",
+   "source": "hidden_style2",
+   "text": "Place the M30 nut in its pocket and the M24 nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hc_ordered_stand_wob_nut",
+   "source": "hidden_style2",
+   "text": "First stand the small bolt upright in the tray, then put the washer on the standing bolt, then put the nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hc_ordered_stand_wob_nut",
+   "source": "hidden_style2",
+   "text": "Set the smaller bolt standing in the tray first, next slide the washer onto the upright bolt, and finally seat the nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hc_small_wob_nutpile",
+   "source": "hidden_style2",
+   "text": "Slide the washer onto the standing bolt and put the largest nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hc_small_wob_nutpile",
+   "source": "hidden_style2",
+   "text": "Drop the washer over the upright bolt, then seat the biggest nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hc_wob_nutpile",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt and put the largest nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hc_wob_nutpile",
+   "source": "hidden_style2",
+   "text": "Slide the washer onto the upright bolt, then seat the biggest nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_m16_standing_to_hole",
+   "source": "hidden_style2",
+   "text": "Insert the smallest bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_m16_standing_to_hole",
+   "source": "hidden_style2",
+   "text": "Put the M16 bolt head-up into the hole that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_m16_standing_to_hole",
+   "source": "hidden_style2",
+   "text": "Take the small bolt and seat it in its hole.",
+   "when": []
+  },
+  {
+   "task": "sp_m16_thru_washer20",
+   "source": "hidden_style2",
+   "text": "Place the washer over the smallest hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "sp_m16_thru_washer20",
+   "source": "hidden_style2",
+   "text": "First lay the washer over the M16 hole, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "sp_small_nuts_tray",
+   "source": "hidden_style2",
+   "text": "Put the three nuts in the tray.",
+   "when": []
+  },
+  {
+   "task": "sp_small_nuts_tray",
+   "source": "hidden_style2",
+   "text": "Put all the nuts in the tray.",
+   "when": []
+  },
+  {
+   "task": "sp_washer12_nut16_tray",
+   "source": "hidden_style2",
+   "text": "Put the washer and the nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "sp_washer12_nut16_tray",
+   "source": "hidden_style2",
+   "text": "Place the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "sp_washer16_on_bolt16",
+   "source": "hidden_style2",
+   "text": "Slide the washer onto the standing bolt, and insert the larger bolt into its hole.",
+   "when": []
+  },
+  {
+   "task": "sp_washer16_on_bolt16",
+   "source": "hidden_style2",
+   "text": "Drop the washer over the upright bolt and put the bigger bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "sp_washer20_hole16",
+   "source": "hidden_style2",
+   "text": "Put the washer over the smallest hole.",
+   "when": []
+  },
+  {
+   "task": "sp_washer20_hole16",
+   "source": "hidden_style2",
+   "text": "Lay the washer flat over the M16 hole.",
+   "when": []
+  },
+  {
+   "task": "sp_washer20_tray_nut24",
+   "source": "hidden_style2",
+   "text": "Put the washer in the tray and seat the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "sp_washer20_tray_nut24",
+   "source": "hidden_style2",
+   "text": "Place the washer in the tray, then the nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_all_parts_to_tray",
+   "source": "hidden_style2",
+   "text": "Put the bolt, the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_all_parts_to_tray",
+   "source": "hidden_style2",
+   "text": "Clear the table: place the bolt, the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_any_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Insert the bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_any_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Put the bolt head-up in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_big_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Put the bolt head-up in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_big_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Insert the bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_big_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Seat the bolt in the hole that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_big_nut_to_pocket",
+   "source": "hidden_style2",
+   "text": "Put the bigger nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_bolt_and_nut_sort",
+   "source": "hidden_style2",
+   "text": "Put the larger bolt in the tray, the smaller bolt in its hole and the nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_bolt_and_nut_sort",
+   "source": "hidden_style2",
+   "text": "Sort the parts: smaller bolt into its matching hole, nut into its matching hex pocket, larger bolt into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_bolts_ordered",
+   "source": "hidden_style2",
+   "text": "First put the smaller bolt in its matching hole, then the larger bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_mid_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Put the bigger bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_mid_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Insert the larger bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_mid_bolt_to_hole",
+   "source": "hidden_style2",
+   "text": "Seat the longer bolt head-up in the hole that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_mixed_sort",
+   "source": "hidden_style2",
+   "text": "Put the largest bolt in the tray, the middle bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_mixed_sort",
+   "source": "hidden_style2",
+   "text": "Sort the parts: largest bolt into the tray, middle bolt into its matching hole, nut into its matching hex pocket. Leave the smallest bolt.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_nut_then_bolt_ordered",
+   "source": "hidden_style2",
+   "text": "First seat the nut in the hex pocket that matches its size, then insert the larger bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_nut_then_bolt_ordered",
+   "source": "hidden_style2",
+   "text": "Seat the nut in its matching hex pocket first, then put the bigger bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_three_bolts",
+   "source": "hidden_style2",
+   "text": "Seat every bolt head-up in the hole that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_three_nuts_to_pockets",
+   "source": "hidden_style2",
+   "text": "Seat all three nuts in the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_bolt_nut",
+   "source": "hidden_style2",
+   "text": "Put the washer on the bolt that stands on its head, then the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_bolt_nut",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the standing bolt and seat the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_bolts_sort",
+   "source": "hidden_style2",
+   "text": "Put the washer in the tray and insert the smallest and the largest bolt into the holes that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_over_hole",
+   "source": "hidden_style2",
+   "text": "Put the washer over the biggest hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_over_hole",
+   "source": "hidden_style2",
+   "text": "Lay the washer flat over the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_over_hole",
+   "source": "hidden_style2",
+   "text": "Place the washer centred on the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_tray_nut",
+   "source": "hidden_style2",
+   "text": "Put the washer in the tray and seat the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_sx_washer_tray_nut",
+   "source": "hidden_style2",
+   "text": "Place the washer in the tray, then the nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs2_washer_bolt_then_nut",
+   "source": "hidden_style2",
+   "text": "Put the large washer over the M30 hole, insert the M30 bolt through it, then seat the M24 nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_washer_bolt_then_nut",
+   "source": "hidden_style2",
+   "text": "First the washer over the biggest hole, then the largest bolt through the washer into that hole, and finally the M24 nut into its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs2_washer_bolt_then_nut",
+   "source": "hidden_style2",
+   "text": "Place the M33 washer on the M30 hole, slide the M30 bolt through it into the hole, then put the M24 nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_fitting_washer",
+   "source": "hidden_style2",
+   "text": "Put the washer that fits onto the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_fitting_washer",
+   "source": "hidden_style2",
+   "text": "Slide the M20 washer over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16_far",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16_far",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w16_far",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w20",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w20",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w20",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w20_plus_bolt30",
+   "source": "hidden_style2",
+   "text": "Slide the washer onto the standing bolt, and insert the largest bolt into its hole.",
+   "when": []
+  },
+  {
+   "task": "wob_m16_w20_plus_bolt30",
+   "source": "hidden_style2",
+   "text": "Drop the washer over the upright bolt and put the M30 bolt in the matching hole.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33_crowded",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33_crowded",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m24_w33_crowded",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m30_w33",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m30_w33",
+   "source": "hidden_style2",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_m30_w33",
+   "source": "hidden_style2",
+   "text": "Place the washer onto the bolt that is standing up.",
+   "when": []
+  },
+  {
+   "task": "wob_m30_w33_then_nut24",
+   "source": "hidden_style2",
+   "text": "Put the washer on the standing bolt, then put the M24 nut in its pocket.",
+   "when": []
+  },
+  {
+   "task": "wob_m30_w33_then_nut24",
+   "source": "hidden_style2",
+   "text": "Slide the washer over the upright bolt and seat the 24 mm nut in the matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "wob_two_upright_larger",
+   "source": "hidden_style2",
+   "text": "Put the washer on the larger of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "wob_two_upright_larger",
+   "source": "hidden_style2",
+   "text": "Slide the washer over the bigger standing bolt.",
+   "when": []
+  },
+  {
+   "task": "wob_two_upright_smaller",
+   "source": "hidden_style2",
+   "text": "Put the washer on the smaller of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "wob_two_upright_smaller",
+   "source": "hidden_style2",
+   "text": "Slide the washer over the shorter standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Put the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Seat the upright bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Pick up the upright bolt and insert it into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Place the standing bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Drop the standing bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Put the bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m16",
+   "source": "hs3",
+   "text": "Seat the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Put the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Seat the upright bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Pick up the upright bolt and insert it into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Place the standing bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Drop the standing bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Put the bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24",
+   "source": "hs3",
+   "text": "Seat the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Insert the upright bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Put the upright bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Seat the larger bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Pick up the larger bolt and insert it into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Place the M24 bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Drop the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Push the bolt that stands on its head into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m24_lying16",
+   "source": "hs3",
+   "text": "Insert the bolt that stands on its head into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Put the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Seat the upright bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Pick up the upright bolt and insert it into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Place the standing bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Drop the standing bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Put the bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30",
+   "source": "hs3",
+   "text": "Seat the bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Insert the larger bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Put the larger bolt in its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Seat the M30 bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Pick up the M30 bolt and insert it into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Place the taller bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Drop the taller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Push the bigger of the two bolts into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g1_m30_standing16",
+   "source": "hs3",
+   "text": "Insert the bigger of the two bolts into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Place the washer over the smallest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Centre the washer on the M16 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Centre the washer on the smallest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M16 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Lay the washer flat over the smallest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Put the washer on top of the M16 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Put the washer on top of the smallest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m16",
+   "source": "hs3",
+   "text": "Pick up the washer and set it down centred over the M16 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Place the washer over the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Centre the washer on the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Centre the washer on the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Lay the washer flat over the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Put the washer on top of the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Put the washer on top of the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m24",
+   "source": "hs3",
+   "text": "Pick up the washer and set it down centred over the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Place the washer over the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Centre the washer on the M30 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Centre the washer on the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M30 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Lay the washer flat over the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Put the washer on top of the M30 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Put the washer on top of the largest hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_bore_m30",
+   "source": "hs3",
+   "text": "Pick up the washer and set it down centred over the M30 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Place the washer over the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Centre the washer on the hole that fits the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Lay the washer flat over the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Centre the washer on the M24 hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Lay the washer flat over the hole that fits the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Place the washer over the M24 hole; do not insert the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Centre the washer on the hole that fits the bolt and leave the bolt on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g2_m24_bolt_stays",
+   "source": "hs3",
+   "text": "Only the washer moves: lay it over the middle hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "Before inserting the larger bolt into its matching hole, insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole after inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole, but first insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole only after inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "You should insert the larger bolt into its matching hole, but not before inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m16_then_m30",
+   "source": "hs3",
+   "text": "Do not insert the larger bolt into its matching hole until you have finished inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Before inserting the longer bolt into the hole that matches its size, insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size after inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size, but first insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size only after inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "You should insert the longer bolt into the hole that matches its size, but not before inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Do not insert the longer bolt into the hole that matches its size until you have finished inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Before inserting the smaller bolt into its matching hole, put the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole after putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole, but first put the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole only after putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "You should insert the smaller bolt into its matching hole, but not before putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Do not insert the smaller bolt into its matching hole until you have finished putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "Before inserting the M16 bolt into its matching hole, insert the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole after inserting the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole, but first insert the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole only after inserting the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "You should insert the M16 bolt into its matching hole, but not before inserting the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g3_m30_then_m16",
+   "source": "hs3",
+   "text": "Do not insert the M16 bolt into its matching hole until you have finished inserting the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole; do not move the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole and leave the larger bolt where it is.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole, not the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Leave the larger bolt untouched and insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Do not touch the larger bolt; insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole. The larger bolt must stay on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Without disturbing the larger bolt, insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_m24",
+   "source": "hs3",
+   "text": "Only one bolt moves: insert the smaller bolt into its matching hole and ignore the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole; do not move the nut and the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole and leave the nut and the larger bolt where they are.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole, not the nut and the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Leave the nut and the larger bolt untouched and insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Do not touch the nut and the larger bolt; insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole. The nut and the larger bolt must stay on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Without disturbing the nut and the larger bolt, insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m16_not_nut",
+   "source": "hs3",
+   "text": "Only one bolt moves: insert the smaller bolt into its matching hole and ignore the nut and the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size; do not move the longer bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size and leave the longer bolt where it is.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size, not the longer bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Leave the longer bolt untouched and insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Do not touch the longer bolt; insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size. The longer bolt must stay on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Without disturbing the longer bolt, insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_m30",
+   "source": "hs3",
+   "text": "Only one bolt moves: insert the shorter bolt into the hole that matches its size and ignore the longer bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Insert the middle-sized bolt into its matching hole; do not move the other two bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Insert the middle-sized bolt into its matching hole and leave the other two bolts where they are.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Insert the middle-sized bolt into its matching hole, not the other two bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Leave the other two bolts untouched and insert the middle-sized bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Do not touch the M16 and M30 bolts; insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Insert the M24 bolt into its matching hole. The M16 and M30 bolts must stay on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Without disturbing the M16 and M30 bolts, insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m24_not_others",
+   "source": "hs3",
+   "text": "Only one bolt moves: insert the M24 bolt into its matching hole and ignore the M16 and M30 bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Put the M30 bolt in the tray; do not move the M16 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Put the M30 bolt in the tray and leave the M16 bolt where it is.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Put the M30 bolt in the tray, not the M16 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Leave the M16 bolt untouched and put the M30 bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Do not touch the M16 bolt; put the M30 bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Put the M30 bolt in the tray. The M16 bolt must stay on the table.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Without disturbing the M16 bolt, put the M30 bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g4_m30tray_not_m16",
+   "source": "hs3",
+   "text": "Only one bolt moves: put the M30 bolt in the tray and ignore the M16 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Put the bolt and the nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Place both the bolt and the nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Move the bolt to the tray, then the nut as well.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Drop the nut into the tray and put the bolt in the tray too.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Collect the bolt and the nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Pick up the bolt and place it in the tray, then do the same with the nut.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "The bolt and the nut both belong in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt24_nut30",
+   "source": "hs3",
+   "text": "Set the bolt and the nut down in the tray, side by side.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Put the bolt and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Place both the bolt and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Move the bolt to the tray, then the washer as well.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Drop the washer into the tray and put the bolt in the tray too.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Collect the bolt and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Pick up the bolt and place it in the tray, then do the same with the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "The bolt and the washer both belong in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_bolt30_washer",
+   "source": "hs3",
+   "text": "Set the bolt and the washer down in the tray, side by side.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Put the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Place both the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Move the nut to the tray, then the washer as well.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Drop the washer into the tray and put the nut in the tray too.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Collect the nut and the washer in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Pick up the nut and place it in the tray, then do the same with the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "The nut and the washer both belong in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_nut36_washer_decoy16",
+   "source": "hs3",
+   "text": "Set the nut and the washer down in the tray, side by side.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Put the smaller bolt and the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Place both the smaller bolt and the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Move the smaller bolt to the tray, then the larger bolt as well.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Drop the larger bolt into the tray and put the smaller bolt in the tray too.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Put both bolts in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Move the two bolts to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Place the two bolts in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_bolts",
+   "source": "hs3",
+   "text": "Collect both bolts in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Put the smaller nut and the larger nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Place both the smaller nut and the larger nut in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Move the smaller nut to the tray, then the larger nut as well.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Drop the larger nut into the tray and put the smaller nut in the tray too.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Put both nuts in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Move the two nuts to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Place the two nuts in the tray, not in the hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_g5_two_nuts",
+   "source": "hs3",
+   "text": "Collect both nuts in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Insert the bolt nearer the tray into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Put the bolt closest to the tray in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Seat the bolt that is nearest to the tray in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Pick up whichever bolt is closer to the tray and insert it into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Place the bolt nearest the tray into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Drop the bolt that lies closer to the tray into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Push the bolt nearer the tray into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_hole_near_m24",
+   "source": "hs3",
+   "text": "Insert the bolt closest to the tray into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Pick up the bolt nearer the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Put the bolt closest to the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Drop the bolt that is nearest to the tray into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Move whichever bolt is closer to the tray to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Place the bolt nearest the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Set the bolt that lies closer to the tray down in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Carry the bolt nearer the tray over to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m16",
+   "source": "hs3",
+   "text": "Pick up the bolt closest to the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Pick up the bolt nearer the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Put the bolt closest to the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Drop the bolt that is nearest to the tray into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Move whichever bolt is closer to the tray to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Place the bolt nearest the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Set the bolt that lies closer to the tray down in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Carry the bolt nearer the tray over to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_m30",
+   "source": "hs3",
+   "text": "Pick up the bolt closest to the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Pick up the nut nearer the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Put the nut closest to the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Drop the nut that is nearest to the tray into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Move whichever nut is closer to the tray to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Place the nut nearest the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Set the nut that lies closer to the tray down in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Carry the nut nearer the tray over to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_nut",
+   "source": "hs3",
+   "text": "Pick up the nut closest to the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "Put the part nearest the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "Move the object closest to the tray into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "Pick up whichever part is nearest to the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "Place the part that lies closest to the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "Take the object nearest the tray and drop it into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_near_part",
+   "source": "hs3",
+   "text": "The part closest to the tray goes into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Pick up the bolt nearer the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Put the bolt closest to the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Drop the bolt that is nearest to the tray into the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Move whichever bolt is closer to the tray to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Place the bolt nearest the tray in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Set the bolt that lies closer to the tray down in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Carry the bolt nearer the tray over to the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_g6_tray_twin_m24",
+   "source": "hs3",
+   "text": "Pick up the bolt closest to the tray and place it in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Stand the smaller bolt upright in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Put the M16 bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Place the shorter bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Set the smaller of the two bolts on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Put the smaller bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Place the M16 bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Set the shorter bolt on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Pick up the smaller of the two bolts and stand it up in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_decoy30",
+   "source": "hs3",
+   "text": "Stand the bolt nearer the tray upright in the tray.",
+   "when": [
+    "nearest:small:tray"
+   ]
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Stand the bolt upright in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Put the bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Place the bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Set the bolt on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Pick up the bolt and stand it up in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Move the bolt to the tray and leave it standing upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Stand the bolt up inside the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m16_lying",
+   "source": "hs3",
+   "text": "Leave the bolt standing on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Stand the bolt upright in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Put the bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Place the bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Set the bolt on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Pick up the bolt and stand it up in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Move the bolt to the tray and leave it standing upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Stand the bolt up inside the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m24_mixed",
+   "source": "hs3",
+   "text": "Leave the bolt standing on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Stand the larger bolt upright in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Put the M30 bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Place the longer bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Set the bigger of the two bolts on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Put the larger bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Place the M30 bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Set the longer bolt on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_decoy24",
+   "source": "hs3",
+   "text": "Pick up the bigger of the two bolts and stand it up in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Stand the bolt upright in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Put the bolt in the tray, standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Place the bolt in the tray so that it stands upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Set the bolt on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Pick up the bolt and stand it up in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Move the bolt to the tray and leave it standing upright.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Stand the bolt up inside the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h1_m30_mixed",
+   "source": "hs3",
+   "text": "Leave the bolt standing on its head in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Place the washer over the middle hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Put the washer on the M24 hole and push the bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "First lay the washer over the hole that fits the bolt, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Centre the washer on the middle hole, then drop the bolt through it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M24 hole and then insert the bolt into the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that fits the bolt with the washer under its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Set the washer over the middle hole; after that, put the bolt through the washer into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24",
+   "source": "hs3",
+   "text": "Place the washer over the M24 hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Place the washer over the M24 hole, then insert the smaller bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Put the washer on the hole that fits the smaller bolt and push the smaller bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "First lay the washer over the M24 hole, then seat the M24 bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Centre the washer on the hole that fits the smaller bolt, then drop the M24 bolt through it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M24 hole and then insert the shorter bolt into the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that fits the smaller bolt with the washer under its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Set the washer over the M24 hole; after that, put the smaller bolt through the washer into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_decoy30",
+   "source": "hs3",
+   "text": "Place the washer over the hole that fits the smaller bolt, then insert the smaller bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Place the washer over the M24 hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Put the washer on the hole that fits the bolt and push the bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "First lay the washer over the M24 hole, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Centre the washer on the hole that fits the bolt, then drop the bolt through it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M24 hole and then insert the bolt into the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that fits the bolt with the washer under its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Set the washer over the M24 hole; after that, put the bolt through the washer into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m24_standing",
+   "source": "hs3",
+   "text": "Place the washer over the hole that fits the bolt, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Place the washer over the largest hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Put the washer on the M30 hole and push the bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "First lay the washer over the hole that fits the bolt, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Centre the washer on the largest hole, then drop the bolt through it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Lay the washer flat over the M30 hole and then insert the bolt into the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that fits the bolt with the washer under its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Set the washer over the largest hole; after that, put the bolt through the washer into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30",
+   "source": "hs3",
+   "text": "Place the washer over the M30 hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Place the washer over the M30 hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Put the washer on the largest hole and push the bolt through it into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "First lay the washer over the hole that fits the bolt, then seat the bolt in the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Centre the washer on the M30 hole, then drop the bolt through it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Lay the washer flat over the largest hole and then insert the bolt into the hole through the washer.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that fits the bolt with the washer under its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Set the washer over the M30 hole; after that, put the bolt through the washer into the hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h2_m30_decoy_nut",
+   "source": "hs3",
+   "text": "Place the washer over the largest hole, then insert the bolt through the washer into that hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Slide the washer down over the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Place the washer onto the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Place the washer onto the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Put the washer on the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt that is standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Slide the washer down over the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the bolt that is standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m24_wide",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Slide the washer down over the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Place the washer onto the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Place the washer onto the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Put the washer on the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Slide the washer down over the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Place the washer onto the M30 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Slide the washer down over the standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Place the washer onto the larger bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the M30 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_lying16",
+   "source": "hs3",
+   "text": "Pick up the washer and thread it over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Put the washer on the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Slide the washer down over the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt that is standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Slide the washer down over the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the bolt that is standing on its head.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Place the washer onto the bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_m30_wide",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the upright bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Put the washer on the larger of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Slide the washer down over the bigger standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Place the washer onto the M30 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the taller bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Slide the washer down over the larger of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Place the washer onto the bigger standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the M30 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_larger",
+   "source": "hs3",
+   "text": "Pick up the washer and thread it over the taller bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Put the washer on the smaller of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Slide the washer down over the shorter standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Place the washer onto the M24 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the smaller bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Slide the washer down over the smaller of the two upright bolts.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Place the washer onto the shorter standing bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Drop the washer over the shank of the M24 bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h3_two_smaller",
+   "source": "hs3",
+   "text": "Pick up the washer and thread it over the smaller bolt.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Put the two nuts into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Seat the smaller nut in its matching hex pocket and the larger nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Sort the two nuts into their hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Place the smaller nut in the hex pocket that matches its size, then the larger nut in the pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Seat the larger nut in the hex pocket that fits it and the smaller nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Each nut has a hex pocket of its size: put the two nuts into their pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Move the smaller nut to its hex pocket and the larger nut to its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30",
+   "source": "hs3",
+   "text": "Fit the two nuts into the matching hexagonal pockets of the fixture.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Put the two nuts into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Seat the M24 nut in its matching hex pocket and the M30 nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Sort the two nuts into their hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Place the M24 nut in the hex pocket that matches its size, then the M30 nut in the pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Seat the M30 nut in the hex pocket that fits it and the M24 nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Each nut has a hex pocket of its size: put the two nuts into their pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Move the M24 nut to its hex pocket and the M30 nut to its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m30_edge",
+   "source": "hs3",
+   "text": "Fit the two nuts into the matching hexagonal pockets of the fixture.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Put the two nuts into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Seat the smallest nut in its matching hex pocket and the largest nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Sort the two nuts into their hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Place the smallest nut in the hex pocket that matches its size, then the largest nut in the pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Seat the largest nut in the hex pocket that fits it and the smallest nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Each nut has a hex pocket of its size: put the two nuts into their pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Move the smallest nut to its hex pocket and the largest nut to its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36",
+   "source": "hs3",
+   "text": "Fit the two nuts into the matching hexagonal pockets of the fixture.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Put the smallest and the largest nut into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Seat the smallest nut in its matching hex pocket and the largest nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Sort the smallest and the largest nut into their hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Place the smallest nut in the hex pocket that matches its size, then the largest nut in the pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Seat the largest nut in the hex pocket that fits it and the smallest nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Each nut has a hex pocket of its size: put the smallest and the largest nut into their pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Move the smallest nut to its hex pocket and the largest nut to its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m24_m36_decoy30",
+   "source": "hs3",
+   "text": "Fit the smallest and the largest nut into the matching hexagonal pockets of the fixture.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Put both nuts into the hex pockets that match their sizes.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Seat the M30 nut in its matching hex pocket and the M36 nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Sort both nuts into their hex pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Place the M30 nut in the hex pocket that matches its size, then the M36 nut in the pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Seat the M36 nut in the hex pocket that fits it and the M30 nut in the hex pocket that fits it.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Each nut has a hex pocket of its size: put both nuts into their pockets.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Move the M30 nut to its hex pocket and the M36 nut to its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h4_m30_m36",
+   "source": "hs3",
+   "text": "Fit both nuts into the matching hexagonal pockets of the fixture.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Insert the bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Put the bolt in its matching hole and the nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Seat the nut in its hex pocket and the bolt in its hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Place the nut in the hex pocket that matches its size and the bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Insert the M24 bolt into its hole and seat the M36 nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Assemble the fixture: the M24 bolt goes into its matching hole, the M36 nut into its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36",
+   "source": "hs3",
+   "text": "Seat the M24 bolt in the hole of its size, and then the M36 nut in the hex pocket of its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Insert the M24 bolt into the hole that matches its size, then seat the M36 nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Put the M24 bolt in its matching hole and the M36 nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Seat the M36 nut in its hex pocket and the M24 bolt in its hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Place the larger nut in the hex pocket that matches its size and the larger bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its hole and seat the larger nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Assemble the fixture: the longer bolt goes into its matching hole, the bigger nut into its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Seat the longer bolt in the hole of its size, and then the bigger nut in the hex pocket of its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_decoys",
+   "source": "hs3",
+   "text": "Insert the bolt nearer the tray into its matching hole and seat the larger nut in its matching hex pocket.",
+   "when": [
+    "nearest:bolt:tray"
+   ]
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Place the nut in the hex pocket that matches its size and the bolt in the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Insert the bolt into its hole and seat the nut in its hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Assemble the fixture: the bolt goes into its matching hole, the nut into its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Seat the bolt in the hole of its size, and then the nut in the hex pocket of its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Insert the M24 bolt into the hole that matches its size, then seat the M36 nut in the hex pocket that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Put the M24 bolt in its matching hole and the M36 nut in its matching hex pocket.",
+   "when": []
+  },
+  {
+   "task": "hs3_h5_m24_m36_states",
+   "source": "hs3",
+   "text": "Seat the M36 nut in its hex pocket and the M24 bolt in its hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "First insert the M16 bolt into its matching hole, then insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole, and after that insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole before you insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole; once that is done, insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "Start by inserting the M16 bolt into its matching hole, then insert the M24 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m24_fwd",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole first and insert the M24 bolt into its matching hole second.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "First insert the smaller bolt into its matching hole, then insert the larger bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole, and after that insert the larger bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole before you insert the larger bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole; once that is done, insert the larger bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Before inserting the larger bolt into its matching hole, insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole after inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole, but first insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m16_then_m30",
+   "source": "hs3",
+   "text": "Insert the larger bolt into its matching hole only after inserting the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "First insert the shorter bolt into the hole that matches its size, then insert the longer bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size, and after that insert the longer bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size before you insert the longer bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the shorter bolt into the hole that matches its size; once that is done, insert the longer bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Before inserting the longer bolt into the hole that matches its size, insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size after inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size, but first insert the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "Insert the longer bolt into the hole that matches its size only after inserting the shorter bolt into the hole that matches its size.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24_then_m30_states",
+   "source": "hs3",
+   "text": "First insert the bolt nearer the tray into its matching hole, then the other bolt into its matching hole.",
+   "when": [
+    "nearest:mid:tray"
+   ]
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "First put the larger bolt in the tray, then insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Put the larger bolt in the tray, and after that insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Put the larger bolt in the tray before you insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Put the larger bolt in the tray; once that is done, insert the smaller bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Before inserting the smaller bolt into its matching hole, put the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole after putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole, but first put the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m24tray_then_m16",
+   "source": "hs3",
+   "text": "Insert the smaller bolt into its matching hole only after putting the larger bolt in the tray.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "First insert the M30 bolt into its matching hole, then insert the M16 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M30 bolt into its matching hole, and after that insert the M16 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M30 bolt into its matching hole before you insert the M16 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M30 bolt into its matching hole; once that is done, insert the M16 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Before inserting the M16 bolt into its matching hole, insert the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole after inserting the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole, but first insert the M30 bolt into its matching hole.",
+   "when": []
+  },
+  {
+   "task": "hs3_h6_m30_then_m16",
+   "source": "hs3",
+   "text": "Insert the M16 bolt into its matching hole only after inserting the M30 bolt into its matching hole.",
+   "when": []
+  }
+ ]
+}

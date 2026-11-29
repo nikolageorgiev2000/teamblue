@@ -7,13 +7,15 @@ RANKW = {"smaller": "smallest", "smallest": "smallest", "shorter": "smallest", "
          "larger": "largest", "largest": "largest", "longer": "largest", "longest": "largest", "bigger": "largest",
          "biggest": "largest", "big": "largest", "widest": "largest", "wider": "largest", "large": "largest", "thicker": "largest", "thickest": "largest",
          "middle-sized": "middle", "medium": "middle", "medium-sized": "middle", "mid-sized": "middle",
-         "long": "largest", "short": "smallest", "second-largest": "second_largest", "second-smallest": "second_smallest"}
+         "long": "largest", "short": "smallest", "taller": "largest", "tallest": "largest", "tall": "largest",
+         "heavier": "largest", "heaviest": "largest", "lighter": "smallest", "lightest": "smallest", "second-largest": "second_largest", "second-smallest": "second_smallest"}
 KINDW = {"bolt": "bolt", "bolts": "bolt", "screw": "bolt", "nut": "nut", "nuts": "nut", "washer": "washer", "washers": "washer",
-         "part": "part", "parts": "part", "piece": "part", "pieces": "part", "item": "part", "items": "part", "component": "part", "components": "part"}
+         "part": "part", "parts": "part", "piece": "part", "pieces": "part", "item": "part", "items": "part", "component": "part", "components": "part",
+         "object": "part", "objects": "part", "thing": "part", "things": "part"}
 SEATW = {"tray": "tray", "hole": "hole", "holes": "hole", "bore": "hole", "pocket": "hex_pocket", "pockets": "hex_pocket",
          "fixture": "seat", "seat": "seat", "seats": "seat", "slot": "seat", "slots": "seat", "spot": "seat", "spots": "seat"}
 NUMW = {"both": 2, "two": 2, "three": 3, "all": 0, "each": 0, "every": 0}
-PLURAL = {"bolts", "nuts", "washers", "parts", "pieces", "items", "components"}
+PLURAL = {"bolts", "nuts", "washers", "parts", "pieces", "items", "components", "objects", "things"}
 SEAT_DET = {"its", "their", "the", "a", "matching", "own", "correct", "right", "proper", "same"}
 PICKUP = {"pick", "grab", "take", "get", "lift"}
 ON_PREP = {"onto", "on", "over", "around", "of", "along", "down"}
@@ -22,8 +24,11 @@ def _norm(t):
     t = " " + t.lower().strip().rstrip(".?!") + " "
     t = t.replace("×", "x").replace("’", "'")
     t = re.sub(r"\bm(\d\d)\s*x\s*\d+\b", r"m\1", t)
+    t = re.sub(r"\b(?:you (?:should|must|need to|have to|are to)|make sure (?:to|that you|you)|be sure to|remember to)\s+", " ", t)
+    t = re.sub(r"[^.;]+", _order_constraint, t)
     # "the 16 mm bolt" / "16-millimetre nut": a fastener named by its nominal size (holes keep their bore in mm)
-    t = re.sub(r"\b(\d\d)[- ]?(?:mm|millimet(?:er|re)s?)[- ](bolt|nut|washer)s?\b", r"m\1 \2", t)
+    t = re.sub(r"\b(\d\d)[- ]?(?:mm|millimet(?:er|re)s?)[- ](bolt|nut|washer)s?\b",
+               lambda m: f"m{m.group(1)} {m.group(2)}" if int(m.group(1)) not in BOLT_LENGTH_MM or m.group(2) != "bolt" else f"{m.group(1)}mm {m.group(2)}", t)
     # "the nut that fits the larger bolt": a size reference to the matching bolt, not a second goal
     t = re.sub(r"\b(nut|washer) (?:that|which) (?:fits|matches|goes (?:on|with)|belongs (?:on|to|with)) the "
                r"(m\d\d|smaller|smallest|larger|largest|shorter|shortest|longer|longest|bigger|biggest|thinner|thicker) bolt\b",
@@ -45,11 +50,18 @@ def _norm(t):
     t = re.sub(r"\b(bolt|nut|washer|hole|pocket)s? of (?:the )?(?:middle|medium|intermediate) size\b", r"middle-sized \1", t)
     t = re.sub(r"\bthe middle-sized (bolt|nut|washer|hole|pocket)\b", r"the middle-sized \1", t)
     t = re.sub(r"\bthe (bolt|nut|washer|hole|pocket) of middle size\b", r"the middle-sized \1", t)
-    t = re.sub(r"\bthe middle ((?:hex )?(?:bolt|nut|washer|hole|pocket))\b", r"the middle-sized \1", t)
+    t = re.sub(r"\bmiddle ((?:hex )?(?:bolt|nut|washer|hole|pocket))\b", r"middle-sized \1", t)
     t = re.sub(r"\bthe ((?:hex )?(?:bolt|nut|washer|hole|pocket)) (?:that|which) is (?:the )?middle-sized(?: one)?\b", r"the middle-sized \1", t)
     t = re.sub(r"\bsecond[- ](?:largest|biggest|longest|widest)\b", "second-largest", t)
     t = re.sub(r"\bsecond[- ](?:smallest|shortest|tiniest|narrowest)\b", "second-smallest", t)
-    t = re.sub(r"\bhex(?:agonal|-shaped| shaped)?[- ](?:holes?|recess(?:es)?|sockets?|slots?)\b", "pocket", t)
+    t = re.sub(r"\bhex(?:agon(?:al)?)?(?:[- ]shaped)?[- ](?:holes?|recess(?:es)?|sockets?|slots?|cavit(?:y|ies)|cut-?outs?|hollows?|seats?|pockets?)\b", "pocket", t)
+    t = re.sub(r"\bnut (?:pocket|recess|socket|seat)s?\b", "pocket", t)
+    t = re.sub(r"\b(holes?|pockets?|bores?|seats?|slots?|spots?) (?:of|in|on|at|from) the fixture\b", r"\1", t)
+    # "over the shank of the taller bolt" -> "over the taller bolt"
+    t = re.sub(r"\b(?:the )?(?:shank|shaft|stem|threads?|threaded (?:end|part)|top|end|body) of (the (?:[\w-]+ ){0,2}?bolt)\b", r"\1", t)
+    # "whichever bolt is closer to the tray" -> "the bolt that is closer to the tray"
+    t = re.sub(r"\bwhichever (?:one|(?:[\w-]+ )?(bolt|nut|washer|part|object|piece|item|thing)) (?:is|lies|sits|rests|stands)\b",
+               lambda m: f"the {m.group(1) or 'one'} that is", t)
     # plain synonyms: a recess is a hex pocket, a ring is a washer, a bin/box/container is the tray,
     # "everything" / "all parts" means every part
     t = re.sub(r"\b(?:matching |its |their |own )*recess(?:es)?\b", "pocket", t)
@@ -67,8 +79,8 @@ def _norm(t):
     t = re.sub(r"\s*,?\s*with (?:its|the) head (?:facing|pointing|turned) down(?:ward|wards)?\b|\s*,?\s*head(?:[- ]first|[- ]down)\b", " upright ", t)
     t = re.sub(r",\s*(?:and\s+)?(?:(?:positioned|placed|set|stood) )?(?:upright|standing(?: up)?|on its head|vertical(?:ly)?)\b", " upright ", t)
     t = re.sub(r",?\s*with (?:its|the) head (?:resting|touching|on|against) (?:the )?(?:surface|bottom|tray floor|floor|tray)\b", " upright ", t)
-    t = re.sub(r"\bvertical\b", "standing", t)
-    t = re.sub(r" (?:that|which) (?:can )?(?:hold|holds|fit|fits|take|takes|accept|accepts|receive|receives) (?:it|them)\b", " ", t)
+    t = re.sub(r"\bvertical(?:ly)?\b", "standing", t)
+    t = re.sub(r" (?:that|which) (?:can )?(?:hold|holds|fit|fits|match|matches|take|takes|accept|accepts|receive|receives) (?:it|them)\b", " ", t)
     t = re.sub(r"(?: upright)+(?: (?:and|,) (?:upright|standing))*", " upright", t)
     t = re.sub(r" (?:that|which) is (?:the right size|the correct size|suitable|sized|appropriate|right|meant) for (?:it|them)\b", " ", t)
     t = re.sub(r" (holes?|pockets?) (?:that |which |where )?(the (?:\S+ ){0,5}?(?:bolts?|nuts?)) (?:goes|fits|slides|belongs|is inserted)(?: in| into| through| to)?(?=[\s,;])", r" \1 for \2", t)
@@ -88,22 +100,60 @@ def _norm(t):
     t = re.sub(r"\bwhere (?:it|they) (?:belongs?|goes|go|fits?)(?: in| on| at)?(?: the fixture)?\b", " in their seat", t)
     t = re.sub(r"\bboth (?=the [\w-]+ (?:[\w-]+ )?and )", "", t)
     t = re.sub(r"\b(nearest|closest|nearer|closer|farthest|furthest|farther|further)(?: to| from)? you\b", r"\1 the robot", t)
-    t = re.sub(r"\bthe (nearest|closest|farthest|furthest) (hole|pocket|bolt|nut|washer) (to|from) the (robot|tray|fixture)\b", r"the \2 \1 \3 the \4", t)
+    t = re.sub(r"\bthe (nearest|closest|farthest|furthest) (hole|pocket|bolt|nut|washer|part|object|piece|item|thing|component) (to|from) the (robot|tray|fixture)\b", r"the \2 \1 \3 the \4", t)
     t = re.sub(r"\bthe right (hole|pocket)\b", r"the correct \1", t)
     t = re.sub(r"\bthe (left|right)(?:most|-most|-hand)? (hole|pocket)\b", r"the \2 on the \1", t)
     t = re.sub(r"\bthe (left|right)(?:most|-most|-hand) (hole|pocket)\b", r"the \2 on the \1", t)
     t = re.sub(r"\bon the far (left|right)\b", r"on the \1", t)
+    t = re.sub(r"(?:,| and)?\s*\bleave (?:it|them|the [\w-]+(?: [\w-]+)?) (?:standing|upright|vertical|on its head|head down)"
+               r"(?: up| upright| vertical| on its head| head down)*(?=\s*(?:[,;]|$|then\b|and\b))", " upright ", t)
+    # "the nut and the larger bolt must stay on the table": parts that stay put are not goals
+    t = re.sub(r"(?:^|(?<=[;,]))[^;,]*?\b(?:must|should|will|has to|have to|needs? to|is to|are to|can)\s+(?:stay|remain|be left|"
+               r"not (?:be )?(?:moved?|touched|disturbed|go anywhere))\b(?! (?:upright|standing|vertical|on its head))[^;]*", " ", t)
+    t = re.sub(r"(?:^|(?<=[;,]))[^;,]*?\b(?:stays?|remains?|is left|are left) (?:on the table|where (?:it|they) (?:is|are)|in place|put|"
+               r"untouched|unmoved|alone|as (?:it|they) (?:is|are))\b[^;]*", " ", t)
+    t = re.sub(r"(?:[,;]| and| but)?\s*\b(?:do not|don't|never|without) (?:insert|put|place|move|touch|pick|lift|grab|seat|take|fit|use|"
+               r"inserting|putting|placing|moving|touching|picking|lifting|grabbing|seating|taking|fitting|using)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", " ", t)
     t = re.sub(r"(?:,| and| but)? leave [^;]*? (?:alone|where (?:it|they) (?:is|are)|untouched|in place|as (?:it|they) (?:is|are))\b", " ", t)
     t = re.sub(r"(?:[,;.]| and| but)?\s*\bleave\b([^.;]*)", lambda m: m.group(0) if re.search(r"\b(?:tray|hole|pocket|fixture|bore|seat)s?\b", m.group(1)) else " ", t)
     t = re.sub(r"\b(?:the )?(\w+(?:est|er)|small|large|big|middle) and (?:the )?(\w+(?:est|er)|small|large|big|middle) (bolt|nut|washer)s?\b", r"the \1 \3 and the \2 \3", t)
     t = re.sub(r"\b(the (?:\w+ )?(?:bolt|nut|washer)), (the (?:\w+ )?(?:bolt|nut|washer)),? and ", r"\1 and \2 and ", t)
-    t = re.sub(r"(?:[,;]| and| but)? (?:ignore|don't touch|do not touch|don't move|do not move|without touching|without moving)\b[^;]*", " ", t)
+    t = re.sub(r"(?:[,;]| and| but)? (?:ignore|don't touch|do not touch|don't move|do not move|without touching|without moving)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", " ", t)
     t = re.sub(r"\s*,\s*not the [^,;]*?\s*,", " ", t)
     t = re.sub(r",? (?:but )?not the [^,;]*?(?=\s*[,;]|\s*$)", " ", t)
     t = _ellipsis(t)
     t = re.sub(r"\s*([,;:])\s*", r" \1 ", t)
     t = re.sub(r"(\w)'s\b", r"\1 's", t)
     return " " + re.sub(r"\s+", " ", t).strip() + " "
+
+_UNTIL = re.compile(r"^\s*(?:do not|don't|never|not|must not|mustn't|should not|shouldn't|you may not|you can't|you cannot|you should not|you shouldn't)\s+(.+?)\s*,?\s+"
+                    r"(?:until|till|unless|before)\s+(?:after\s+)?(?:you(?:'ve| have| are)?\s+)?(?:(?:finished|completed|done)\s+(?:with\s+)?)?(.+?)\s*$")
+_NOT_BEFORE = re.compile(r"^\s*(.+?)\s*,?\s+(?:but\s+)?(?:(?:not|never)\s+(?:until|till|before)|only\s+(?:after|once|when))\s+(?:after\s+)?"
+                         r"(?:you(?:'ve| have| are)?\s+)?(?:(?:finished|completed|done)\s+(?:with\s+)?)?(.+?)\s*$")
+
+def _order_constraint(m):
+    """'do not X until (you have finished) Y' / 'X, but not before Y' / 'X only after Y' -> 'Y then X' (per sentence)."""
+    s = m.group(0)
+    for rx in (_UNTIL, _NOT_BEFORE):
+        mm = rx.match(s)
+        if mm: return f" {mm.group(2)} then {mm.group(1)} "
+    return s
+
+def _strip_header(text):
+    """'Only the washer moves: lay it over the middle hole' -> 'lay the washer over the middle hole'. A colon
+    header that names no destination of its own (or restates the goal) is context; its last part NP is the
+    antecedent of a leading pronoun in the instruction proper."""
+    if HEADER.match(text): return HEADER.sub("", text)
+    m = re.match(r"^\s*([^:;.]{3,160}):\s*(.+)$", text, re.S)
+    if not m: return text
+    head, rest = m.groups()
+    if not re.search(r"\b(?:tray|holes?|pockets?|recess\w*|seats?|fixture|bin|box|container|basket|onto|over|on|into|in)\b", rest, re.I):
+        return text
+    nps = re.findall(r"\b(?:the|both|all|each|one|two|three)(?: [\w-]+){0,2}? (?:bolt|nut|washer|part|object|piece|item)s?\b", head, re.I)
+    lead = re.match(r"^[^.;]*?\b(it|them)\b", rest, re.I)
+    if nps and lead and not re.search(r"\b(?:bolt|nut|washer|part|object|piece|item|m\d\d)s?\b", rest[:lead.start(1)], re.I):
+        rest = rest[:lead.start(1)] + nps[-1] + rest[lead.end(1):]
+    return rest
 
 def _ellipsis(t):
     def dest(m):
@@ -112,7 +162,8 @@ def _ellipsis(t):
     t = re.sub(r"\bdo the same (?:with|for) (the [\w-]+(?: (?:bolt|nut|washer|one))?)", dest, t)
     return re.sub(r"(?:,\s*)?(?:\band )?\b(the [\w-]+(?: (?:bolt|nut|washer|one))?) (?:as well|too)\b", dest, t)
 
-POS_RE = re.compile(r" (?:that is |which is |the one )?(nearer|nearest|closer|closest|farther|farthest|further|furthest)"
+POS_RE = re.compile(r" (?:(?:that|which) (?:is |lies |sits |rests |stands )?(?:located |placed |lying |sitting |resting |positioned )?"
+                    r"|the one |lying |sitting |located |positioned |placed )?(nearer|nearest|closer|closest|farther|farthest|further|furthest)"
                     r"(?: (?:away )?(?:from|to))? the (tray|robot(?: base)?|base|fixture|bolt|nut|washer) ")
 SIDE_RE = re.compile(r" (?:that is |which is )?(?:on the |to the |from the |at the )(left|right)(?: side| hand side)? ")
 STATE_REL = re.compile(r" (bolt|nut|washer) (?:that|which) (?:is )?(standing|stands|upright|leaning|leans|lying|lies|resting|rests)"
@@ -230,7 +281,7 @@ BOUND = {",", ";", "then", "and", "finally", "next", "afterwards", "before", "af
 HEADER = re.compile(r"^\s*(?:sort|clear|tidy|organi[sz]e|arrange)\b[^:.]*:\s*", re.I)
 
 def parse(text):
-    text = HEADER.sub("", text)
+    text = _strip_header(text)
     t = _norm(text)
     ordered = bool(re.search(r"\b(then|first|finally|next|afterwards|after|before|once|in that order|followed by)\b", t))
     if re.search(r"\bin (?:either|any) order\b", t): ordered = False
@@ -256,6 +307,8 @@ def parse(text):
     for k, fr in enumerate(merged):
         if not fr["part"] and fr["seat"] and k + 1 < len(merged) and not frs:
             pending_seat = fr["toks"]; continue
+        if not fr["part"] and fr["seat"] and frs and frs[-1]["part"] and not frs[-1]["seat"] and not fr["marks"]:
+            frs[-1]["toks"] = frs[-1]["toks"] + ["in"] + fr["toks"]; frs[-1]["seat"] = True; continue
         if pending_seat:
             fr["toks"] = fr["toks"] + pending_seat; fr["seat"] = True; pending_seat = None
         frs.append(fr)
