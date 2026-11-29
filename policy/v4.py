@@ -631,8 +631,11 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             # thin shank end from above (IoU 0.18-0.29 when right), so a few-mm correction is kept at lower overlap.
             # measured over 650 looks: a 15-45 mm move at IoU 0.30-0.45 was right 2 times in 6 (a wrong match put an M33
             # washer 26 mm off an M30); at IoU >= 0.45 it was right 13/13
-            ok = (inf["iou"] >= 0.3 and shift <= 0.015) or (inf["iou"] >= 0.45 and shift <= 0.045) \
-                or (inf["iou"] >= 0.17 and shift <= 0.008)
+            # with several candidate positions a weak match is often the echo itself (G1: a standing M24 knocked over
+            # after a 1 mm "correction" at IoU 0.32 on the wrong candidate), so it needs a clear overlap
+            multi = len(w.get("cands") or []) > 1
+            ok = (inf["iou"] >= (0.45 if multi else 0.3) and shift <= 0.015) or (inf["iou"] >= 0.45 and shift <= 0.045) \
+                or (not multi and inf["iou"] >= 0.17 and shift <= 0.008)
             print(f"[wob] step {step} bolt {bolt} looked at from above ({len(w.get('cands') or [old])} candidates): shift {1000 * np.linalg.norm(np.asarray(xy) - old):.1f} mm "
                   f"{inf} {'used' if ok else 'ignored (low overlap)'} {1000 * (time.time() - t0):.0f} ms", flush=True)
             if ok:
