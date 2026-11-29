@@ -344,6 +344,29 @@ LAG_CHUNK = int(_os.environ.get("RC_LAG_CHUNK", "4"))
 LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 
 
+GHOST_CONF = float(os.environ.get("RC_GHOST_CONF", "0.85"))   # below this a detection may be a ghost
+
+
+def prefer_confident(goals, hyps, margin=0.15):
+    """Two detections of the same kind and only one named: take the confident one. A low-confidence twin is often
+    a ghost (e.g. a part that fell through the table, seen through the top), and planning on it loops forever."""
+    byid = {h["id"]: h for h in hyps}
+    conf = lambda h: float(h.get("blob", {}).get("conf", 1.0))
+    used = {g["part"] for g in goals} | {g.get("on") for g in goals if g.get("on")}
+    out = []
+    for g in goals:
+        h = byid.get(g["part"])
+        if h is not None and conf(h) < GHOST_CONF:
+            alts = [x for x in hyps if x["kind"] == h["kind"] and x["id"] not in used and conf(x) >= conf(h) + margin]
+            if alts:
+                a = max(alts, key=conf)
+                print(f"[v4r] goal part {h['id']} ({h['kind']} {h['state']}, conf {conf(h):.2f}) looks like a ghost: "
+                      f"using {a['id']} ({a['state']}, conf {conf(a):.2f})", flush=True)
+                used.discard(h["id"]); used.add(a["id"]); g = dict(g, part=a["id"])
+        out.append(g)
+    return out
+
+
 class ClassicalPolicyV4R(ClassicalPolicyV4):
     """submission_v4 with replay-and-retry: run one goal in the twin, execute it on the robot, return to the
     wrist survey pose, re-perceive; a goal whose part is still on the table is re-planned from the new view."""
@@ -607,6 +630,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 traceback.print_exc()
             base = {g["on"] for g in goals if g.get("on")}
             goals = sorted(goals, key=lambda g: 0 if g["part"] in base else 1)
+            goals = prefer_confident(goals, hyps)
             byid = {h["id"]: h for h in hyps}
             self.tracks = [dict(goal=g, kind=byid[g["part"]]["kind"], xy=np.asarray(byid[g["part"]]["xy"]),
                                 on_kind=byid[g["on"]]["kind"] if g.get("on") in byid else None,
