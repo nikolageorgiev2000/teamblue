@@ -9,6 +9,7 @@ from .rcmodel import cell
 from . import wristvision as wv
 from .parse import parse
 from .rcparse.api import parse as rc_parse, resolve as rc_resolve
+from .twin.rc_twin.tasks.tabletop import KIT
 
 BOLTS = ("bolt_m16x50", "bolt_m24x70", "bolt_m30x100")
 NUTS = ("nut_m24", "nut_m30", "nut_m36")
@@ -139,7 +140,27 @@ def map_goals(spec, hyps):
         return c[0]
 
     for g in spec.get("goals", []):
-        kind = g["part"]["kind"]; h = pick(kind, g["part"].get("size"))
+        kind = g["part"]["kind"]
+        base_bolt = pick("bolt", prefer="standing") if g.get("on") == "bolt" else None
+        if g.get("on") == "bolt" and base_bolt is None:
+            continue
+        if kind == "washer" and base_bolt is not None:
+            bolt = KIT[base_bolt["kind"]]
+            compatible = [h for h in hyps if h["kind"].startswith("washer") and h["id"] not in used
+                          and KIT[h["kind"]].hole > bolt.diameter
+                          and KIT[h["kind"]].hole < bolt.across_flats]
+            if not compatible:
+                continue
+            size = g["part"].get("size")
+            if size in ("small", "smaller", "smallest"):
+                compatible.sort(key=lambda h: _size(h["kind"]))
+            elif size in ("large", "larger", "largest", "big", "bigger", "biggest"):
+                compatible.sort(key=lambda h: -_size(h["kind"]))
+            elif isinstance(size, str) and re.match(r"m\d+", size):
+                compatible.sort(key=lambda h: abs(_size(h["kind"]) - int(size[1:])))
+            h = compatible[0]
+        else:
+            h = pick(kind, g["part"].get("size"))
         if h is None:
             continue
         used.add(h["id"]); seat = g.get("seat"); out = {"part": h["id"]}
@@ -152,10 +173,7 @@ def map_goals(spec, hyps):
         if g.get("pose") == "standing":
             out["pose"] = "standing"
         if g.get("on") == "bolt":
-            b = pick("bolt", prefer="standing")
-            if b is None:
-                continue
-            used.add(b["id"]); out["on"] = b["id"]
+            used.add(base_bolt["id"]); out["on"] = base_bolt["id"]
         if kind == "washer" and "seat" in out:
             hole_washer[out["seat"]] = h["id"]
         if kind == "bolt" and out.get("seat") in hole_washer:
@@ -277,6 +295,7 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
         fixture, hyps = self.perceive(obs)
         if self.calib:
             return []
+        fallback_flange_vmax = None
         try:
             from .twin_plan import build_twin, imagine
             spec = parse(obs.get("instruction", ""))
@@ -284,6 +303,8 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
             goals = resolve_goals(obs.get("instruction", ""), hyps, fixture, map_goals(spec, hyps))
             if not goals:
                 raise RuntimeError("no goals mapped")
+            if any(g.get("pose") == "standing" and g.get("seat") == "tray" for g in goals):
+                fallback_flange_vmax = 0.25
             hyps = select(hyps, goals)
             q = np.array(obs["proprio"]["joint_pos"], float)
             env = build_twin(hyps, goals, fixture, q)
@@ -295,7 +316,7 @@ class ClassicalPolicyV4(ClassicalPolicyV2):
                 return rec + [(np.zeros(6), g)] * 10
         except Exception:
             traceback.print_exc()
-        return super().plan(obs)
+        return super().plan(obs, flange_vmax=fallback_flange_vmax)
 
     def wants_image(self):
         """True when the next /act will need fresh camera frames (harness render skipping only)."""
