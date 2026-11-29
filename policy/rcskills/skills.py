@@ -24,6 +24,7 @@ def inv(M): R, p = M[:3, :3], M[:3, 3]; return T(-R.T @ p, R.T)
 def yaw_R(yaw): c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
 
 
+NUT_RISES = tuple(float(x) for x in __import__("os").environ.get("RC_NUT_RISES", "0.004").split(","))   # e.g. -0.008,-0.004,0.004
 HEAD_GRIP = __import__("os").environ.get("RC_HEAD_GRIP", "1") == "1"   # head-up regrasp grips the bolt head
 PICK_CAP = __import__("os").environ.get("RC_PICK_CAP", "0") == "1"   # contact speed cap through approach/close/lift
 HEAD_ONLY = __import__("os").environ.get("RC_HEAD_ONLY", "1") == "1"   # with HEAD_GRIP: no shank fallback grasps
@@ -1049,10 +1050,19 @@ def to_hex(r: Runner, name, seat_id):
         put_down(r, name); acquire(r, name, "flat")
     W = r.W; seat = W.seats()[seat_id]; tp = W.part(name)
     yaw0 = seat.flat_normal_yaw - math.pi / 2 + math.pi / 6
-    z = seat.top_z + 0.5 * tp.thickness + W._opts.get("nut_rise", 0.004)
-    targets = [T(np.array([seat.xy[0], seat.xy[1], z]), yaw_R(yaw0 + k * math.pi / 3)) for k in range(6)]
-    targets += [T(t[:3, 3], t[:3, :3] @ np.diag([1, -1, -1.])) for t in targets]   # either face down
-    place_pose(r, name, targets, above=0.05)
+    # Released 4 mm above the top face, the nut falls ~17 mm into a pocket with ~2.5 mm play a side and comes to rest
+    # against a wall (judged: 'limited by nut position', Q 0.39). Lower it into the pocket first where the pads clear
+    # the fixture (NUT_RISES, deepest first); the place collision check rejects a rise whose pads would hit it.
+    rises = W._opts.get("nut_rises", NUT_RISES)
+    for i, rise in enumerate(rises):
+        z = seat.top_z + 0.5 * tp.thickness + rise
+        targets = [T(np.array([seat.xy[0], seat.xy[1], z]), yaw_R(yaw0 + k * math.pi / 3)) for k in range(6)]
+        targets += [T(t[:3, 3], t[:3, :3] @ np.diag([1, -1, -1.])) for t in targets]   # either face down
+        try:
+            place_pose(r, name, targets, above=0.05); break
+        except RuntimeError:
+            if i == len(rises) - 1: raise
+            if DEBUG: print(f"  nut rise {1000 * rise:.0f} mm rejected")
     for _ in range(W._opts.get("nudges", 2)):
         wait_still(r, name)
         if not nut_perched(W, name, seat): break
