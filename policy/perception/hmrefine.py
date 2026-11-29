@@ -305,8 +305,10 @@ def _contact_height(part_id, state, pos, rest_z):
     return float(pos[2])
 
 
-def refine_fused(pose, parts, estimates, rest_z=None):
+def refine_fused(pose, parts, estimates, rest_z=None, mode="all"):
     start = time.perf_counter()
+    if mode not in ("all", "nuts"):
+        return pose, parts, 0.0, False
     if not _SCIPY_AVAILABLE:
         return pose, parts, 0.0, False
     if _NUMBA_AVAILABLE and not _NUMBA_WARMED:
@@ -327,7 +329,7 @@ def refine_fused(pose, parts, estimates, rest_z=None):
 
     changed = False
     refined_pose = pose
-    if pose is not None:
+    if mode == "all" and pose is not None:
         try:
             refined_pose, accepted = refine_fixture_mv_hm(pose, log_hms, cams)
             changed |= accepted
@@ -342,6 +344,9 @@ def refine_fused(pose, parts, estimates, rest_z=None):
         result = dict(part)
         part_id, state, seat = part.get("part_id"), part.get("state"), part.get("seat")
         kind = KIND.get(part_id)
+        if mode == "nuts" and kind != "nut":
+            refined_parts.append(result)
+            continue
         if kind not in ("bolt", "nut") or (seat is not None and seat != "tray"):
             refined_parts.append(result)
             continue

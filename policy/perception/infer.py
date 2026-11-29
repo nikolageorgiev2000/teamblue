@@ -12,8 +12,16 @@ FIX_KP = fixture_keypoints()
 FIX_CH = np.array([c for c, _ in FIX_KP]); FIX_LOC = np.array([l for _, l in FIX_KP])
 UNIQUE = list(range(16)); CH_Z = {c: l[2] for c, l in FIX_KP}
 
+def hm_refine_mode():
+    mode = os.environ.get("OPTC_HM_REFINE", "0").strip().lower()
+    if mode in ("1", "all"):
+        return "all"
+    if mode == "nuts":
+        return "nuts"
+    return "off"
+
 def hm_refine_enabled():
-    return os.environ.get("OPTC_HM_REFINE", "1").strip().lower() not in ("0", "false", "no", "off")
+    return hm_refine_mode() != "off"
 
 def load_net(path, device):
     sd = torch.load(path, map_location="cpu"); net = Net(in_ch=sd["stem.0.weight"].shape[1], cc="cc.2.weight" in sd, backbone=backbone_of(sd)); net.load_state_dict(sd); net.eval().to(device)

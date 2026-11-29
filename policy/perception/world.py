@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2, mujoco, numpy as np, torch
 
 from ..rcmodel import cell, embodiment
-from .infer import load_net, run_net, estimate as _infer_estimate, refine as _refine, make_seats, seat_for, solve_fixture, hm_refine_enabled
+from .infer import load_net, run_net, estimate as _infer_estimate, refine as _refine, make_seats, seat_for, solve_fixture, hm_refine_enabled, hm_refine_mode
 from .kpdefs import KIND, PART_IDS, project
 
 W, H = 640, 360
@@ -193,13 +193,14 @@ def fuse_frames(Es, cluster_m=0.02):
                     "occluded": bool(nv > 0 and (vis < 0.5 or (len(fr) == 1 and nv >= 2)))})
         out[-1]["needs_view"] = bool(out[-1]["occluded"] or out[-1]["conf"] < NEEDS_VIEW_CONF)
     out = sorted(out, key=lambda p: -p["conf"])
-    if hm_refine_enabled() and len(Es) > 1:
+    refine_mode = hm_refine_mode()
+    if refine_mode != "off" and len(Es) > 1:
         from .hmrefine import refine_fused
-        pose, out, _, changed = refine_fused(pose, out, Es, REST_Z)
+        pose, out, _, changed = refine_fused(pose, out, Es, REST_Z, mode=refine_mode)
         if changed and pose is not None:
             seats = make_seats(pose)
             for part in out:
-                if part.get("seat") is None:
+                if part.get("seat") is None and (refine_mode == "all" or KIND[part["part_id"]] == "nut"):
                     part["seat"] = seat_for(part["pos"], KIND[part["part_id"]], seats)
     return pose, finfo, out
 
