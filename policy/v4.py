@@ -347,6 +347,23 @@ LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 GHOST_CONF = float(os.environ.get("RC_GHOST_CONF", "0.85"))   # below this a detection may be a ghost
 
 
+def parse_view(hyps, sure=0.95):
+    """Hypotheses the instruction is resolved against: drop a low-confidence detection (< GHOST_CONF) when a
+    confident one (>= sure) of the same family (bolt / nut / washer) exists. A ghost bolt (e.g. a scene
+    artifact read as an M24) otherwise makes "the bolt" ambiguous and the parser drops that goal. The
+    dropped ones stay in the twin as obstacles."""
+    conf = lambda h: float(h.get("blob", {}).get("conf", 1.0))
+    fam = lambda h: h["kind"].split("_")[0]
+    keep = []
+    for h in hyps:
+        if conf(h) < GHOST_CONF and any(fam(x) == fam(h) and x is not h and conf(x) >= sure for x in hyps):
+            print(f"[v4r] parse: ignoring {h['id']} ({h['kind']} {h['state']} at {np.round(h['xy'], 3).tolist()}, "
+                  f"conf {conf(h):.2f}) as a likely ghost", flush=True)
+            continue
+        keep.append(h)
+    return keep
+
+
 def prefer_confident(goals, hyps, margin=0.15):
     """Two detections of the same kind and only one named: take the confident one. A low-confidence twin is often
     a ghost (e.g. a part that fell through the table, seen through the top), and planning on it loops forever."""
@@ -436,7 +453,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                 if out is not None:
                     fixture, hyps, ms, self.seated = out
                     print(f"[v4r] net {ms:.0f} ms fixture {np.round(fixture, 4)} parts "
-                          f"{[(h['kind'], h['state'], np.round(h['xy'], 3).tolist()) for h in hyps]} seated {self.seated}", flush=True)
+                          f"{[(h['kind'], h['state'], np.round(h['xy'], 3).tolist(), round(float(h.get('blob', {}).get('conf', 1.0)), 2)) for h in hyps]} seated {self.seated}", flush=True)
                     return tuple(fixture), hyps
             except Exception:
                 traceback.print_exc()
@@ -513,7 +530,15 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             return imagine_abort(env, r, self.survey_q)
         Tin = info["Tin"]
         shape = env._parts[name].part.shape
-        if shape != "washer":   # a washer is held across its rim: its in-hand pose hardly matters, and moving it
+        # an estimate pinned to the search box (dx/dz +-12 mm, tilt +-20 deg, plus the fine step) is not a
+        # measurement: the twin's own predicted grasp is the better guess (a wrong pose makes the resumed twin
+        # see the part "disturbed during the approach" and abort)
+        at_edge = (abs(info.get("dx_mm", 0.0)) >= 11.9 or abs(info.get("dz_mm", 0.0)) >= 11.9
+                   or abs(info.get("tilt_deg", 0.0)) >= 19.9)
+        if at_edge:
+            print(f"[inhand] step {step} {name}: estimate at the search edge, keeping the planned grasp pose", flush=True)
+            Tin = r.inhand
+        if shape != "washer" and not at_edge:   # a washer is held across its rim: its in-hand pose hardly matters, and moving it
             _set_part(m, env.data, env.part_body[name], _palm(m, env.data) @ Tin)   # in the twin knocks it loose
             r.inhand = Tin
         r.held = name; r.W._opts["held_already"] = name
@@ -621,7 +646,8 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
             self.fix0 = fixture
             spec = parse(obs.get("instruction", ""))
             hyps = reinterpret(spec, hyps); self.spec = spec
-            goals = resolve_goals(obs.get("instruction", ""), hyps, fixture, map_goals(spec, hyps))
+            hp = parse_view(hyps)   # the parser must not see low-confidence look-alikes of a confident part
+            goals = resolve_goals(obs.get("instruction", ""), hp, fixture, map_goals(spec, hp))
             filled = goal_seats(obs) if self.use_net else set()
             print(f"[v5] goal-image seats {sorted(filled)}", flush=True)
             try:
