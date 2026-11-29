@@ -349,7 +349,8 @@ LAG_LOG = bool(_os.environ.get("RC_LAG_LOG"))
 
 
 GHOST_CONF = float(os.environ.get("RC_GHOST_CONF", "0.85"))   # below this a detection may be a ghost
-SPAWN_FILTER = os.environ.get("RC_SPAWN_FILTER", "0") == "1"   # p9 (judged hidden 3 dropped with it in the build): off by default
+SPAWN_FILTER = os.environ.get("RC_SPAWN_FILTER", "0") == "1"
+RELOOK = os.environ.get("RC_RELOOK", "1") == "1"   # look again at a still-standing bolt after a failed try   # p9 (judged hidden 3 dropped with it in the build): off by default
 
 
 def parse_view(hyps, sure=0.95):
@@ -742,6 +743,14 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                     continue
             unmoved = tr["tries"] >= 1 and float(np.linalg.norm(np.asarray(h["xy"]) - np.asarray(tr["xy"]))) < 0.01
             push = (h["id"],) if unmoved and h.get("state") in ("leaning", "standing") and "bolt" in tr["kind"] else ()
+            # a failed try with the bolt still standing: the first look may have been wrong (and every retry reused it).
+            # Drop that correction and look again once, from the fresh survey. Tries that succeed first time never get here.
+            tgt0 = o if (g.get("on") and not g.get("seat") and o is not None) else h
+            if (RELOOK and tr.get("looked") and tr["tries"] >= 1 and tr.get("relooks", 0) < 1
+                    and tgt0 is not None and "bolt" in tgt0["kind"] and tgt0.get("state") in ("standing", "head_up")
+                    and remaining > 450):
+                tr["looked"] = False; tr["relooks"] = tr.get("relooks", 0) + 1; tr.pop("bolt_fix", None)
+                print(f"[v4r] step {step} goal {g}: try failed with the bolt still standing: look again", flush=True)
             if tr.get("bolt_fix") is not None:
                 old_xy, new_xy = tr["bolt_fix"]   # a later round: keep the bolt where the close look put it
                 tgt = o if (g.get("on") and not g.get("seat") and o is not None) else h

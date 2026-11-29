@@ -24,7 +24,7 @@ def inv(M): R, p = M[:3, :3], M[:3, 3]; return T(-R.T @ p, R.T)
 def yaw_R(yaw): c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
 
 
-NUT_RISES = tuple(float(x) for x in __import__("os").environ.get("RC_NUT_RISES", "0.004").split(","))   # e.g. -0.008,-0.004,0.004
+NUT_RISES = tuple(float(x) for x in __import__("re").split(r"[,:]", __import__("os").environ.get("RC_NUT_RISES", "0.004")))   # e.g. -0.008,-0.004,0.004
 HEAD_GRIP = __import__("os").environ.get("RC_HEAD_GRIP", "1") == "1"   # head-up regrasp grips the bolt head
 PICK_CAP = __import__("os").environ.get("RC_PICK_CAP", "0") == "1"   # contact speed cap through approach/close/lift
 HEAD_ONLY = __import__("os").environ.get("RC_HEAD_ONLY", "1") == "1"   # with HEAD_GRIP: no shank fallback grasps
