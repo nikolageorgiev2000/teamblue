@@ -409,7 +409,9 @@ def merge_duplicates(hyps):
     nothing. Two detections of one kind closer than their footprints allow are one part: keep the more confident."""
     conf = lambda h: float(h.get("blob", {}).get("conf", 1.0))
     keep = []
-    for h in sorted(hyps, key=conf, reverse=True):
+    # on equal confidence prefer a detection read as standing over one relabeled from 'leaning': the relabeled one is
+    # usually the perspective echo of an upright bolt, displaced 6-9 cm along a side camera's ray
+    for h in sorted(hyps, key=lambda h: (conf(h), not h.get("relabeled")), reverse=True):
         def same(k):
             if k["kind"] != h["kind"]:
                 return False
@@ -501,7 +503,7 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
                         if "bolt" in hh["kind"] and hh["state"] == "leaning" and fixture_distance(hh["xy"], fixture)[0] > 0.08:
                             print(f"[v4r] {hh['id']} {hh['kind']} read as leaning {fixture_distance(hh['xy'], fixture)[0]:.2f} m "
                                   f"from the fixture: treated as standing", flush=True)
-                            hh["state"] = "standing"
+                            hh["state"] = "standing"; hh["relabeled"] = True
                     hyps = merge_duplicates(hyps)
                     print(f"[v4r] net {ms:.0f} ms fixture {np.round(fixture, 4)} parts "
                           f"{[(h['kind'], h['state'], np.round(h['xy'], 3).tolist(), round(float(h.get('blob', {}).get('conf', 1.0)), 2)) for h in hyps]} seated {self.seated}", flush=True)
