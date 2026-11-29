@@ -27,7 +27,8 @@ def _norm(t):
     t = re.sub(r"\b(?:you (?:should|must|need to|have to|are to)|make sure (?:to|that you|you)|be sure to|remember to)\s+", " ", t)
     t = re.sub(r"[^.;]+", _order_constraint, t)
     # "the 16 mm bolt" / "16-millimetre nut": a fastener named by its nominal size (holes keep their bore in mm)
-    t = re.sub(r"\b(\d\d)[- ]?(?:mm|millimet(?:er|re)s?)[- ](bolt|nut|washer)s?\b", r"m\1 \2", t)
+    t = re.sub(r"\b(\d\d)[- ]?(?:mm|millimet(?:er|re)s?)[- ](bolt|nut|washer)s?\b",
+               lambda m: f"m{m.group(1)} {m.group(2)}" if int(m.group(1)) not in BOLT_LENGTH_MM or m.group(2) != "bolt" else f"{m.group(1)}mm {m.group(2)}", t)
     # "the nut that fits the larger bolt": a size reference to the matching bolt, not a second goal
     t = re.sub(r"\b(nut|washer) (?:that|which) (?:fits|matches|goes (?:on|with)|belongs (?:on|to|with)) the "
                r"(m\d\d|smaller|smallest|larger|largest|shorter|shortest|longer|longest|bigger|biggest|thinner|thicker) bolt\b",
@@ -53,7 +54,7 @@ def _norm(t):
     t = re.sub(r"\bthe ((?:hex )?(?:bolt|nut|washer|hole|pocket)) (?:that|which) is (?:the )?middle-sized(?: one)?\b", r"the middle-sized \1", t)
     t = re.sub(r"\bsecond[- ](?:largest|biggest|longest|widest)\b", "second-largest", t)
     t = re.sub(r"\bsecond[- ](?:smallest|shortest|tiniest|narrowest)\b", "second-smallest", t)
-    t = re.sub(r"\bhex(?:agon(?:al)?|-shaped| shaped)?[- ](?:holes?|recess(?:es)?|sockets?|slots?|cavit(?:y|ies)|cut-?outs?|hollows?|seats?|pockets?)\b", "pocket", t)
+    t = re.sub(r"\bhex(?:agon(?:al)?)?(?:[- ]shaped)?[- ](?:holes?|recess(?:es)?|sockets?|slots?|cavit(?:y|ies)|cut-?outs?|hollows?|seats?|pockets?)\b", "pocket", t)
     t = re.sub(r"\bnut (?:pocket|recess|socket|seat)s?\b", "pocket", t)
     t = re.sub(r"\b(holes?|pockets?|bores?|seats?|slots?|spots?) (?:of|in|on|at|from) the fixture\b", r"\1", t)
     # "over the shank of the taller bolt" -> "over the taller bolt"
@@ -78,8 +79,8 @@ def _norm(t):
     t = re.sub(r"\s*,?\s*with (?:its|the) head (?:facing|pointing|turned) down(?:ward|wards)?\b|\s*,?\s*head(?:[- ]first|[- ]down)\b", " upright ", t)
     t = re.sub(r",\s*(?:and\s+)?(?:(?:positioned|placed|set|stood) )?(?:upright|standing(?: up)?|on its head|vertical(?:ly)?)\b", " upright ", t)
     t = re.sub(r",?\s*with (?:its|the) head (?:resting|touching|on|against) (?:the )?(?:surface|bottom|tray floor|floor|tray)\b", " upright ", t)
-    t = re.sub(r"\bvertical\b", "standing", t)
-    t = re.sub(r" (?:that|which) (?:can )?(?:hold|holds|fit|fits|take|takes|accept|accepts|receive|receives) (?:it|them)\b", " ", t)
+    t = re.sub(r"\bvertical(?:ly)?\b", "standing", t)
+    t = re.sub(r" (?:that|which) (?:can )?(?:hold|holds|fit|fits|match|matches|take|takes|accept|accepts|receive|receives) (?:it|them)\b", " ", t)
     t = re.sub(r"(?: upright)+(?: (?:and|,) (?:upright|standing))*", " upright", t)
     t = re.sub(r" (?:that|which) is (?:the right size|the correct size|suitable|sized|appropriate|right|meant) for (?:it|them)\b", " ", t)
     t = re.sub(r" (holes?|pockets?) (?:that |which |where )?(the (?:\S+ ){0,5}?(?:bolts?|nuts?)) (?:goes|fits|slides|belongs|is inserted)(?: in| into| through| to)?(?=[\s,;])", r" \1 for \2", t)
@@ -99,7 +100,7 @@ def _norm(t):
     t = re.sub(r"\bwhere (?:it|they) (?:belongs?|goes|go|fits?)(?: in| on| at)?(?: the fixture)?\b", " in their seat", t)
     t = re.sub(r"\bboth (?=the [\w-]+ (?:[\w-]+ )?and )", "", t)
     t = re.sub(r"\b(nearest|closest|nearer|closer|farthest|furthest|farther|further)(?: to| from)? you\b", r"\1 the robot", t)
-    t = re.sub(r"\bthe (nearest|closest|farthest|furthest) (hole|pocket|bolt|nut|washer) (to|from) the (robot|tray|fixture)\b", r"the \2 \1 \3 the \4", t)
+    t = re.sub(r"\bthe (nearest|closest|farthest|furthest) (hole|pocket|bolt|nut|washer|part|object|piece|item|thing|component) (to|from) the (robot|tray|fixture)\b", r"the \2 \1 \3 the \4", t)
     t = re.sub(r"\bthe right (hole|pocket)\b", r"the correct \1", t)
     t = re.sub(r"\bthe (left|right)(?:most|-most|-hand)? (hole|pocket)\b", r"the \2 on the \1", t)
     t = re.sub(r"\bthe (left|right)(?:most|-most|-hand) (hole|pocket)\b", r"the \2 on the \1", t)
@@ -112,12 +113,12 @@ def _norm(t):
     t = re.sub(r"(?:^|(?<=[;,]))[^;,]*?\b(?:stays?|remains?|is left|are left) (?:on the table|where (?:it|they) (?:is|are)|in place|put|"
                r"untouched|unmoved|alone|as (?:it|they) (?:is|are))\b[^;]*", " ", t)
     t = re.sub(r"(?:[,;]| and| but)?\s*\b(?:do not|don't|never|without) (?:insert|put|place|move|touch|pick|lift|grab|seat|take|fit|use|"
-               r"inserting|putting|placing|moving|touching|picking|lifting|grabbing|seating|taking|fitting|using)\b[^;]*?(?=;| then |$)", " ", t)
+               r"inserting|putting|placing|moving|touching|picking|lifting|grabbing|seating|taking|fitting|using)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", " ", t)
     t = re.sub(r"(?:,| and| but)? leave [^;]*? (?:alone|where (?:it|they) (?:is|are)|untouched|in place|as (?:it|they) (?:is|are))\b", " ", t)
     t = re.sub(r"(?:[,;.]| and| but)?\s*\bleave\b([^.;]*)", lambda m: m.group(0) if re.search(r"\b(?:tray|hole|pocket|fixture|bore|seat)s?\b", m.group(1)) else " ", t)
     t = re.sub(r"\b(?:the )?(\w+(?:est|er)|small|large|big|middle) and (?:the )?(\w+(?:est|er)|small|large|big|middle) (bolt|nut|washer)s?\b", r"the \1 \3 and the \2 \3", t)
     t = re.sub(r"\b(the (?:\w+ )?(?:bolt|nut|washer)), (the (?:\w+ )?(?:bolt|nut|washer)),? and ", r"\1 and \2 and ", t)
-    t = re.sub(r"(?:[,;]| and| but)? (?:ignore|don't touch|do not touch|don't move|do not move|without touching|without moving)\b[^;]*", " ", t)
+    t = re.sub(r"(?:[,;]| and| but)? (?:ignore|don't touch|do not touch|don't move|do not move|without touching|without moving)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", " ", t)
     t = re.sub(r"\s*,\s*not the [^,;]*?\s*,", " ", t)
     t = re.sub(r",? (?:but )?not the [^,;]*?(?=\s*[,;]|\s*$)", " ", t)
     t = _ellipsis(t)
@@ -125,7 +126,7 @@ def _norm(t):
     t = re.sub(r"(\w)'s\b", r"\1 's", t)
     return " " + re.sub(r"\s+", " ", t).strip() + " "
 
-_UNTIL = re.compile(r"^\s*(?:do not|don't|never|you may not|you can't|you cannot|you should not|you shouldn't)\s+(.+?)\s*,?\s+"
+_UNTIL = re.compile(r"^\s*(?:do not|don't|never|not|must not|mustn't|should not|shouldn't|you may not|you can't|you cannot|you should not|you shouldn't)\s+(.+?)\s*,?\s+"
                     r"(?:until|till|unless|before)\s+(?:after\s+)?(?:you(?:'ve| have| are)?\s+)?(?:(?:finished|completed|done)\s+(?:with\s+)?)?(.+?)\s*$")
 _NOT_BEFORE = re.compile(r"^\s*(.+?)\s*,?\s+(?:but\s+)?(?:(?:not|never)\s+(?:until|till|before)|only\s+(?:after|once|when))\s+(?:after\s+)?"
                          r"(?:you(?:'ve| have| are)?\s+)?(?:(?:finished|completed|done)\s+(?:with\s+)?)?(.+?)\s*$")

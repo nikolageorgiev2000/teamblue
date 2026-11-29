@@ -1,0 +1,2993 @@
+[
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the small bolt into its hole first, then the large bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Put the M16 bolt in its matching hole, then put the M30 bolt in its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Before inserting the larger bolt into its hole, insert the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the larger bolt into its matching hole after inserting the smaller bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "After the smaller bolt is in its hole, insert the larger bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the larger bolt into its hole, but only after the smaller bolt is in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Do not put the M30 bolt in its hole until the M16 bolt is in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Don't insert the longer bolt into its matching hole before you have finished inserting the shorter bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the bigger bolt into its hole, but not until you have inserted the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "First insert the small bolt into its hole; afterwards insert the large bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Once the M16 bolt is in its hole, insert the M30 bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the M16 bolt into its matching hole and then the M30 bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Never insert the larger bolt into its hole before the smaller bolt is in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the larger bolt into its matching hole only once the smaller bolt is in its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Seat the M16 bolt in its hole, followed by the M30 bolt in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Start with the smaller bolt in its hole, then put the larger bolt in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Last, insert the larger bolt into its hole. First, insert the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the smaller bolt into its matching hole. Then insert the larger bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "You must not insert the M30 bolt into its hole until you have finished inserting the M16 bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Make sure to insert the larger bolt into its matching hole, but not before the smaller bolt is in its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the M30 bolt into its hole first, then the M16 bolt into its hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Do not insert the smaller bolt into its matching hole until you have finished inserting the larger bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "You should insert the M16 bolt into its hole, but not before inserting the M30 bolt into its hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Before you insert the small bolt into its hole, put the big bolt into its hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the shorter bolt into its hole after the longer bolt is in its hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the M16 bolt into its matching hole only after the M30 bolt is in its matching hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Don't put the smaller bolt into its hole until the larger bolt is in its hole.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert both bolts into their matching holes.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the small bolt and the large bolt into their matching holes.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Put each bolt in the hole that matches its size, in any order.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Insert the M16 bolt into its hole and the M30 bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Seat the two bolts in their holes, in either order.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g3_m16_then_m30",
+  "text": "Put the smaller bolt in its hole and put the larger bolt in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the larger bolt in the tray, then insert the smaller bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Do not insert the smaller bolt into its hole until the larger bolt is in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole, but not before putting the larger bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole after you put the larger bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in its hex pocket after putting the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Do not put the nut in its pocket until you have finished inserting the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in the tray and the larger bolt in its hole.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "before_after"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole and leave the other bolt alone.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smallest bolt into its matching hole; leave the other bolt.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the M16 bolt into its hole, not the M24 bolt.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the M16 bolt into its matching hole but not the M24.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the small bolt into its hole. Do not move the nut or the larger bolt.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the small bolt into its hole without touching the nut.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the M16 bolt into its hole; the nut and the M24 bolt stay where they are.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert only the small bolt into its matching hole; ignore the rest.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Only the small bolt moves: insert it into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole. The other bolt must not be moved.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole. Leave the nut and the larger bolt untouched.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the M16 bolt into its hole and don't touch anything else.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Leave the larger bolt on the table and insert the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Do not insert the larger bolt; insert the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole, not the larger one.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole. The nut should remain on the table.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Ignore the nut and the larger bolt, and insert the smaller bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put all the bolts in the tray.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put both bolts in the tray.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put every part in the tray.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put everything in the tray.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put all the parts into the bin.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Move each bolt to the tray.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the two bolts in the tray and the nut in its pocket.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   },
+   {
+    "part": "mid",
+    "seat": "tray"
+   },
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the M30 nut in the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the larger bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the longest bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the M24 bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the 70 mm bolt in the tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the shorter bolt in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the thinner bolt in its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the 50 mm bolt into the hole that matches its size.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the bigger bolt into the hole sized for it.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the M24x70 bolt into its hole.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the 16 mm bolt into its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the hex nut into its recess.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in the container.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Drop the smaller bolt into the box.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the larger bolt in the parts tray.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "In the tray, put the larger bolt.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Into its matching hole, insert the smaller bolt.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the smaller screw in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in its hexagonal pocket and the smaller bolt in the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   },
+   {
+    "part": "small",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the part nearest the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Move the object closest to the tray into the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Place the piece that is nearest to the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Drop whichever item is closest to the tray into the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Take the thing nearest the tray and put it in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the component closest to the tray into the bin.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Move the part that sits closest to the tray into the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Pick up the object nearest to the tray and drop it in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the nearest part to the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the washer in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the part farthest from the tray in the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Move the object that is farthest from the tray into the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the part closest to you in the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the part nearest the robot in the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Move the piece farthest from the robot into the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Put the object furthest from you into the tray.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Move the bolt nearest the tray to the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Move the nut nearer the tray to the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put whichever nut is closer to the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Place the nut that lies closest to the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nearest nut to the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nut closest to the tray in the bin and leave the other nut.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nut farther from the tray in the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nut that is farthest from the tray into the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the object nearest the tray in the tray.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "generic_noun",
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nut nearer to you in the tray.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the bolt in the tray and leave the nuts.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_nut",
+  "text": "Put the nut nearer the tray into its pocket.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the bolt nearer the tray into its hole.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Put whichever bolt is nearer to the tray into its matching hole.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Seat the bolt closest to the tray in the hole that fits it.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the part nearest the tray into its hole.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Place the screw nearer the tray in its hole.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the bolt nearer the tray into its hole and leave the other bolt.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the bolt that lies farther from the tray into its matching hole.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the bolt farthest from the tray into the hole that matches its size.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Put the bolt nearer the robot in its hole.",
+  "goals": [
+   {
+    "part": "near",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g6_hole_near_m24",
+  "text": "Insert the bolt further from you into its matching hole.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "position"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the M24 bolt into its hole and leave the other bolts alone.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the middle bolt into its matching hole; the other two bolts stay on the table.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the middle-sized bolt into its hole, not the M30.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the medium bolt in its hole. Do not move the smallest or the largest bolt.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the M24 bolt into its matching hole without moving the M16 and M30 bolts.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the bolt that is neither the largest nor the smallest into its hole.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the second-largest bolt into its hole.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Only the M24 bolt moves: insert it into its matching hole.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the largest bolt in the tray.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the smallest bolt in its hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put all three bolts into their holes.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert every bolt into its matching hole.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   },
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   },
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the largest and the smallest bolt in the tray.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "tray"
+   },
+   {
+    "part": "small",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Put the M30 bolt in the M30 hole and the M16 bolt in the tray.",
+  "goals": [
+   {
+    "part": "big",
+    "seat": "bore_m30"
+   },
+   {
+    "part": "small",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Lay the washer over the M24 hole and leave the bolt where it is.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Put the washer over the middle hole; do not move the bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Cover the M24 hole with the washer. The bolt stays on the table.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Place the washer over the M24 hole, but not the bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Only the washer moves: put it over the M24 hole.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Put the smallest and the largest nut into their hexagonal pockets.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Fit the M24 nut and the M36 nut into their matching hex recesses.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Place the smallest nut and the largest nut in the hexagon-shaped pockets that match them.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Seat the M24 and M36 nuts in their hex sockets.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Put the smallest nut into its hexagonal recess and the largest nut into its hexagonal recess.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Drop the M24 nut and the M36 nut into the hex cavities of the fixture.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Place the smallest and largest nuts in the nut pockets that match their size.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Put the M24 nut and the M36 nut in their pockets; leave the M30 nut alone.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Fit the smallest and the largest nut into their hexagonal pockets, not the middle-sized nut.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Insert the M24 nut into its matching hexagonal slot and the M36 nut into its matching hexagonal slot.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Put the M24 nut in the M24 hexagonal pocket and the M36 nut in the M36 hexagonal pocket.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h4_m24_m36_decoy30",
+  "text": "Put the M24 nut into the hexagonal pocket on the fixture that matches its size, then the M36 nut into its pocket.",
+  "goals": [
+   {
+    "part": "n24",
+    "seat": "hex_m24"
+   },
+   {
+    "part": "n36",
+    "seat": "hex_m36"
+   }
+  ],
+  "ordered": true,
+  "task_ordered": true,
+  "cats": [
+   "seat_synonym",
+   "before_after"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Put the nut in its hex pocket and the small bolt in its hole.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Insert the M16 bolt into its bore and set the M30 nut into its hexagonal recess.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Place the smaller bolt in its matching hole and the nut in its matching hexagonal pocket.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Seat the nut in the hexagonal pocket that fits it and the smaller bolt in the hole that fits it.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Put the nut in the M30 pocket and the M16 bolt in the M16 hole.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Insert the 16 mm bolt into its hole and the 30 mm nut into its pocket.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "The nut goes into its pocket and the smaller bolt goes into its hole.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "bolt_and_nut_to_fixture",
+  "text": "Insert the shorter bolt into its hole and seat the nut in its hexagonal pocket.",
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "seat_synonym"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Move the bolt to the tray and leave it standing upright.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Stand the bolt on its head in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray standing upright.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Place the bolt upright in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray so that it stands on its head.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Place the bolt in the tray head down.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray, standing on its head.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Stand the bolt up in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Place the bolt vertically in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Move the bolt into the tray and stand it on its head.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt into the bin, upright.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Set the bolt in the tray with its head down.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Place the bolt in the tray and leave it standing.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Leave the bolt standing upright in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray standing on its head.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Lay the bolt flat in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Drop the bolt into the tray and leave it there.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "standing_pose"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Put the washer on the taller bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Slide the washer over the larger standing bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Drop the washer over the shank of the M30 bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Thread the washer onto the longer of the two upright bolts.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Place the washer onto the bigger bolt, not the M24.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Put the washer over the tallest bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Put the ring on the taller bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Put the washer on the shorter bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Slide the washer down the shaft of the M24 bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "washer_stack"
+  ]
+ }
+]
