@@ -841,9 +841,20 @@ def tray_spots(r: Runner, name, state):
                     f"{[(np.round(seat.local(xy) * 1000).tolist(), np.round(d[:2], 2).tolist()) for xy, d in out]}")
     return out
 
+def tray_shared(r: Runner, name):
+    """Other parts are in the tray or still to come there."""
+    W = r.W; seat = W.seats()["tray"]
+    if W._opts.get("tray_occ") or W._opts.get("tray_pending"): return True
+    return any(n != name and seat.in_tray(W.env.part_pose(n)[0], margin=-0.01) for n in W.env._parts)
+
 def to_tray(r: Runner, name):
+    shared = tray_shared(r, name)
     if r.W.part(name).shape == "bolt" and classify(r.W, name) == "standing" and r.W._opts.get("tray_stand", True):
         return to_tray_standing(r, name)
+    if not shared: return _to_tray(r, name)
+    return contact_capped(_to_tray)(r, name)   # off-centre targets swing the held part farther: lower flange cap
+
+def _to_tray(r: Runner, name):
     acquire(r, name)
     W = r.W; seat = W.seats()["tray"]; tp = W.part(name)
     fy = np.array([-math.sin(seat.yaw), math.cos(seat.yaw), 0.])

@@ -610,8 +610,8 @@ class ClassicalPolicyV4R(ClassicalPolicyV4):
         occ = []
         for o in list(getattr(self, "tray_seen", ())) + [h for h in hyps if not on_table(h, fixture)
                                                           and seat.in_tray(h["xy"], margin=-0.01)]:
-            if all(o["kind"] != x["kind"] or float(np.linalg.norm(np.asarray(o["xy"]) - np.asarray(x["xy"]))) > 0.05
-                   for x in occ):   # one part read twice (a perspective echo) counts once
+            if all(o["kind"] != x["kind"] or float(np.linalg.norm(np.asarray(o["xy"]) - np.asarray(x["xy"])))
+                   > max(0.05, 0.7 * _tray_size(o["kind"]) - 0.03) for x in occ):   # one part read twice (a perspective echo) counts once
                 occ.append(dict(o))
         for t in self.tracks:
             f = t.get("tray_final")
