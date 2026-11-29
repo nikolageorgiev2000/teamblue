@@ -60,6 +60,10 @@ def _spawn_pose(h):
 def build_twin(hyps, goals, fixture, q, grip=1.0, settle_s=0.6):
     """hyps: list of dict(id, kind, state, xy, dir|yaw). goals: engine Goal dicts using hyp ids.
     fixture: (x, y, yaw rad). q: measured arm joints. Returns a reset TabletopEnv matching the estimate."""
+    bases = {g["on"] for g in goals if g.get("on")}
+    hyps = [({**h, "state": "standing"} if h["id"] in bases and
+             KIT[h["kind"]].shape == "bolt" and h.get("state") != "standing" else h)
+            for h in hyps]
     spec = {"task_id": "twin", "kind": "tabletop", "visibility": "public", "instruction": "twin",
             "description": "twin", "goals": goals,
             "parts": [{"id": h["id"], "part": h["kind"],

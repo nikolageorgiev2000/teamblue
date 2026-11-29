@@ -32,19 +32,22 @@ CONTACT_VMAX = float(__import__("os").environ.get("RC_CONTACT_VMAX", "0.40"))  #
 EDGE_NUT_GRASP_SWEEP = (math.radians(-10), math.radians(10))
 
 
-def contact_capped(fn):
+def contact_capped(fn=None, *, ceiling=None):
     """Run a skill with the flange speed ceiling lowered to the `contact_vmax` opt (CONTACT_VMAX)."""
     import functools
-    @functools.wraps(fn)
-    def run(r, *a, **k):
-        o = r.W._opts; old = o.get("speed_limit", None)
-        cap = o.get("contact_vmax", CONTACT_VMAX)
-        o["speed_limit"] = min(cap, old) if old is not None else cap
-        try: return fn(r, *a, **k)
-        finally:
-            if old is None: o.pop("speed_limit", None)
-            else: o["speed_limit"] = old
-    return run
+    def decorate(skill):
+        @functools.wraps(skill)
+        def run(r, *a, **k):
+            o = r.W._opts; old = o.get("speed_limit", None)
+            cap = o.get("contact_vmax", CONTACT_VMAX)
+            if ceiling is not None: cap = min(cap, ceiling)
+            o["speed_limit"] = min(cap, old) if old is not None else cap
+            try: return skill(r, *a, **k)
+            finally:
+                if old is None: o.pop("speed_limit", None)
+                else: o["speed_limit"] = old
+        return run
+    return decorate(fn) if fn is not None else decorate
 
 class Grasp:
     def __init__(self, g, R, hw, u=0.0, margin=0.012, table=True, table_clearance=TIP_CLEAR):
@@ -873,8 +876,16 @@ def standing_targets(tp, xy, floor_z, rise, nyaw=12):
         out.append(T(pos, R))
     return out
 
-@contact_capped
-def place_standing(r: Runner, name, targets, above=0.05):
+def standing_tray_targets(tp, seat, rise=0.005):
+    margin = tp.across_flats / math.sqrt(3.0) + 0.004
+    hx, hy = max(0.0, seat.half[0] - margin), max(0.0, seat.half[1] - margin)
+    offsets = ((0.0, 0.0), (0.5 * hx, 0.0), (-0.5 * hx, 0.0),
+               (0.0, 0.5 * hy), (0.0, -0.5 * hy))
+    return [target for u, v in offsets
+            for target in standing_targets(tp, seat.world((u, v)), seat.floor_z, rise, nyaw=12)]
+
+@contact_capped(ceiling=0.25)
+def place_standing(r: Runner, name, targets, above=0.05, target_group=12):
     """Carry the held bolt above the best target, re-estimate the in-hand pose, descend, release low."""
     best = None
     for i, Tt in enumerate(targets):
@@ -887,6 +898,7 @@ def place_standing(r: Runner, name, targets, above=0.05):
         if held_hits(r, name, qf, tol=0.002): r.log.append(f"place {name}: held part hits"); continue
         cost = np.abs(qa - r.q).max() + np.abs(qf - qa).max()
         if best is None or cost < best[0] - 1e-3: best = (cost, i, pp, Rp, qa)
+        if (i + 1) % target_group == 0 and best is not None: break
     if best is None: raise RuntimeError(f"place_standing {name}: infeasible; " + " | ".join(r.log[-2:])[:300])
     _, i, pp, Rp, qa = best
     carry_to(r, name, pp + UP * above, Rp, ref=qa)
@@ -911,7 +923,7 @@ def stand_grasps(W, name):
     return out
 
 @no_checkpoint
-@contact_capped
+@contact_capped(ceiling=0.25)
 def stand_up_on_table(r: Runner, name):
     """Lying bolt -> standing on its head on the table near where it lay (tilted tip grasp, rotate, put down)."""
     p0, _ = r.W.part_pose(name); f = r.W.fixture(); tp = r.W.part(name)
@@ -948,7 +960,8 @@ def stand_up_on_table(r: Runner, name):
     for _, xy in cands[:10]:
         if not regrasp_ok(xy): continue
         try:
-            place_standing(r, name, standing_targets(tp, xy, 0.0, r.W._opts.get("table_rise", 0.004), 24), above=0.04)
+            place_standing(r, name, standing_targets(tp, xy, 0.0, r.W._opts.get("table_rise", 0.004), 24),
+                           above=0.04, target_group=24)
             break
         except RuntimeError as e:
             err = e
@@ -966,6 +979,7 @@ def wait_rest(r: Runner, name, nmax=30, tol=0.0005):
         if np.linalg.norm(pn - p) < tol and np.linalg.norm(Rn - R) < 0.01: break
         p, R = pn, Rn
 
+@contact_capped(ceiling=0.25)
 def to_tray_standing(r: Runner, name):
     W = r.W; tp = W.part(name)
     for attempt in range(3):
@@ -990,7 +1004,7 @@ def to_tray_standing(r: Runner, name):
         break
     else: raise RuntimeError("to_tray_standing: could not get a standing grasp")
     seat = W.seats()["tray"]
-    place_standing(r, name, standing_targets(tp, seat.xy, seat.floor_z, W._opts.get("tray_rise", 0.005)))
+    place_standing(r, name, standing_tray_targets(tp, seat, W._opts.get("tray_rise", 0.005)))
 
 def to_hole(r: Runner, name, seat_id, on=None):
     if r.W._opts.get("insert", True):

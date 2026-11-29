@@ -30,7 +30,7 @@ FIX = __import__("json").loads((Path(__file__).parent / "rcmodel/assets/fixture_
 MM = 0.001
 W, H = 640, 360
 VMAX = 0.045
-FLANGE_VMAX = 0.40        # m/s; the sim protective-stops above 0.6 m/s at tool0 (contestants/SAFETY.md)
+FLANGE_VMAX = 0.25        # m/s; leave margin for contact jolts below the 0.6 m/s stop
 CONTROL_DT = 0.05
 # safety box on UR joint origins, base frame (SAFETY.md): (axis, bound, +1 lower / -1 upper), with margin
 BOX = [(2, -0.18, 1), (1, 0.43, -1), (1, -0.58, 1), (0, -0.48, 1), (0, 0.93, -1)]
