@@ -271,5 +271,31 @@ for t in ["Put the washer on the taller bolt.",
 for t in ["Put the washer on the shorter bolt.", "Slide the washer down the shaft of the M24 bolt."]:
     add(S8, t, [G("washer", on="b24")], False, ["washer_stack"])
 
+# --- goals phrased with exclusion words ('stays', 'remain', 'without', 'never', 'leave'): the goal must survive ----
+for task, t, g in [
+        ("hs3_g2_m24_bolt_stays", "Place the washer over the M24 hole so that it stays flat and centred.", [G("washer", "bore_m24")]),
+        ("hs3_g2_m24_bolt_stays", "Lay the washer over the M24 hole and make sure it stays centred.", [G("washer", "bore_m24")]),
+        ("hs3_g2_m24_bolt_stays", "The washer must end up over the M24 hole; the bolt must stay where it is.", [G("washer", "bore_m24")]),
+        ("hs3_h3_two_larger", "The M30 bolt must remain standing; put the washer on it.", [G("washer", on="b30")]),
+        ("hs3_h3_two_larger", "The taller bolt should stay upright: slide the washer over it.", [G("washer", on="b30")]),
+        ("hs3_h3_two_larger", "Put the washer on the M30 bolt; the M24 bolt should remain where it is.", [G("washer", on="b30")]),
+        ("hs3_h3_two_larger", "Do not move the M24 bolt; put the washer on the M30 bolt.", [G("washer", on="b30")]),
+        ("hs3_g6_tray_near_part", "Seat the nut in its pocket without moving the bolt.", [G("nut", "hex_m30")]),
+        ("hs3_g6_tray_near_part", "Insert the bolt into its hole, then leave the nut where it is.", [G("far", "bore_m24")]),
+        ("hs3_g6_tray_near_part", "Insert the bolt into its hole without touching the washer or the nut.", [G("far", "bore_m24")]),
+        ("hs3_g6_tray_near_part", "Don't put the bolt in the tray; put it in its hole.", [G("far", "bore_m24")]),
+        ("hs3_g6_tray_near_part", "The washer must stay on the table; put the nut in its pocket and the bolt in its hole.", [G("nut", "hex_m30"), G("far", "bore_m24")]),
+        ("hs3_h1_m24_mixed", "Put the bolt in the tray and make sure it stays there.", [G("bolt", "tray")]),
+        ("hs3_h1_m24_mixed", "Put the bolt in the tray so that it remains upright.", [G("bolt", "tray", pose="standing")]),
+        ("hs3_h1_m24_mixed", "Do not drop the bolt; put it in the tray.", [G("bolt", "tray")]),
+        ("hs3_h1_m24_mixed", "Put the bolt in the tray and make sure it stays standing on its head.", [G("bolt", "tray", pose="standing")]),
+        ("wob_m24_w33", "Never drop the washer: carry it over the bolt and slide it down.", [G("washer", on="bolt")]),
+        ("wob_m24_w33", "Never drop the washer; carry it over the bolt and slide it down.", [G("washer", on="bolt")]),
+        ("wob_m24_w33", "The bolt must remain standing while you slide the washer onto it.", [G("washer", on="bolt")]),
+        ("hs3_g4_m16_not_nut", "Insert the smaller bolt into its hole without moving the nut.", [G("small", "bore_m16")]),
+        ("hs3_g4_m16_not_nut", "Put the nut in its pocket; it must stay flat.", [G("nut", "hex_m30")]),
+        ("hs3_g4_m24_not_others", "Insert the M24 bolt into its hole, then leave the other bolts where they are.", [G("mid", "bore_m24")])]:
+    add(task, t, g, False, ["negation", "exclusion_words"])
+
 json.dump(CASES, open(os.path.join(HERE, "paraphrases.json"), "w"), indent=1)
 print(len(CASES), "paraphrases")
