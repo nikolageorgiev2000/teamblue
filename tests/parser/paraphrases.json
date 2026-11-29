@@ -2989,5 +2989,363 @@
   "cats": [
    "washer_stack"
   ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Place the washer over the M24 hole so that it stays flat and centred.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "Lay the washer over the M24 hole and make sure it stays centred.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g2_m24_bolt_stays",
+  "text": "The washer must end up over the M24 hole; the bolt must stay where it is.",
+  "goals": [
+   {
+    "part": "washer",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "The M30 bolt must remain standing; put the washer on it.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "The taller bolt should stay upright: slide the washer over it.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Put the washer on the M30 bolt; the M24 bolt should remain where it is.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h3_two_larger",
+  "text": "Do not move the M24 bolt; put the washer on the M30 bolt.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "b30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Seat the nut in its pocket without moving the bolt.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Insert the bolt into its hole, then leave the nut where it is.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Insert the bolt into its hole without touching the washer or the nut.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "Don't put the bolt in the tray; put it in its hole.",
+  "goals": [
+   {
+    "part": "far",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g6_tray_near_part",
+  "text": "The washer must stay on the table; put the nut in its pocket and the bolt in its hole.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   },
+   {
+    "part": "far",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray and make sure it stays there.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray so that it remains upright.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Do not drop the bolt; put it in the tray.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_h1_m24_mixed",
+  "text": "Put the bolt in the tray and make sure it stays standing on its head.",
+  "goals": [
+   {
+    "part": "bolt",
+    "seat": "tray",
+    "pose": "standing"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "wob_m24_w33",
+  "text": "Never drop the washer: carry it over the bolt and slide it down.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "bolt"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "wob_m24_w33",
+  "text": "Never drop the washer; carry it over the bolt and slide it down.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "bolt"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "wob_m24_w33",
+  "text": "The bolt must remain standing while you slide the washer onto it.",
+  "goals": [
+   {
+    "part": "washer",
+    "on": "bolt"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Insert the smaller bolt into its hole without moving the nut.",
+  "goals": [
+   {
+    "part": "small",
+    "seat": "bore_m16"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g4_m16_not_nut",
+  "text": "Put the nut in its pocket; it must stay flat.",
+  "goals": [
+   {
+    "part": "nut",
+    "seat": "hex_m30"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
+ },
+ {
+  "task": "hs3_g4_m24_not_others",
+  "text": "Insert the M24 bolt into its hole, then leave the other bolts where they are.",
+  "goals": [
+   {
+    "part": "mid",
+    "seat": "bore_m24"
+   }
+  ],
+  "ordered": false,
+  "task_ordered": false,
+  "cats": [
+   "negation",
+   "exclusion_words"
+  ]
  }
 ]

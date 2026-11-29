@@ -107,14 +107,18 @@ def _norm(t):
     t = re.sub(r"\bon the far (left|right)\b", r"on the \1", t)
     t = re.sub(r"(?:,| and)?\s*\bleave (?:it|them|the [\w-]+(?: [\w-]+)?) (?:standing|upright|vertical|on its head|head down)"
                r"(?: up| upright| vertical| on its head| head down)*(?=\s*(?:[,;]|$|then\b|and\b))", " upright ", t)
+    # "... so that it stays flat" / "make sure it stays there": a condition on the moved part, not a new goal
+    t = re.sub(r"(?:\s*[,;]|\s+and)?\s+\b(?:make sure|ensure|so that|so|such that|check)(?: that)? (?:it|they) (?:stays?|remains?|is|are|ends? up|sits?|lies?|"
+               r"will (?:stay|remain|be))\b([^;,]*)", lambda m: " upright " if re.search(r"stand|upright|on its head|head down|vertical", m.group(1)) else " ", t)
     # "the nut and the larger bolt must stay on the table": parts that stay put are not goals
     t = re.sub(r"(?:^|(?<=[;,]))[^;,]*?\b(?:must|should|will|has to|have to|needs? to|is to|are to|can)\s+(?:stay|remain|be left|"
-               r"not (?:be )?(?:moved?|touched|disturbed|go anywhere))\b(?! (?:upright|standing|vertical|on its head))[^;]*", " ", t)
+               r"not (?:be )?(?:moved?|touched|disturbed|go anywhere))\b(?! (?:upright|standing|vertical|on its head))[^;]*", _excl, t)
     t = re.sub(r"(?:^|(?<=[;,]))[^;,]*?\b(?:stays?|remains?|is left|are left) (?:on the table|where (?:it|they) (?:is|are)|in place|put|"
-               r"untouched|unmoved|alone|as (?:it|they) (?:is|are))\b[^;]*", " ", t)
+               r"untouched|unmoved|alone|as (?:it|they) (?:is|are))\b[^;]*", _excl, t)
     t = re.sub(r"(?:[,;]| and| but)?\s*\b(?:do not|don't|never|without) (?:insert|put|place|move|touch|pick|lift|grab|seat|take|fit|use|"
-               r"inserting|putting|placing|moving|touching|picking|lifting|grabbing|seating|taking|fitting|using)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", " ", t)
-    t = re.sub(r"(?:,| and| but)? leave [^;]*? (?:alone|where (?:it|they) (?:is|are)|untouched|in place|as (?:it|they) (?:is|are))\b", " ", t)
+               r"inserting|putting|placing|moving|touching|picking|lifting|grabbing|seating|taking|fitting|using)\b[^;]*?(?=;|,?\s*(?:and |then |but )?(?:insert|put|place|move|drop|set|seat|fit|slide|lay|stand|take|pick|thread|push|cover)\b|$)", _excl, t)
+    t = re.sub(r"(?:,| and| but)? leave [^;]*? (?:alone|where (?:it|they) (?:is|are)|untouched|in place|as (?:it|they) (?:is|are))\b", _excl, t)
+    t = _carry_dropped(t)
     t = re.sub(r"(?:[,;.]| and| but)?\s*\bleave\b([^.;]*)", lambda m: m.group(0) if re.search(r"\b(?:tray|hole|pocket|fixture|bore|seat)s?\b", m.group(1)) else " ", t)
     t = re.sub(r"\b(?:the )?(\w+(?:est|er)|small|large|big|middle) and (?:the )?(\w+(?:est|er)|small|large|big|middle) (bolt|nut|washer)s?\b", r"the \1 \3 and the \2 \3", t)
     t = re.sub(r"\b(the (?:\w+ )?(?:bolt|nut|washer)), (the (?:\w+ )?(?:bolt|nut|washer)),? and ", r"\1 and \2 and ", t)
@@ -139,6 +143,33 @@ def _order_constraint(m):
         if mm: return f" {mm.group(2)} then {mm.group(1)} "
     return s
 
+_PART_NP = re.compile(r"\b(?:the|both|all|each|one|two|three|every)(?: [\w-]+){0,3}? (?:bolt|nut|washer|part|object|piece|item|thing|component)s?\b|\bm\d\d(?: (?:bolt|nut|washer)s?)?\b")
+_KIND_NOUN = re.compile(r"\b(?:bolt|nut|washer|part|object|piece|item|thing|component|m\d\d)s?\b")
+_DEST = re.compile(r"(?<!out of )(?<!away from )(?<!off )\b(?:the tray|(?:its|their|the|a|matching) (?:[\w-]+ )?(?:hole|pocket|seat|bore)s?)\b|\b(?:onto|over|into)\b")
+
+def _carry(np, rest):
+    """Give a dropped clause's part NP to the pronoun of the next clause that refers back to it: one opening the
+    clause ('...: lay it over the hole') or the object of a preposition ('...; slide the washer over it')."""
+    lead = re.match(r"^\s*[;,:]?\s*[^.;:]*?\b(it|them)\b", rest)
+    if np and lead:
+        before = rest[:lead.start(1)]
+        if not _KIND_NOUN.search(before) or re.search(r"\b(?:on|onto|over|around|down|into|in|to|of)\s*$", before):
+            rest = rest[:lead.start(1)] + np + rest[lead.end(1):]
+    return rest
+
+def _excl(m):
+    """Delete an exclusion clause unless it states a destination; mark its part NP for _carry_dropped."""
+    s = m.group(0)
+    if _DEST.search(s) and not re.search(r"\b(?:do not|don't|never|without|not)\b", s): return s
+    nps = _PART_NP.findall(s)
+    return f" \x00{nps[0] if len(nps) == 1 else ''}\x01 "
+
+def _carry_dropped(t):
+    while "\x00" in t:
+        i = t.index("\x00"); j = t.index("\x01", i)
+        t = t[:i] + " " + _carry(t[i + 1:j], t[j + 1:])
+    return t
+
 def _strip_header(text):
     """'Only the washer moves: lay it over the middle hole' -> 'lay the washer over the middle hole'. A colon
     header that names no destination of its own (or restates the goal) is context; its last part NP is the
@@ -150,10 +181,7 @@ def _strip_header(text):
     if not re.search(r"\b(?:tray|holes?|pockets?|recess\w*|seats?|fixture|bin|box|container|basket|onto|over|on|into|in)\b", rest, re.I):
         return text
     nps = re.findall(r"\b(?:the|both|all|each|one|two|three)(?: [\w-]+){0,2}? (?:bolt|nut|washer|part|object|piece|item)s?\b", head, re.I)
-    lead = re.match(r"^[^.;]*?\b(it|them)\b", rest, re.I)
-    if nps and lead and not re.search(r"\b(?:bolt|nut|washer|part|object|piece|item|m\d\d)s?\b", rest[:lead.start(1)], re.I):
-        rest = rest[:lead.start(1)] + nps[-1] + rest[lead.end(1):]
-    return rest
+    return _carry(nps[-1], rest) if nps else rest
 
 def _ellipsis(t):
     def dest(m):
@@ -482,7 +510,7 @@ def parse(text):
     elif any(("after" in m or "once" in m) for m in fr_marks[1:]):
         k = next(i for i, m in enumerate(fr_marks) if i > 0 and ("after" in m or "once" in m))
         out = out[k:] + out[:k]
-    spec = {"goals": [], "ordered": ordered}
+    spec = {"goals": [], "ordered": ordered and len(out) > 1}
     for g in out:
         goal = {"part": _clean(g["part"]) or {"kind": "part"}}
         if g.get("seat"): goal["seat"] = {k: v for k, v in g["seat"].items() if v}
