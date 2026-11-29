@@ -13,8 +13,8 @@ CLOSE_STEPS = 12
 OPEN_STEPS = 8
 _E = __import__("os").environ   # release calibration: measured mean (final - target) in world mm, subtracted from the release target
 NUT_DX = -1e-3 * float(_E.get("RC_NUT_DX", "0.55")); NUT_DY = -1e-3 * float(_E.get("RC_NUT_DY", "0.25"))
-WB_DX = -1e-3 * float(_E.get("RC_WB_DX", "0")); WB_DY = -1e-3 * float(_E.get("RC_WB_DY", "0"))
-WOB24_DX = -1e-3 * float(_E.get("RC_WOB24_DX", "0")); WOB30_DX = -1e-3 * float(_E.get("RC_WOB30_DX", "0"))
+WB_DX = -1e-3 * float(_E.get("RC_WB_DX", "0.5")); WB_DY = -1e-3 * float(_E.get("RC_WB_DY", "-0.5"))
+WOB24_DX = -1e-3 * float(_E.get("RC_WOB24_DX", "1.0")); WOB30_DX = -1e-3 * float(_E.get("RC_WOB30_DX", "0.5"))
 B16_DX = -1e-3 * float(_E.get("RC_B16_DX", "0")); B16_DY = -1e-3 * float(_E.get("RC_B16_DY", "0"))
 TIP_CLEAR = 0.0015          # pad tip above the table when closed
 
